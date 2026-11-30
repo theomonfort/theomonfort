@@ -51,24 +51,12 @@ In **Customizations → MCP Servers → Workspace**, start **`playwright-test`**
 
 #### Commit and push the agent setup
 
-On the `test-creation` branch, stage the generated agents and Playwright / MCP configuration.
+Commit the generated agents and configuration on the current branch, then push:
 
 ```bash
-git status
-git add .github/agents/ .mcp.json package.json package-lock.json playwright.config.ts
-```
-
-Also stage any needed seed / setup files with `git add <file-path>`. Use `git diff --cached` to check for credentials or unrelated changes.
-
-```bash
-git diff --cached
-```
-
-After reviewing the staged changes, commit and push:
-
-```bash
-git commit -m "Add Playwright test agents"
-git push -u origin test-creation
+git add .
+git commit -m "add test agents"
+git push
 ```
 
 **If you use the Copilot app:** Run `/restart-session` in chat to load the new agents. Your session history is preserved.
