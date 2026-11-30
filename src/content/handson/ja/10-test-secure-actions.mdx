@@ -49,6 +49,30 @@ npx playwright init-agents --loop=vscode
 
 **Customizations → MCP Servers → Workspace** で **`playwright-test`** を起動し、信頼確認を行います。コマンドは `npx playwright run-test-mcp-server --headless` で、このプロジェクトから Node 22 で実行します。**Customizations → Agents** で生成したエージェントを確認してください。
 
+#### エージェントの設定をコミットして push する
+
+`test-creation` ブランチで、生成したエージェントと Playwright / MCP の設定をステージします。
+
+```bash
+git status
+git add .github/agents/ .mcp.json package.json package-lock.json playwright.config.ts
+```
+
+必要な seed / setup ファイルも `git add <ファイルのパス>` で追加します。`git diff --cached` で、認証情報や無関係な変更が含まれていないことを確認してください。
+
+```bash
+git diff --cached
+```
+
+確認後、コミットして push します。
+
+```bash
+git commit -m "Add Playwright test agents"
+git push -u origin test-creation
+```
+
+**Copilot app を使う場合:** チャットで `/restart-session` を実行し、追加したエージェントを読み込みます。セッションの履歴は保持されます。
+
 #### 実装前にテストを相談する
 
 **`.github/copilot-instructions.md`** に、既存の指示を残して次のルールを追加します。
@@ -60,7 +84,15 @@ npx playwright init-agents --loop=vscode
 
 #### 画面を調べ、提案から選ぶ
 
-Chat のエージェント選択で **`playwright-test-planner`** を選び、起動中のサイトの URL を入れて送信します。
+**Planner に依頼する前に、サイトの開発サーバーを起動します。** テスト MCP サーバーとは別です。まだ起動していなければ、プロジェクトのルートで実行してください。
+
+```bash
+npm run dev
+```
+
+Planner と generator が使う間は起動したままにし、テスト終了後に Ctrl+C で停止します。表示された URL（Codespaces では転送ポート）から `/playbook` を開き、プレゼン画面が表示されることを確認します。
+
+Chat のエージェント選択で **`playwright-test-planner`** を選び、テスト MCP がアクセスできるサイトの URL を入れて送信します。
 
 ```text
 テスト MCP で <起動中のサイトのURL> の Playbook プレゼン画面を調べてください。

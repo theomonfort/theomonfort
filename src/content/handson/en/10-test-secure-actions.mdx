@@ -49,6 +49,30 @@ If `playwright.config.ts` is missing, ask Copilot to configure the project with 
 
 In **Customizations → MCP Servers → Workspace**, start **`playwright-test`** and review the trust prompt. Its command is `npx playwright run-test-mcp-server --headless`, run from this project with Node 22. Check the generated agents under **Customizations → Agents**.
 
+#### Commit and push the agent setup
+
+On the `test-creation` branch, stage the generated agents and Playwright / MCP configuration.
+
+```bash
+git status
+git add .github/agents/ .mcp.json package.json package-lock.json playwright.config.ts
+```
+
+Also stage any needed seed / setup files with `git add <file-path>`. Use `git diff --cached` to check for credentials or unrelated changes.
+
+```bash
+git diff --cached
+```
+
+After reviewing the staged changes, commit and push:
+
+```bash
+git commit -m "Add Playwright test agents"
+git push -u origin test-creation
+```
+
+**If you use the Copilot app:** Run `/restart-session` in chat to load the new agents. Your session history is preserved.
+
 #### Agree on tests before coding
 
 Append these rules to **`.github/copilot-instructions.md`**, keeping the existing rules:
@@ -60,7 +84,15 @@ For browser E2E tests, use `playwright-test-planner` to propose the test plan, t
 
 #### Explore, propose, then choose
 
-In Chat's agent selector, choose **`playwright-test-planner`** and send the following with your running site's URL:
+**Before talking to the planner, start the site's development server.** This is separate from the test MCP server. If it is not already running, start it from the project root:
+
+```bash
+npm run dev
+```
+
+Keep it running while the planner and generator use it, then stop it with Ctrl+C after testing. Open `/playbook` at the printed URL (or through the Codespaces forwarded port) and check that the presentation page loads.
+
+In Chat's agent selector, choose **`playwright-test-planner`** and send the following with a site URL the test MCP can reach:
 
 ```text
 Explore the Playbook presentation at <your running site URL> with the test MCP.
