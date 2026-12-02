@@ -96,26 +96,26 @@ body.present-mode .playbook-detail[data-playbook-slug="hands-on"] .workshop-flow
   max-height: 65vh;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) {
   --presentation-slide-space: 0.3em;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq {
   line-height: 1.5;
 }
 
-body.present-mode:not(.slide-cover) .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > h2 {
+body.present-mode:not(.slide-cover) .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > h2 {
   margin-top: 0;
   margin-bottom: 0.4em;
   font-size: 2.3rem;
   line-height: 1.42;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > :is(p, ul, ol, table, blockquote, .ctl-widget, .setup-cards, .mermaid-wrap) {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > :is(p, ul, ol, table, blockquote, .ctl-widget, .setup-cards, .mermaid-wrap) {
   margin-block: var(--presentation-slide-space);
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq table :is(th, td) {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq table :is(th, td) {
   padding: 0.2em 0.6em;
   line-height: 1.35;
 }
@@ -136,11 +136,11 @@ body.present-mode [data-playbook-slug="harness-engineering"] .prose-akq td code 
   overflow-wrap: anywhere;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq li {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq li {
   margin-block: 0.1em;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > blockquote {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .prose-akq > blockquote {
   padding: 0.3em 0.7em;
 }
 
@@ -338,34 +338,34 @@ body.present-mode .playbook-detail[data-playbook-slug="mcp"]:has(.mcp-connectors
   padding-bottom: 3rem;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.5rem;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div > div {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div > div {
   margin: 0;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside {
   padding: 0.85rem 1.25rem;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-title {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-title {
   margin-bottom: 0.5rem;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-group {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-group {
   margin-bottom: 0.35rem;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-item {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-item {
   font-size: 20px;
   line-height: 1.4;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-item + .links-aside-item {
+body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside-item + .links-aside-item {
   margin-top: 0.3em;
 }
 
@@ -376,7 +376,7 @@ body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"]
 }
 
 @media (max-width: 767px) {
-  body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div {
+  body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"], [data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="instructions"], [data-playbook-slug="agent-skills"], [data-playbook-slug="plugins"], [data-playbook-slug="custom-agent"], [data-playbook-slug="hooks"], [data-playbook-slug="context-engineering"]) .links-aside > div {
     grid-template-columns: 1fr;
   }
 }

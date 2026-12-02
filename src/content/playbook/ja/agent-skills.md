@@ -12,7 +12,7 @@ accent:
   hex: "#86efac"
 order: 6
 category: plan
-related: ['mcp', 'instructions', 'custom-agent', 'cli']
+related: ['mcp', 'instructions', 'custom-agent', 'cli', 'plugins']
 links:
   - group: 📖 公式ドキュメント
     label: GitHub Docs — Create skills for Copilot
@@ -20,12 +20,6 @@ links:
   - group: 📖 公式ドキュメント
     label: Agent Skills 仕様（オープン標準）
     url: https://agentskills.io/specification
-  - group: 📖 公式ドキュメント
-    label: Agent Plugins 1.0 — プラグインの作り方
-    url: https://agent-plugins.org/plugin-authors/build-an-agent-plugin
-  - group: 📖 公式ドキュメント
-    label: GitHub Docs — プラグインについて
-    url: https://docs.github.com/en/copilot/concepts/agents/about-plugins
   - group: 🌟 コミュニティ製スキル
     label: github/awesome-copilot — Skills 一覧
     url: https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md
@@ -41,15 +35,9 @@ links:
   - group: 🛠️ 参考実装
     label: theomonfort skills
     url: https://theomonfort.github.io/theomonfort/skills/
-  - group: 🛠️ 参考実装
-    label: agent-plugins-example — サンプルと移行ガイド
-    url: https://github.com/agentplugins/agent-plugins-example
   - group: 📰 Recent Changelog
     label: "Manage agent skills with the GitHub CLI (2026-04-16)"
     url: https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli
-  - group: 📰 Recent Changelog
-    label: "Agent Plugins 1.0 in VS Code, Copilot CLI, and the Copilot app (2026-08-12)"
-    url: https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/
 ---
 
 ## 一言で
@@ -180,27 +168,3 @@ gh skills install ards-project/connectors skills/github-copilot
 
 </div>
 </div>
-
-## Plugins
-
-スキル、MCP 連携、カスタムエージェント、フック、対話型 canvas をまとめて導入できるパッケージ。
-
-- **設定を減らす:** 関連機能をまとめて導入。
-- **チームで共有:** ツールや手順を複数プロジェクトへ。
-- **既製品も自作も:** コミュニティ製を使うか自作。
-
-**テスト構成例:** 実行スキル + レビューエージェント + テストレポート用 MCP。<br />
-<a class="retro-link" href="https://github.com/github/awesome-copilot/blob/main/extensions/ai-credits-breakdown/README.md" target="_blank" rel="noopener noreferrer">AI Credits Breakdown</a>: Copilot アプリの使用量を調べる対話型 canvas。
-
-## プラグインの導入と利用 <a class="h2-doc" href="https://awesome-copilot.github.com/plugins/" target="_blank" rel="noopener noreferrer">プラグインを探す ↗</a>
-
-マーケットプレイスは 2 つが標準で使える。**`copilot-plugins`**（GitHub 公式）と **`awesome-copilot`**（コミュニティ）。
-
-| コマンド | 用途 |
-| --- | --- |
-| 🔍 `copilot plugin marketplace browse awesome-copilot` | 一覧を見る |
-| 📥 `copilot plugin install <name>@awesome-copilot` | マーケットプレイスから導入 |
-| 📋 `copilot plugin list` | 導入済みと有効状態を確認 |
-| 🗑️ `copilot plugin uninstall <name>` | 削除する |
-
-> ⚠️ 導入は**リポジトリ単位ではなくユーザー単位**。`~/.copilot/installed-plugins/` に入り、全プロジェクトに適用される。
