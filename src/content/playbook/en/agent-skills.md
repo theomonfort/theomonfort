@@ -12,7 +12,7 @@ accent:
   hex: "#86efac"
 order: 6
 category: plan
-related: ['mcp', 'instructions', 'custom-agent', 'cli']
+related: ['mcp', 'instructions', 'custom-agent', 'cli', 'plugins']
 links:
   - group: 📖 Official Documentation
     label: GitHub Docs — Create skills for Copilot
@@ -20,12 +20,6 @@ links:
   - group: 📖 Official Documentation
     label: Agent Skills Spec (Open Standard)
     url: https://agentskills.io/specification
-  - group: 📖 Official Documentation
-    label: Agent Plugins 1.0 — Build an Agent Plugin
-    url: https://agent-plugins.org/plugin-authors/build-an-agent-plugin
-  - group: 📖 Official Documentation
-    label: GitHub Docs — About plugins
-    url: https://docs.github.com/en/copilot/concepts/agents/about-plugins
   - group: 🌟 Community Skills
     label: github/awesome-copilot — Skills List
     url: https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md
@@ -41,15 +35,9 @@ links:
   - group: 🛠️ Reference Implementation
     label: theomonfort skills
     url: https://theomonfort.github.io/theomonfort/skills/
-  - group: 🛠️ Reference Implementation
-    label: agent-plugins-example — example plugin & migration guide
-    url: https://github.com/agentplugins/agent-plugins-example
   - group: 📰 Recent Changelog
     label: "Manage agent skills with the GitHub CLI (2026-04-16)"
     url: https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli
-  - group: 📰 Recent Changelog
-    label: "Agent Plugins 1.0 in VS Code, Copilot CLI, and the Copilot app (2026-08-12)"
-    url: https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/
 ---
 
 ## At a Glance
@@ -180,27 +168,3 @@ gh skills install ards-project/connectors skills/github-copilot
 
 </div>
 </div>
-
-## Plugins
-
-Install skills, MCP integrations, custom agents, hooks or interactive canvases together as a single package.
-
-- **Less setup:** install related capabilities together.
-- **Share team tools and workflows** across projects.
-- **Use community plugins** or package your own.
-
-**Testing toolkit (illustrative):** test skill + review agent + test-report MCP.<br />
-<a class="retro-link" href="https://github.com/github/awesome-copilot/blob/main/extensions/ai-credits-breakdown/README.md" target="_blank" rel="noopener noreferrer">AI Credits Breakdown</a>: interactive usage canvas for the Copilot app.
-
-## Install and use a plugin <a class="h2-doc" href="https://awesome-copilot.github.com/plugins/" target="_blank" rel="noopener noreferrer">Browse plugins ↗</a>
-
-Two marketplaces ship built in: **`copilot-plugins`** (GitHub's own) and **`awesome-copilot`** (community).
-
-| Command | What it does |
-| --- | --- |
-| 🔍 `copilot plugin marketplace browse awesome-copilot` | See what's available |
-| 📥 `copilot plugin install <name>@awesome-copilot` | Install from a marketplace |
-| 📋 `copilot plugin list` | Show installed plugins and their state |
-| 🗑️ `copilot plugin uninstall <name>` | Remove it |
-
-> ⚠️ Installs are **user-level, not per-repo** — they land in `~/.copilot/installed-plugins/` and apply to every project.
