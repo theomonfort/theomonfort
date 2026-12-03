@@ -374,18 +374,18 @@ links:
 
 ## 誰が何をできる? <a class="h2-doc" href="https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#access-requirements-for-security-features" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
-**Org owner / Security manager** は全アラートを管理。その他のメンバーには以下の repo 権限が必要。
+**組織所有 repo の標準ロール。**「Repo owner」はここでは **Repo Admin**。
 
-| 操作 | 場所 | Code scanning | Secret scanning |
+| 操作 | Repo Admin | Org owner | Security manager |
 | --- | --- | --- | --- |
-| 一覧を見る | Repo → Security | **Write+** | **Admin**¹ |
-| org のアラートを見る | Org → Security | **Write+** | **Admin** |
-| ステータスを変更 | Repo → アラート | **Write+** | **Admin**¹ |
-| Copilot に割り当てる | Org → Campaigns → repo | **Write+** ² | 非対応 |
+| アラートの閲覧 / 管理 | 担当 repo | 全 repo | 全 repo |
+| Repo GHAS 設定¹ | 担当 repo | 全 repo | 全 repo |
+| Org GHAS 設定¹ | 不可 | 可能 | 可能 |
+| コードへの権限 | Admin | 全 repo で Admin | 全 repo で Read² |
 
-¹ **Write / Maintain** は**自分のコミット**の secret を管理可能、一覧は不可。² **Agentic Autofix 有効化 + repo の Write** が必要。Security manager 単独では **Read** のみ。
+¹ Org / enterprise のポリシーで設定変更が制限される場合がある。² 既存の repo 権限に追加される。
 
-組織 repo の標準権限（2026-11-10）。**Write+** = Write / Maintain / Admin。
+**他のロール:** Code scanning alerts は **Write+**（Write / Maintain / Admin）、Secret alert 一覧は **Admin**（Write / Maintain は自分のコミットの情報のみ閲覧可）。Code alert の Copilot 割り当てには repo の **Write** と Agentic Autofix の有効化が必要。
 
 ## 料金 <a class="h2-doc" href="https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
