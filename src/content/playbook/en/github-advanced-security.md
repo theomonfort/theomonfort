@@ -374,18 +374,18 @@ External scanners can delay findings by days across separate consoles and backlo
 
 ## Who can do what? <a class="h2-doc" href="https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#access-requirements-for-security-features" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
-**Org owners / Security managers** manage all alerts. Other members need these repo permissions.
+**Organization-owned repos, built-in roles.** “Repo owner” here means **Repo Admin**.
 
-| Action | Where | Code scanning | Secret scanning |
+| Action | Repo Admin | Org owner | Security manager |
 | --- | --- | --- | --- |
-| View alert list | Repo → Security | **Write+** | **Admin**¹ |
-| View org alerts | Org → Security | **Write+** | **Admin** |
-| Change status | Repo → alert | **Write+** | **Admin**¹ |
-| Assign Copilot | Org → Campaigns → repo | **Write+** ² | Not supported |
+| View / manage alerts | Assigned repos | All repos | All repos |
+| Configure repo GHAS¹ | Assigned repos | All repos | All repos |
+| Configure org GHAS¹ | No | Yes | Yes |
+| Code access | Admin | Admin on all | Read on all² |
 
-¹ **Write / Maintain:** manage secrets in **own commits**, not the alert list. ² **Agentic Autofix enabled** and repo **Write** required; Security manager grants **Read**, not Write.
+¹ Org / enterprise policies may restrict settings. ² Existing repo permissions are additive.
 
-Org repos, default roles (2026-11-10). **Write+** = Write / Maintain / Admin.
+**Other roles:** Code scanning alerts: **Write+** (Write / Maintain / Admin); secret alert list: **Admin** (Write / Maintain: own-commit alerts only). Assigning code alerts to Copilot requires repo **Write** and Agentic Autofix enabled.
 
 ## Pricing <a class="h2-doc" href="https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
