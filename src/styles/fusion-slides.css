@@ -64,7 +64,7 @@
 
 .prose-akq .fusion-feature {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: minmax(2.4em, max-content) minmax(0, 1fr);
   gap: 8px;
   align-items: start;
 }
