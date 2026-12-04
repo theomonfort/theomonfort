@@ -95,3 +95,40 @@ links:
 - 🛡️ **AI を安全に隔離** — 壊れたら捨てて作り直す
 - 🤖 **AI ツール pre-install** — Copilot CLI・MCP server・Skills を事前装備
 
+## セキュリティモデル <a class="h2-doc" href="https://docs.github.com/en/codespaces/reference/security-in-github-codespaces" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+```mermaid
+flowchart LR
+    subgraph GH["GitHub"]
+        REPO["📁 リポジトリ<br/>+ .devcontainer/devcontainer.json"]
+        IPAL["🚫 Org の IP 許可リスト<br/>有効にすると Org のリポジトリで<br/>Codespaces を使えない"]
+    end
+    REPO -- "Codespace を作成" --> CS
+    subgraph AZ["GitHub 管理の Azure (動的 IP)"]
+        CS["💻 Codespace<br/>起動のたびに新しい VM<br/>+ 最新のセキュリティ更新<br/>隔離されたネットワーク"]
+        COP["🤖 Copilot 拡張機能<br/>(Codespace 内で動作)"]
+        TERM["⌨️ ターミナル / ツール<br/>(curl, npm, pip...)"]
+        TOK["🔑 GitHub トークン<br/>自動で期限切れ<br/>デフォルトでこのリポジトリに限定"]
+        CS --- COP
+        CS --- TERM
+        CS --- TOK
+    end
+    REPO -. "トークン: このリポジトリのみ" .- TOK
+    subgraph NET["🌐 インターネット"]
+        ZS["🛡️ 社内プロキシ<br/>(例: Zscaler)"]
+        COPAPI["Copilot API<br/>*.githubcopilot.com"]
+        WEB["任意の Web サイト / パッケージレジストリ"]
+        ATT["外部からの接続試行"]
+        PORT["転送ポートの URL<br/>(例: Web アプリのプレビュー)"]
+        ZS --> COPAPI
+    end
+    CS -. "❌ 受信はブロック" .- ATT
+    CS -. "🔒 デフォルトは非公開 (GitHub ログイン必須)<br/>Org で公開ポートを禁止可能" .- PORT
+    COP -- "✅ プロキシ設定を経由<br/>⚠️ ユーザーが変更可能" --> ZS
+    TERM -- "⚠️ 送信は直接<br/>完全にはブロックできない" --> WEB
+```
+
+- 🔒 **隔離**：新しい VM、受信はブロック、リポジトリ限定のトークン
+- ⚠️ **送信は開放**：Copilot のプロキシは設定であり、強制ではない
+- 🚫 **IP 許可リスト**：有効にすると Org で Codespaces を使えない
+

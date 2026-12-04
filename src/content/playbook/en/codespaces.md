@@ -94,3 +94,40 @@ Connect your way. Your code and tools run in the **same cloud workspace**.
 - 💪 **Works on low-spec machines** — Even an old PC at hand can use **up to 32 cores / 128 GB RAM** on the cloud side
 - 🛡️ **Safely isolate AI** — If something breaks, throw it away and start fresh
 - 🤖 **AI tools pre-installed** — Pre-equipped with Copilot CLI, MCP servers, and Skills
+
+## Security model <a class="h2-doc" href="https://docs.github.com/en/codespaces/reference/security-in-github-codespaces" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+```mermaid
+flowchart LR
+    subgraph GH["GitHub"]
+        REPO["📁 Repository<br/>+ .devcontainer/devcontainer.json"]
+        IPAL["🚫 Org IP allow list<br/>If enabled: Codespaces unusable<br/>for the org's repos"]
+    end
+    REPO -- "create codespace" --> CS
+    subgraph AZ["GitHub-managed Azure (dynamic IPs)"]
+        CS["💻 Codespace<br/>New VM on every start<br/>+ latest security updates<br/>Isolated network"]
+        COP["🤖 Copilot extension<br/>(runs inside the codespace)"]
+        TERM["⌨️ Terminal / tools<br/>(curl, npm, pip...)"]
+        TOK["🔑 GitHub token<br/>Expires automatically<br/>Scoped to this repo by default"]
+        CS --- COP
+        CS --- TERM
+        CS --- TOK
+    end
+    REPO -. "token: this repo only" .- TOK
+    subgraph NET["🌐 Internet"]
+        ZS["🛡️ Corporate proxy<br/>(e.g. Zscaler)"]
+        COPAPI["Copilot API<br/>*.githubcopilot.com"]
+        WEB["Any website / package registry"]
+        ATT["Incoming connection attempts"]
+        PORT["Forwarded port URL<br/>(e.g. web app preview)"]
+        ZS --> COPAPI
+    end
+    CS -. "❌ Inbound blocked" .- ATT
+    CS -. "🔒 Private by default (GitHub login)<br/>Org can forbid public ports" .- PORT
+    COP -- "✅ Routed via proxy setting<br/>⚠️ user can change it" --> ZS
+    TERM -- "⚠️ Outbound direct<br/>cannot be fully blocked" --> WEB
+```
+
+- 🔒 **Isolated**: new VM, inbound blocked, repo-scoped token
+- ⚠️ **Outbound open**: the Copilot proxy is a setting, not enforced
+- 🚫 **IP allow list**: if enabled, no Codespaces for the org

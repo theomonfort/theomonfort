@@ -144,12 +144,12 @@ body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"]
   padding: 0.3em 0.7em;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"]) .prose-akq > .mermaid-wrap {
+body.present-mode .playbook-detail:is([data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="codespaces"]) .prose-akq > .mermaid-wrap {
   padding: 0.25em 0.5em;
   max-height: none;
 }
 
-body.present-mode .playbook-detail:is([data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"]) .prose-akq > .mermaid-wrap svg {
+body.present-mode .playbook-detail:is([data-playbook-slug="harness-engineering"], [data-playbook-slug="mcp"], [data-playbook-slug="codespaces"]) .prose-akq > .mermaid-wrap svg {
   max-width: 100% !important;
   max-height: 45vh;
 }
