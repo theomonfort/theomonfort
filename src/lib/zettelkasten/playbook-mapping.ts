@@ -38,6 +38,15 @@ export const PLAYBOOK_ZETTELKASTEN_MAP: Record<string, PlaybookZettelkastenTarge
   mcp: { vault: 'plan', note: 'mcp-servers' },
   instructions: { vault: 'plan', note: 'custom-instructions' },
   'agent-skills': { vault: 'plan', note: 'agent-skills' },
+  plugins: {
+    vault: 'plan',
+    note: 'agent-plugins',
+    slideNotes: {
+      2: 'plugin-marketplaces-and-cli',
+      3: 'plugin-marketplaces-and-cli',
+      4: 'plugin-marketplaces-and-cli',
+    },
+  },
   'custom-agent': { vault: 'plan', note: 'custom-agents' },
   hooks: { vault: 'plan', note: 'hooks' },
   'context-engineering': { vault: 'plan', note: 'subagents' },
