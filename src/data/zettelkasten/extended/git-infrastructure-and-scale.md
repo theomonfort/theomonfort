@@ -16,5 +16,6 @@ tags: ["infrastructure", "git", "azure", "monorepo", "scale", "platform"]
 
 ## Rearchitecting Git for "Angry Agents"
 
-- **Monorepo Stress Benchmark**: GitHub rearchitected core Git write paths to handle **5,000 concurrent "angry agents"** sustaining **7,200 writes per second** against a single monorepo, matching the exponential growth recorded in [[Octoverse & Agent Era Metrics]].
-- **Azure Migration Roadmap**: Under the Universe 2026 [[Scale Pillar]], GitHub's full Git infrastructure migration to Azure is actively underway, targeting completion in **early 2027** alongside [[Agent HQ & Agent Teams]].
+- **New Git Storage Architecture**: Git objects are stored in Azure Blob Storage, and branch updates are coordinated per branch instead of locking the entire repository, so pushes to different branches run in parallel.
+- **Agent-Scale Benchmarks**: Up to **35x higher write throughput** in internal benchmarks; a stress test reached **7,200 pushes per second from 5,000 agents** on a single repository, matching the exponential growth recorded in [[Octoverse & Agent Era Metrics]].
+- **Rollout (as of 2026-11-05)**: Limited private preview, with broader rollout planned for **early 2027** under the Universe 2026 [[Scale Pillar]], alongside [[Agent HQ & Agent Teams]].
