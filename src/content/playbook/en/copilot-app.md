@@ -35,6 +35,9 @@ links:
   - group: 📖 Official docs
     label: Cloud sandboxes and session continuity
     url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
+  - group: 📖 Official docs
+    label: Sandbox billing
+    url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes
   - group: 📰 Recent Changelog
     label: "Copilot app at Universe (2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases
@@ -164,19 +167,47 @@ Office editing is native, not computer use (**v1.1.35, 2026-11-04**). Review for
 
 On macOS, **Accessibility + Screen Recording** permissions are required. This is separate from native Office canvases and does not run inside a cloud sandbox.
 
-## One cloud session, across your day <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+## <span id="one-cloud-session-across-your-day--docs">One cloud session, across your day</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-copilot-app-sandbox-size" class="demo-toggle" /><label class="h2-demo" for="demo-copilot-app-sandbox-size">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-copilot-app-sandbox-size" aria-label="Close demo steps"></label>
+<div class="demo-window" role="group" aria-label="Demo steps">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Sandbox size</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-copilot-app-sandbox-size" aria-label="Close">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">OPEN REPOSITORY SETTINGS</p>
+<p>Open <a class="retro-link" href="https://github.com/theomonfort/theomonfort/settings/copilot/coding_agent" target="_blank" rel="noopener noreferrer">theomonfort → Copilot coding agent ↗</a> with an account that can access repository settings.</p>
+<p>Other repositories: <code class="demo-path">Settings → Copilot → Cloud agent</code> (<code class="demo-path">github.com/OWNER/REPO/settings/copilot/coding_agent</code>)</p>
+</li>
+<li>
+<p class="demo-step-title">FIND THE SIZE SETTING</p>
+<p>Under <code class="demo-path">Sandbox resources</code>, locate <code class="demo-path">Sandbox size</code>.</p>
+</li>
+<li>
+<p class="demo-step-title">CHOOSE A SIZE</p>
+<p>Select <code class="demo-path">Small</code>, <code class="demo-path">Medium</code>, or <code class="demo-path">Large</code>.</p>
+<p><code class="demo-path">Small</code>: 2 vCPU, 8 GB RAM, 20 GB disk. <code class="demo-path">Medium</code>: 4 vCPU, 16 GB RAM, 30 GB disk. <code class="demo-path">Large</code>: 8 vCPU, 32 GB RAM, 40 GB disk.</p>
+<p class="demo-out">The selection is saved automatically for this repository.</p>
+</li>
+<li>
+<p class="demo-step-title">SHOW THE SANDBOX SKUS</p>
+<p>Open <a class="retro-link" href="https://github.com/enterprises/octodemo/billing/budgets/new" target="_blank" rel="noopener noreferrer">octodemo → New budget ↗</a>. Select <code class="demo-path">SKU-level budget</code> and show the sandbox SKUs, such as <code class="demo-path">Sandboxes for GitHub Copilot: Linux</code>. <a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">Billing docs ↗</a></p>
+</li>
+</ol>
+</div>
+</div>
 
 **App → Mobile → web → VS Code / CLI.** Same conversation, files, and progress.
 
 | Capability | What changes for you |
 | --- | --- |
 | **Run** | Isolated Linux hosted by GitHub; your laptop can disconnect. |
-| **Resume** | Snapshots preserve stopped sessions. No one-hour total runtime cap. |
+| **Resume** | Snapshots preserve stopped sessions. No 59-minute runtime cap, unlike Cloud agent on Actions. |
 | **Continue** | Start in Slack / Teams too; DM sessions continue in other clients. |
 
 **GA, paid Copilot plans** (<a class="retro-link" href="https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience" target="_blank" rel="noopener noreferrer">2026-10-28 ↗</a>). Cloud policy applies.
 
-> ⚠️ Select Cloud at session start; local sessions do not migrate. Compute and storage are metered: **no one-hour cap ≠ unlimited free use**.
+> ⚠️ Select Cloud at session start; local sessions do not migrate. Compute and storage are metered.
 
 ## Direct the work, keep control <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 

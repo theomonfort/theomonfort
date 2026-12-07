@@ -35,6 +35,9 @@ links:
   - group: 📖 公式ドキュメント
     label: クラウドサンドボックスとセッション継続
     url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
+  - group: 📖 公式ドキュメント
+    label: Sandbox の課金
+    url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes
   - group: 📰 発表
     label: "Copilot app の Universe 発表 (2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases
@@ -164,19 +167,47 @@ Office は直接編集で、Computer use とは別機能（**v1.1.35、2026-11-0
 
 macOS は **Accessibility + Screen Recording** の許可が必要。Office キャンバスとは別機能で、クラウドサンドボックス内では動かない。
 
-## 同じクラウドセッションを持ち歩く <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+## <span id="同じクラウドセッションを持ち歩く--docs">同じクラウドセッションを持ち歩く</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-copilot-app-sandbox-size" class="demo-toggle" /><label class="h2-demo" for="demo-copilot-app-sandbox-size">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-copilot-app-sandbox-size" aria-label="デモ手順を閉じる"></label>
+<div class="demo-window" role="group" aria-label="デモ手順">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Sandbox size</span><span class="demo-note">発表者専用</span><label class="demo-close" for="demo-copilot-app-sandbox-size" aria-label="閉じる">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">リポジトリ設定を開く</p>
+<p>リポジトリ設定にアクセスできるアカウントで <a class="retro-link" href="https://github.com/theomonfort/theomonfort/settings/copilot/coding_agent" target="_blank" rel="noopener noreferrer">theomonfort → Copilot coding agent ↗</a> を開く。</p>
+<p>他のリポジトリ：<code class="demo-path">Settings → Copilot → Cloud agent</code>（<code class="demo-path">github.com/OWNER/REPO/settings/copilot/coding_agent</code>）</p>
+</li>
+<li>
+<p class="demo-step-title">サイズ設定を探す</p>
+<p><code class="demo-path">Sandbox resources</code> にある <code class="demo-path">Sandbox size</code> を確認する。</p>
+</li>
+<li>
+<p class="demo-step-title">サイズを選択する</p>
+<p><code class="demo-path">Small</code>、<code class="demo-path">Medium</code>、<code class="demo-path">Large</code> から選ぶ。</p>
+<p><code class="demo-path">Small</code>: 2 vCPU、RAM 8 GB、Disk 20 GB。<code class="demo-path">Medium</code>: 4 vCPU、RAM 16 GB、Disk 30 GB。<code class="demo-path">Large</code>: 8 vCPU、RAM 32 GB、Disk 40 GB。</p>
+<p class="demo-out">選択したサイズはこのリポジトリに自動保存される。</p>
+</li>
+<li>
+<p class="demo-step-title">SANDBOX の SKU を表示する</p>
+<p><a class="retro-link" href="https://github.com/enterprises/octodemo/billing/budgets/new" target="_blank" rel="noopener noreferrer">octodemo → New budget ↗</a> を開く。<code class="demo-path">SKU-level budget</code> を選び、<code class="demo-path">Sandboxes for GitHub Copilot: Linux</code> などの SKU を表示する。<a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">Billing docs ↗</a></p>
+</li>
+</ol>
+</div>
+</div>
 
 **App → Mobile → Web → VS Code / CLI。** 会話、ファイル、進捗を引き継ぐ。
 
 | 機能 | できること |
 | --- | --- |
 | **実行** | GitHub 管理の隔離 Linux 環境。PC の接続を切っても動く。 |
-| **再開** | スナップショットから再開。総実行時間 1 時間の上限なし。 |
+| **再開** | スナップショットから再開。Actions 上の Cloud agent と異なり、59 分の実行上限なし。 |
 | **継続** | Slack / Teams でも開始。DM のセッションは他クライアントで継続。 |
 
 **有料 Copilot プランで GA**（<a class="retro-link" href="https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience" target="_blank" rel="noopener noreferrer">2026-10-28 ↗</a>）。クラウドのポリシーに従う。
 
-> ⚠️ 開始時に Cloud を選ぶ。ローカルセッションの自動移行ではない。計算資源とストレージは従量課金。**1 時間の上限なし ≠ 無料で無制限**。
+> ⚠️ 開始時に Cloud を選ぶ。ローカルセッションの自動移行ではない。計算資源とストレージは従量課金。
 
 ## 作業を任せても、判断は手元に <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
