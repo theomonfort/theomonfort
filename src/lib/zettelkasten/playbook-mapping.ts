@@ -88,6 +88,11 @@ export const PLAYBOOK_ZETTELKASTEN_MAP: Record<string, PlaybookZettelkastenTarge
   'usage-based-billing': { vault: 'administration', note: 'usage-based-billing' },
   'cost-centers-and-budgets': { vault: 'administration', note: 'cost-centers' },
   migrations: { vault: 'administration', note: 'github-migrations' },
+  other: {
+    vault: 'administration',
+    note: 'enterprise-policies',
+    slideNotes: { 2: 'saml-and-oidc-sso' },
+  },
 };
 
 export function resolvePlaybookZettelkastenTarget(
