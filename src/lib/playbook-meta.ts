@@ -44,7 +44,7 @@ export const NAV_HINT_SLIDES: Record<string, number[]> = {
   'copilot-memory': [3],
   'pull-requests': [6, 7],
   'custom-agent': [2],
-  'copilot-code-review': [7],
+  'copilot-code-review': [7, 9],
   'code-scanning': [5, 8, 9],
   'dependabot': [5, 8, 9],
   'github-actions': [10],

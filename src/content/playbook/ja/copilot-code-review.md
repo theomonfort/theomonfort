@@ -52,6 +52,9 @@ links:
   - group: 📰 Recent Changelog
     label: "Max パブリックプレビューと承認 GA (2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals
+  - group: 📰 Recent Changelog
+    label: "依存関係の脆弱性・ライセンススキャン (2026-12-03)"
+    url: https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/
   - group: 💰 課金の仕組み
     label: "Code review の推定消費量"
     url: https://docs.github.com/en/copilot/concepts/agents/code-review#estimated-consumption
@@ -220,3 +223,37 @@ Copilot Code Review は **強力だが万能ではない**。次の領域は人�
 - **メンタリング** ── なぜそう書くべきかをチームメンバーに伝える
 
 > 🎯 **役割分担**：AI が **基礎指摘・スタイル・null 安全性・テスト不足** を全部拾ってくれる分、人間は **設計・要件・育成** という付加価値の高い仕事に時間を使える。
+
+## Code Review の依存関係スキャン <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#configuring-dependency-scans" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-ccr-dependency-scans" class="demo-toggle" /><label class="h2-demo" for="demo-ccr-dependency-scans">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-ccr-dependency-scans" aria-label="デモ手順を閉じる"></label>
+<div class="demo-window" role="group" aria-label="デモ手順">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Dependency scans</span><span class="demo-note">発表者専用</span><label class="demo-close" for="demo-ccr-dependency-scans" aria-label="閉じる">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">設定を開く</p>
+<p>Organization または repository の <b>Settings → Copilot → Code review → Security</b>。Repository の設定が Organization の既定値を上書きする。</p>
+</li>
+<li>
+<p class="demo-step-title">両方のスキャンを ON</p>
+<p><b>Dependency vulnerabilities:</b> <code class="demo-path">ON</code> &nbsp; <b>License compliance:</b> <code class="demo-path">ON</code> にして保存。</p>
+</li>
+<li>
+<p class="demo-step-title">依存を変更する PR を作る</p>
+<p>既存のデモ用リポジトリで manifest のパッケージを追加・更新し、Copilot にレビューを依頼。</p>
+<p class="demo-out">脆弱な依存や許可リスト外のライセンスに Copilot がインラインでコメントする。</p>
+</li>
+</ol>
+</div>
+</div>
+
+PR で追加された依存関係をチェックする方法は 2 つ：**Copilot Code Review** と **GHAS Dependency Review**。どちらも脆弱性とライセンスを検出する。違いは **Copilot は指摘、Dependency Review は強制**。
+
+| | Copilot スキャン | GHAS <a class="retro-link" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action" target="_blank" rel="noopener noreferrer">Dependency Review ↗</a> |
+| --- | --- | --- |
+| 💬 結果 | レビューコメント | Pass/fail チェック |
+| 🛡️ 脆弱性 | Low は対象外 | Severity しきい値を設定 |
+| 📜 ライセンス | 組み込み許可リスト | 自社の allow/deny ルール |
+| 🚫 マージ | **ブロックしない** | **ブロック可能**（必須チェック） |
+| 🏷️ 提供状況 | Preview、AI クレジット | GA、Code Security ライセンス |

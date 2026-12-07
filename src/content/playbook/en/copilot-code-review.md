@@ -52,6 +52,9 @@ links:
   - group: 📰 Recent Changelog
     label: "Max public preview and approvals GA (2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals
+  - group: 📰 Recent Changelog
+    label: "Dependency vulnerability and license scans (2026-12-03)"
+    url: https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/
   - group: 💰 Billing
     label: "Estimated code review consumption"
     url: https://docs.github.com/en/copilot/concepts/agents/code-review#estimated-consumption
@@ -220,3 +223,37 @@ Copilot Code Review is **powerful but not omniscient**. Humans still own these a
 - **Mentoring** — explaining *why* code should be written a certain way to teammates
 
 > 🎯 **Division of labor**: AI handles **basic feedback, style, null safety, and missing tests**, freeing humans for the high-value work of **design, requirements, and team growth**.
+
+## Dependency scans in code review <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#configuring-dependency-scans" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-ccr-dependency-scans" class="demo-toggle" /><label class="h2-demo" for="demo-ccr-dependency-scans">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-ccr-dependency-scans" aria-label="Close demo steps"></label>
+<div class="demo-window" role="group" aria-label="Demo steps">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Dependency scans</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-ccr-dependency-scans" aria-label="Close">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">OPEN THE SETTING</p>
+<p>Organization or repository <b>Settings → Copilot → Code review → Security</b>. Repository settings override the organization default.</p>
+</li>
+<li>
+<p class="demo-step-title">TURN ON BOTH SCANS</p>
+<p><b>Dependency vulnerabilities:</b> <code class="demo-path">ON</code> &nbsp; <b>License compliance:</b> <code class="demo-path">ON</code>, then save.</p>
+</li>
+<li>
+<p class="demo-step-title">OPEN A PR THAT CHANGES A DEPENDENCY</p>
+<p>In an existing demo repository, add or bump a package in a manifest, then request a Copilot review.</p>
+<p class="demo-out">Copilot posts inline comments on vulnerable or non-allowlisted dependencies.</p>
+</li>
+</ol>
+</div>
+</div>
+
+Two ways to check dependencies added in a PR: **Copilot code review** and **GHAS Dependency Review**. Both flag vulnerabilities and licenses. The difference: **Copilot comments, Dependency Review enforces.**
+
+| | Copilot scans | GHAS <a class="retro-link" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action" target="_blank" rel="noopener noreferrer">Dependency Review ↗</a> |
+| --- | --- | --- |
+| 💬 Result | Review comments | Pass/fail check |
+| 🛡️ Vulns | Low severity skipped | Your severity threshold |
+| 📜 Licenses | Built-in allowlist | Your allow/deny rules |
+| 🚫 Merge | **Never blocks** | **Can block** (required check) |
+| 🏷️ Status | Preview, AI credits | GA, Code Security license |
