@@ -16,6 +16,10 @@ const copy = locale === 'ja'
       count: '件のピックアップ',
       allCategories: 'すべて',
       filterByCategory: 'カテゴリで絞り込む',
+      search: '更新を検索',
+      searchPlaceholder: 'タイトルや内容を検索…',
+      results: '件を表示',
+      emptyResults: '検索条件に一致する更新はありません。',
       source: '公式の更新情報を読む',
       demo: 'デモで試すこと',
       openDemo: 'デモを開く',
@@ -37,6 +41,10 @@ const copy = locale === 'ja'
       count: 'curated updates',
       allCategories: 'All',
       filterByCategory: 'Filter by category',
+      search: 'Search updates',
+      searchPlaceholder: 'Search titles and content...',
+      results: 'shown',
+      emptyResults: 'No updates match your search or filters.',
       source: 'Read the official announcement',
       demo: 'Things to try in a demo',
       openDemo: 'Open demo',
@@ -89,6 +97,28 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
           <span class="index-order">↓ {copy.order}</span>
         </div>
 
+        <div class="search-panel" role="search" aria-label={copy.search} hidden>
+          <div class="search-heading">
+            <label for="changelog-search">{copy.search}</label>
+            <p class="search-results" role="status" aria-atomic="true">
+              <span data-result-count>{entries.length}</span> {copy.results}
+            </p>
+          </div>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m15.5 15.5 4.5 4.5"></path>
+            </svg>
+            <input
+              type="search"
+              id="changelog-search"
+              placeholder={copy.searchPlaceholder}
+              aria-controls="changelog-updates"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
         <div class="category-filters" role="group" aria-label={copy.filterByCategory}>
           <button
             type="button"
@@ -126,6 +156,7 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     </header>
 
     <p class="selection-empty" role="status" hidden>{copy.emptySelection}</p>
+    <p class="search-empty" role="status" hidden>{copy.emptyResults}</p>
     <ol class="update-list" id="changelog-updates">
       {updates.map(({ data, slug, Content }) => {
         const date = data.date.toISOString().slice(0, 10);
@@ -219,15 +250,26 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     const filter = root.querySelector<HTMLButtonElement>('.selection-filter');
     const count = root.querySelector<HTMLElement>('[data-selection-count]');
     const empty = root.querySelector<HTMLElement>('.selection-empty');
+    const searchPanel = root.querySelector<HTMLElement>('.search-panel');
+    const searchInput = root.querySelector<HTMLInputElement>('#changelog-search');
+    const resultCount = root.querySelector<HTMLElement>('[data-result-count]');
+    const searchEmpty = root.querySelector<HTMLElement>('.search-empty');
     const storageError = root.querySelector<HTMLElement>('.selection-error');
-    if (!toolbar || !filter || !count || !empty || !storageError) {
-      throw new Error('Changelog selection controls are missing.');
+    if (!toolbar || !filter || !count || !empty || !searchPanel || !searchInput || !resultCount || !searchEmpty || !storageError) {
+      throw new Error('Changelog filter controls are missing.');
     }
 
+    const normalizeSearch = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+    const searchTerms = () => normalizeSearch(searchInput.value).split(' ').filter(Boolean);
     const items = Array.from(root.querySelectorAll<HTMLElement>('.update')).map((row) => {
       const checkbox = row.querySelector<HTMLInputElement>('.entry-selection input');
       if (!checkbox) throw new Error(`Changelog selection checkbox is missing: ${row.id}`);
-      return { row, checkbox };
+      const searchableContent = Array.from(
+        row.querySelectorAll<HTMLElement>('.entry-meta, .entry-title, .summary, .entry-body, .demo-body'),
+        (element) => element.textContent ?? '',
+      );
+      const date = row.querySelector<HTMLTimeElement>('time')?.dateTime ?? '';
+      return { row, checkbox, searchText: normalizeSearch([date, ...searchableContent].join(' ')) };
     });
     const categoryChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category-chip]'));
     let activeCategory = 'all';
@@ -285,17 +327,22 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     const refresh = () => {
       let total = 0;
       let visible = 0;
-      items.forEach(({ row, checkbox }) => {
+      const terms = searchTerms();
+      items.forEach(({ row, checkbox, searchText }) => {
         checkbox.checked = selected.has(checkbox.value);
         if (checkbox.checked) total++;
         const matchesSelection = !selectedOnly || checkbox.checked;
         const matchesCategory = activeCategory === 'all' || row.dataset.category === activeCategory;
-        row.hidden = !(matchesSelection && matchesCategory);
+        const matchesSearch = terms.every((term) => searchText.includes(term));
+        row.hidden = !(matchesSelection && matchesCategory && matchesSearch);
         if (!row.hidden) visible++;
       });
       count.textContent = String(total);
+      resultCount.textContent = String(visible);
       filter.setAttribute('aria-pressed', String(selectedOnly));
-      empty.hidden = !selectedOnly || visible > 0;
+      const hasEmptySelection = selectedOnly && total === 0;
+      empty.hidden = !hasEmptySelection;
+      searchEmpty.hidden = visible > 0 || hasEmptySelection;
     };
 
     const revealLinkedEntry = () => {
@@ -308,6 +355,9 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
         if (activeCategory !== 'all' && linked.row.dataset.category !== activeCategory) {
           activeCategory = 'all';
           syncCategoryChips();
+        }
+        if (!searchTerms().every((term) => linked.searchText.includes(term))) {
+          searchInput.value = '';
         }
       }
       refresh();
@@ -336,9 +386,11 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
       save();
       refresh();
     }, { signal });
+    searchInput.addEventListener('input', refresh, { signal });
     window.addEventListener('hashchange', revealLinkedEntry, { signal });
 
     revealLinkedEntry();
+    searchPanel.hidden = false;
     toolbar.hidden = false;
     root.querySelectorAll<HTMLElement>('.entry-selection').forEach((label) => { label.hidden = false; });
   }
@@ -480,6 +532,50 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     color: var(--c-neon-cyan);
   }
 
+  .search-panel { padding-top: 0.85rem; }
+  .search-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono-hud);
+    font-size: 0.75rem;
+  }
+  .search-heading label { color: var(--c-neon-cyan); }
+  .search-results { margin: 0; color: var(--c-fg-muted); }
+  .search-results [data-result-count] { color: var(--c-phosphor); font-weight: 600; }
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 0.8rem;
+    border: 1px solid rgb(var(--rgb-neon-cyan) / 0.25);
+    border-radius: var(--radius-ui);
+    background: var(--c-shadow-ink);
+    color: var(--c-neon-cyan);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-field:focus-within {
+    border-color: var(--c-neon-cyan);
+    box-shadow: 0 0 8px rgb(var(--rgb-neon-cyan) / 0.25);
+  }
+  .search-field svg { width: 1.1rem; height: 1.1rem; flex: none; }
+  .search-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--c-phosphor);
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .search-field input::placeholder { color: var(--c-fg-muted); opacity: 1; }
+  .search-field input:focus-visible { outline: none; }
+
   .category-filters {
     display: flex;
     flex-wrap: wrap;
@@ -573,7 +669,7 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     color: var(--c-crt-amber);
     font-size: 0.85rem;
   }
-  .selection-empty {
+  .selection-empty, .search-empty {
     padding: 1.35rem 1.5rem;
     border-radius: var(--radius-card);
     border: 1px solid rgb(var(--rgb-neon-cyan) / 0.22);
@@ -945,6 +1041,17 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     font-family: 'DotGothic16', monospace;
     color: var(--c-neon-cyan);
   }
+  :global(html[data-theme='retro']) .search-heading {
+    font-family: 'DotGothic16', monospace;
+  }
+  :global(html[data-theme='retro']) .search-field {
+    border: 1px dashed var(--c-neon-cyan);
+    border-radius: 0;
+  }
+  :global(html[data-theme='retro']) .search-field:focus-within {
+    border-style: solid;
+    box-shadow: 0 0 8px var(--c-neon-cyan);
+  }
   :global(html[data-theme='retro']) .category-chip {
     border: 2px solid rgb(var(--rgb-phosphor) / 0.25);
     border-radius: 0;
@@ -973,7 +1080,8 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     color: var(--c-shadow-ink);
     border-style: solid;
   }
-  :global(html[data-theme='retro']) .selection-empty {
+  :global(html[data-theme='retro']) .selection-empty,
+  :global(html[data-theme='retro']) .search-empty {
     border: 1px dashed var(--c-neon-cyan);
     border-radius: 0;
     background: var(--c-midnight);
