@@ -42,6 +42,22 @@ body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="
   grid-row: 2 / span 2;
 }
 
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .links-aside > div {
+  row-gap: 6px;
+}
+
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .links-aside-title {
+  margin-bottom: 8px;
+}
+
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .links-aside-group {
+  margin-bottom: 4px;
+}
+
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .links-aside-item + .links-aside-item {
+  margin-top: 3px;
+}
+
 body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .ctl-widget {
   font-size: 22px;
 }
@@ -141,6 +157,14 @@ body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="
 
 body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .cli-commands table :is(th, td):first-child {
   width: 180px;
+}
+
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .cli-sandbox > div:first-child table :is(th, td):first-child {
+  width: 110px;
+}
+
+body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .cli-sandbox > div:last-child table :is(th, td):first-child {
+  width: 210px;
 }
 
 body.present-mode .playbook-detail[data-category="develop"][data-playbook-slug="cli"] .cli-commands table :is(th, td) {

@@ -37,6 +37,9 @@ links:
     label: About cloud sandboxes
     url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
   - group: 🛡️ Sandbox
+    label: Sandbox billing
+    url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes
+  - group: 🛡️ Sandbox
     label: Using local sandboxing
     url: https://docs.github.com/en/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing
   - group: 🤖 Non-interactive mode
@@ -282,15 +285,56 @@ The redesigned terminal UI is **enabled by default**. Choose your theme with **`
 
 </div>
 
-## 🛡️ Sandboxes <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+<!-- Preserve the original heading fragment for existing links. -->
 
-Both are **generally available** (as of 2026-11-06).
+## <span id="&#xfe0f;-sandboxes--docs">🛡️ Sandboxes</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-cli-sandbox-size" class="demo-toggle" /><label class="h2-demo" for="demo-cli-sandbox-size">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-cli-sandbox-size" aria-label="Close demo steps"></label>
+<div class="demo-window" role="group" aria-label="Demo steps">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Sandbox size</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-cli-sandbox-size" aria-label="Close">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">OPEN REPOSITORY SETTINGS</p>
+<p>Open <a class="retro-link" href="https://github.com/theomonfort/theomonfort/settings/copilot/coding_agent" target="_blank" rel="noopener noreferrer">theomonfort → Copilot coding agent ↗</a> with an account that can access repository settings.</p>
+<p>Other repositories: <code class="demo-path">Settings → Copilot → Cloud agent</code> (<code class="demo-path">github.com/OWNER/REPO/settings/copilot/coding_agent</code>)</p>
+</li>
+<li>
+<p class="demo-step-title">FIND THE SIZE SETTING</p>
+<p>Under <code class="demo-path">Sandbox resources</code>, locate <code class="demo-path">Sandbox size</code>.</p>
+</li>
+<li>
+<p class="demo-step-title">CHOOSE A SIZE</p>
+<p>Select <code class="demo-path">Small</code>, <code class="demo-path">Medium</code>, or <code class="demo-path">Large</code>.</p>
+<p class="demo-out">The selection is saved automatically for this repository.</p>
+</li>
+</ol>
+</div>
+</div>
+
+Both are **generally available** (2026-11-06). Cloud sizes reported 2026-10-22.
+
+<div class="cli-commands cli-sandbox">
+<div>
 
 | | 🖥️ Local sandbox | ☁️ Cloud sandbox |
 |---|---|---|
 | **GA** | 2026-10-07 | 2026-10-28 |
 | **Enable** | `/sandbox enable` | `copilot --cloud` (interactive only) |
 | **Runs on** | macOS / Linux / updated Windows 11 | GitHub-hosted Linux, resumable |
+
+</div>
+<div>
+
+| ☁️ Cloud size | vCPU | RAM (GB) | Disk (GB) |
+|---|---:|---:|---:|
+| S / unset | 2 | 8 | 20 |
+| Limited | 1 | 3 | 20 |
+| M | 4 | 16 | 30 |
+| L | 8 | 32 | 40 |
+
+</div>
+</div>
 
 Local is **off by default**; file-tool policy checks are best-effort, remote MCP is excluded. Cloud requires a **paid Copilot plan**.
 

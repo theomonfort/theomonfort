@@ -37,6 +37,9 @@ links:
     label: About cloud sandboxes
     url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
   - group: 🛡️ Sandbox
+    label: Sandbox の課金
+    url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes
+  - group: 🛡️ Sandbox
     label: Using local sandboxing
     url: https://docs.github.com/en/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing
   - group: 🤖 非対話モード
@@ -282,15 +285,56 @@ slash command でセッションを管理する。
 
 </div>
 
-## 🛡️ Sandbox <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+<!-- Preserve the original heading fragment for existing links. -->
 
-どちらも **一般提供済み** (2026-11-06 時点)。
+## <span id="&#xfe0f;-sandbox--docs">🛡️ Sandbox</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-cli-sandbox-size" class="demo-toggle" /><label class="h2-demo" for="demo-cli-sandbox-size">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-cli-sandbox-size" aria-label="デモ手順を閉じる"></label>
+<div class="demo-window" role="group" aria-label="デモ手順">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Sandbox size</span><span class="demo-note">発表者専用</span><label class="demo-close" for="demo-cli-sandbox-size" aria-label="閉じる">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">リポジトリ設定を開く</p>
+<p>リポジトリ設定にアクセスできるアカウントで <a class="retro-link" href="https://github.com/theomonfort/theomonfort/settings/copilot/coding_agent" target="_blank" rel="noopener noreferrer">theomonfort → Copilot coding agent ↗</a> を開く。</p>
+<p>他のリポジトリ：<code class="demo-path">Settings → Copilot → Cloud agent</code>（<code class="demo-path">github.com/OWNER/REPO/settings/copilot/coding_agent</code>）</p>
+</li>
+<li>
+<p class="demo-step-title">サイズ設定を探す</p>
+<p><code class="demo-path">Sandbox resources</code> にある <code class="demo-path">Sandbox size</code> を確認する。</p>
+</li>
+<li>
+<p class="demo-step-title">サイズを選択する</p>
+<p><code class="demo-path">Small</code>、<code class="demo-path">Medium</code>、<code class="demo-path">Large</code> から選ぶ。</p>
+<p class="demo-out">選択したサイズはこのリポジトリに自動保存される。</p>
+</li>
+</ol>
+</div>
+</div>
+
+どちらも **一般提供済み**（2026-11-06 時点）。Cloud サイズは 2026-10-22 時点。
+
+<div class="cli-commands cli-sandbox">
+<div>
 
 | | 🖥️ ローカル Sandbox | ☁️ クラウド Sandbox |
 |---|---|---|
 | **GA** | 2026-10-07 | 2026-10-28 |
 | **起動** | `/sandbox enable` | `copilot --cloud` (対話専用) |
 | **実行環境** | macOS / Linux / 対応更新済みの Windows 11 | GitHub ホストの Linux。再開可能 |
+
+</div>
+<div>
+
+| ☁️ Cloud サイズ | vCPU | RAM (GB) | Disk (GB) |
+|---|---:|---:|---:|
+| S / 未設定 | 2 | 8 | 20 |
+| 制限付き | 1 | 3 | 20 |
+| M | 4 | 16 | 30 |
+| L | 8 | 32 | 40 |
+
+</div>
+</div>
 
 ローカルは **デフォルト OFF**。ファイルツールのポリシー適用はベストエフォート、リモート MCP は対象外。クラウドは **Copilot 有料プラン** が必要。
 
