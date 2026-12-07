@@ -40,7 +40,7 @@ export const NAV_HINT_SLIDES: Record<string, number[]> = {
   'copilot-chat': [1, 5],
   'governance': [10],
   'secret-scanning': [2, 7],
-  'code-quality': [4],
+  'code-quality': [4, 9],
   'copilot-memory': [3],
   'pull-requests': [6, 7],
   'custom-agent': [2],

@@ -6,8 +6,8 @@ category: security
 status: "Public preview"
 source: "https://github.blog/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/"
 demoLinks:
-  - label: "octodemo/tj-node-epl (regular uploads from main)"
-    url: "https://github.com/octodemo/tj-node-epl"
+  - label: "octodemo/tj-node-epl → Code coverage"
+    url: "https://github.com/octodemo/tj-node-epl/security/quality/code-coverage"
   - label: "Docs → Viewing code coverage for your repository"
     url: "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/maintain-quality-code/view-repository-coverage"
 demo:

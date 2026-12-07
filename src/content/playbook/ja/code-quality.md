@@ -51,6 +51,9 @@ links:
     label: GitHub Code Quality billing
     url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-code-quality
   - group: 📰 発表
+    label: "リポジトリの Code coverage ビュー（2026-12-04）"
+    url: https://github.blog/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/
+  - group: 📰 発表
     label: "Remediate Code Quality findings with agentic autofix (2026-09-09)"
     url: https://github.blog/changelog/2026-09-09-remediate-code-quality-findings-with-agentic-autofix/
   - group: 📰 発表
@@ -302,3 +305,39 @@ PR での強制は新しい負債を止める。既存の負債がどこにあ�
 - 🔌 **API** — リポジトリの有効化と finding の取得を自動化し、独自のレポートに活用
 
 > 🎯 Dashboard で品質負債の場所を把握し、ruleset で新たな負債の追加を止める。
+
+## リポジトリのカバレッジ推移 <a class="h2-doc" href="https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/maintain-quality-code/view-repository-coverage" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-code-quality-coverage" class="demo-toggle" /><label class="h2-demo" for="demo-code-quality-coverage">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-code-quality-coverage" aria-label="デモ手順を閉じる"></label>
+<div class="demo-window" role="group" aria-label="デモ手順">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Code coverage</span><span class="demo-note">発表者専用</span><label class="demo-close" for="demo-code-quality-coverage" aria-label="閉じる">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">ビューを開く</p>
+<p><a class="retro-link" href="https://github.com/octodemo/tj-node-epl/security/quality/code-coverage" target="_blank" rel="noopener noreferrer">octodemo/tj-node-epl → Code coverage ↗</a></p>
+<p class="demo-out">Total line coverage と Line coverage over time が表示される。</p>
+</li>
+<li>
+<p class="demo-step-title">推移を見る</p>
+<p><b>Period:</b> <code class="demo-path">Last 90 days</code></p>
+<p class="demo-out">Lines covered と Lines to cover の日次推移。</p>
+</li>
+<li>
+<p class="demo-step-title">目標を設定</p>
+<p>Total line coverage の ⚙️ をクリックし、目標を入力（例：<code class="demo-path">60</code>）。</p>
+<p class="demo-out">カードに目標とのギャップが表示される（マージはブロックしない）。</p>
+</li>
+</ol>
+</div>
+</div>
+
+<b>デフォルトブランチ</b>のカバレッジと推移をリポジトリ単位で表示（プレビュー）。
+
+| 表示 | 内容 |
+| --- | --- |
+| 🎯 **現在値** | 実行された行 ÷ 実行可能な行。複数レポートの重複行は 1 回 |
+| 📈 **推移** | 1 日 1 回のスナップショット（14 / 30 / 90 日） |
+| ⚙️ **目標** | Admin / Maintainer が設定。表示のみ、マージは止めない |
+
+> ⚠️ main から Cobertura XML を定期的にアップロードしないと推移は伸びない。GHES は対象外。

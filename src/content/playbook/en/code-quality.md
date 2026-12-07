@@ -51,6 +51,9 @@ links:
     label: GitHub Code Quality billing
     url: https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-code-quality
   - group: 📰 Announcement
+    label: "Repository code coverage view in public preview (2026-12-04)"
+    url: https://github.blog/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/
+  - group: 📰 Announcement
     label: "Remediate Code Quality findings with agentic autofix (2026-09-09)"
     url: https://github.blog/changelog/2026-09-09-remediate-code-quality-findings-with-agentic-autofix/
   - group: 📰 Announcement
@@ -302,3 +305,39 @@ Pull-request enforcement stops new debt. Dashboards and APIs tell you where the 
 - 🔌 **APIs** — manage repository enablement and retrieve findings for your own reporting
 
 > 🎯 Dashboards tell you where quality debt lives; rulesets stop teams from adding more.
+
+## Repository coverage over time <a class="h2-doc" href="https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/maintain-quality-code/view-repository-coverage" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-code-quality-coverage" class="demo-toggle" /><label class="h2-demo" for="demo-code-quality-coverage">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-code-quality-coverage" aria-label="Close demo steps"></label>
+<div class="demo-window" role="group" aria-label="Demo steps">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Code coverage</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-code-quality-coverage" aria-label="Close">&#10005;</label></div>
+<ol class="demo-steps">
+<li>
+<p class="demo-step-title">OPEN THE VIEW</p>
+<p><a class="retro-link" href="https://github.com/octodemo/tj-node-epl/security/quality/code-coverage" target="_blank" rel="noopener noreferrer">octodemo/tj-node-epl → Code coverage ↗</a></p>
+<p class="demo-out">Total line coverage and Line coverage over time are shown.</p>
+</li>
+<li>
+<p class="demo-step-title">SHOW THE TREND</p>
+<p><b>Period:</b> <code class="demo-path">Last 90 days</code></p>
+<p class="demo-out">Daily Lines covered vs Lines to cover.</p>
+</li>
+<li>
+<p class="demo-step-title">SET A GOAL</p>
+<p>Click ⚙️ next to Total line coverage and enter a goal (for example <code class="demo-path">60</code>).</p>
+<p class="demo-out">The card shows the gap to the goal (merges are not blocked).</p>
+</li>
+</ol>
+</div>
+</div>
+
+<b>Default-branch</b> coverage and its trend, per repository (preview).
+
+| View | What it shows |
+| --- | --- |
+| 🎯 **Current** | Executed lines ÷ executable lines. Overlapping reports count once |
+| 📈 **History** | One snapshot per day (14 / 30 / 90 days) |
+| ⚙️ **Goal** | Set by admins / maintainers. Display only, never blocks merges |
+
+> ⚠️ The trend only grows if main uploads Cobertura XML regularly. Not on GHES.
