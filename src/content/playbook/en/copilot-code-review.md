@@ -28,6 +28,8 @@ links:
     url: https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/optimize-code-reviews
   - label: Blog — 60M Copilot code reviews
     url: https://github.blog/ai-and-ml/github-copilot/60-million-copilot-code-reviews-and-counting/
+  - label: Blog — More agents, fewer blind spots (Lite / Balanced / Max)
+    url: https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
   - group: 📰 Recent Changelog
     label: "AGENTS.md support and UI improvements (2026-06-18)"
     url: https://github.blog/changelog/2026-06-18-copilot-code-review-agents-md-support-and-ui-improvements
@@ -181,7 +183,7 @@ Copilot code review runs on an **agentic architecture**, executing on **GitHub A
 <summary class="det-btn"><span class="det-name"><b>Max</b> / $1.50 to $25</span></summary>
 <div class="det-pane">
 <p class="det-head"><span class="det-title">Max / Public preview</span></p>
-<p class="det-why"><b>High-risk PRs:</b> independent high-reasoning agents across providers, with findings reconciled and verified. Deepest analysis, more time and AI credits.</p>
+<p class="det-why"><b>High-risk PRs:</b> independent high-reasoning agents across providers, with findings reconciled and verified. Deepest analysis, more time and AI credits.<br /><a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">Blog: More agents, fewer blind spots ↗</a></p>
 </div>
 </details>
 <details class="det-pick" name="review-effort">

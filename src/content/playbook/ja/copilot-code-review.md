@@ -28,6 +28,8 @@ links:
     url: https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/optimize-code-reviews
   - label: Blog — 60M Copilot code reviews
     url: https://github.blog/ai-and-ml/github-copilot/60-million-copilot-code-reviews-and-counting/
+  - label: Blog — More agents, fewer blind spots (Lite / Balanced / Max)
+    url: https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
   - group: 📰 Recent Changelog
     label: "AGENTS.md 対応・UI 改善 (2026-06-18)"
     url: https://github.blog/changelog/2026-06-18-copilot-code-review-agents-md-support-and-ui-improvements
@@ -181,7 +183,7 @@ Copilot Code Review は **エージェント型アーキテクチャ**で動作�
 <summary class="det-btn"><span class="det-name"><b>Max</b> / $1.50 〜 $25</span></summary>
 <div class="det-pane">
 <p class="det-head"><span class="det-title">Max / Public preview</span></p>
-<p class="det-why"><b>高リスクな PR 向け</b>。複数プロバイダーの高推論エージェントで独立に分析し、指摘を照合、検証。最も深く調べる分、時間とクレジットが増える。</p>
+<p class="det-why"><b>高リスクな PR 向け</b>。複数プロバイダーの高推論エージェントで独立に分析し、指摘を照合、検証。最も深く調べる分、時間とクレジットが増える。<br /><a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">Blog: More agents, fewer blind spots ↗</a></p>
 </div>
 </details>
 <details class="det-pick" name="review-effort">
