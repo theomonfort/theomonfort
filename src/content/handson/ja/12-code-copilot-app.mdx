@@ -3,7 +3,7 @@ title: "CODE: Copilot App / Projects（任意）"
 order: 11
 stepSlug: "code-copilot-app"
 duration: 20
-summary: "任意の発展編として、Copilot App の Project と Word 仕様書で参照リポジトリを適応し、AI 駆動開発のこれからを体験します。"
+summary: "任意の発展編として、Copilot App の Project にユーザーのフィードバックと3つのリポジトリを渡し、テーマを選んで複数のセッションを並列に進めます。"
 ---
 
 import Aside from '../../../components/handson/Aside.astro';
@@ -12,58 +12,59 @@ import Aside from '../../../components/handson/Aside.astro';
 使うのは **GitHub Copilot App の Project** であり、Issue を管理する GitHub Projects ではありません。[プレイブック / Copilot App](/theomonfort/playbook/copilot-app/) と [Projects の公式ドキュメント](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects)を参照してください。
 </Aside>
 
-**任意の発展編です。** 3D と読み取り専用の知識グラフを通じて、AI 駆動開発のこれからを体験します。基本コースだけを進める場合はこのパートをスキップし、[Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進めます。
+**任意の発展編です。** 1つのタスクなら1つのセッションで十分です。Project が役立つのは、より大きな目標があるときです。ここでは、ユーザーのフィードバックを複数の改善に分け、Copilot に並列で進めてもらいます。基本コースだけを進める場合は [Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進んでください。
 
 <span id="121--リポジトリと仕様書を集める"></span>
 
-### 11.1 — リポジトリと仕様書を集める
+### 11.1 — Project を作成する
 
-まず **Codespaces の作業を保存、コミット、push** し、Test & Secure の PR をレビューしてマージします。ハンズオン repo にアクセスできるアカウントで Copilot App を開きます。古いローカルの `main` ではなく、このレビュー済みの状態から続けてください。
+まず **Codespaces の作業をコミットして push** し、Test & Secure の PR をマージします。ハンズオン repo にアクセスできるアカウントで Copilot App を開きます。
 
-1. **Projects の横にある +** から、このサイト用の Project を作成します。
-2. 次の3リポジトリを Project に追加します。実装先は自分のハンズオンリポジトリだけです。
-3. [Word 仕様書をダウンロード](/theomonfort/handson/copilot-app-project-brief.docx)し、**Library → Add → Add file…** で添付します。
+1. **Projects** の横にある **+** から Project を作成します。
+2. 次の3つのリポジトリを追加します。
 
 <table>
   <thead>
     <tr><th scope="col">リポジトリ</th><th scope="col">役割</th></tr>
   </thead>
   <tbody>
-    <tr><td>自分で作成したハンズオンリポジトリ</td><td>実装の変更はすべてここで行う</td></tr>
-    <tr><td><a href="https://github.com/irl-odyssey/zettelkasten">irl-odyssey/zettelkasten</a></td><td>グラフ、検索、ノート閲覧の読み取り専用の参照</td></tr>
-    <tr><td><a href="https://github.com/irl-odyssey/3d-solar-system">irl-odyssey/3d-solar-system</a></td><td>Three.js デザインの読み取り専用の参照</td></tr>
+    <tr><td>自分のハンズオンリポジトリ</td><td>変更するのはこのリポジトリだけ</td></tr>
+    <tr><td><a href="https://github.com/irl-odyssey/3d-solar-system">irl-odyssey/3d-solar-system</a></td><td>Three.js の3Dマップの読み取り専用の参照</td></tr>
+    <tr><td><a href="https://github.com/irl-odyssey/zettelkasten">irl-odyssey/zettelkasten</a></td><td>検索付きノートグラフの読み取り専用の参照</td></tr>
   </tbody>
 </table>
 
-太陽系の参照は、太陽と天文学上の8惑星、紺とアンバーの配色、詳細パネルという、サイトとは異なる構成です。そのままコピーせず、データと操作を **SDLC のカテゴリ、Playbook のルート、レトロテーマ**に合わせます。
+3. [ユーザーのフィードバックをダウンロード](/theomonfort/handson/playbook-feedback.ja.md)し、**Library → Add → Add file…** で追加します。Library でクリックすると内容を確認できます。
 
 <span id="122--比較してから計画を承認する"></span>
 
-### 11.2 — 比較してから計画を承認する
+### 11.2 — フィードバックをテーマに分ける
 
-リポジトリ名を置き換え、次の1つのプロンプトを Project に送信します。
+リポジトリ名を置き換え、次のプロンプトを Project に送信します。
 
 ```text
-Library の Word 仕様書を読み、3つのリポジトリを比較してください。
+Library のフィードバックを読み、テーマごとにまとめて優先順位を提案してください。
+テーマごとに、役立つ参照リポジトリと、<自分のハンズオンrepo> にすでにあるものを示してください。
 変更可能なのは <自分のハンズオンrepo> だけで、irl-odyssey の2つは読み取り専用の参照です。
-最新の main を基点に、現在の機能とテストを最初に確認してください。
-太陽系を SDLC のカテゴリ、Playbook のルート、レトロテーマに合わせることと、
-同梱ノートで読み取り専用 Zettelkasten を統合することを、1つの計画とテスト案にまとめてください。
-ライセンス、既存機能、コンテンツを維持してください。
-仕様書の読み取り専用設定に従い、訪問者の編集、ノート書き込みリクエストやバックエンドを設けないでください。
-私の承認を待ってから、自分の repo の専用ブランチに両方の統合と合意したテストを実装してください。
-既存機能は重複させず再利用してください。
-関連するチェックを実行し、レビューできる差分と結果を示して、自分で起動したブラウザーとサーバーを停止してください。
+まだコードは変更せず、私がテーマを選ぶまで待ってください。
 ```
 
-提案された計画とテストを確認し、会話で承認します。
+**3Dマップ**、**知識グラフ**、**装備の部屋**、**チェンジログページ**などのテーマが出てきます。`checkpoint3` を使った場合、3Dマップとグラフはすでにあるので、改善案を提案してもらいます。
 
 <span id="123--統合結果をレビューする"></span>
 
-### 11.3 — 統合結果をレビューする
+### 11.3 — テーマを並列で進める
 
-**Overview** と会話で、3D の移動先がサイトのカテゴリとルートに合い、既存機能が引き続き動くことを確認します。グラフ探索、検索、ノート閲覧、リンクが、編集やノート書き込みリクエストなしで使えることも確認してください。
+2〜3個のテーマを選んで、次のプロンプトを送信します。
 
-実装先だけの差分、テスト結果、ライセンス表記を確認し、統合 PR を作成してレビュー、マージします。
+```text
+選んだテーマごとにセッションを1つずつ並列で開始し、それぞれ専用ブランチと PR を作成してください。
+参照をそのままコピーせず、SDLC のカテゴリ、ルート、レトロテーマに合わせてください。
+知識グラフは読み取り専用にし、編集、ノート作成、書き込みリクエストを設けないでください。
+既存のページ、リンク、プレゼンモードは維持し、関連するテストを追加して実行してください。
+自分で起動したブラウザーとサーバーは停止してください。
+```
 
-[Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進みます。発展編の統合は、このパートの前提ではありません。
+**Overview** でセッションの進捗を確認します。**Needs input** に表示された項目に答え、PR を1つずつレビューしてマージします。マージ後に PR が競合した場合は、Project に更新を依頼してください。
+
+[Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進みます。このパートは Part 12 の前提ではありません。
