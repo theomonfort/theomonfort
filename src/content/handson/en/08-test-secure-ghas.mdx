@@ -1,0 +1,99 @@
+---
+title: "TEST & SECURE: GHAS"
+order: 10
+stepSlug: "test-secure-ghas"
+duration: 10
+summary: "Turn on Secret Protection, Dependabot, CodeQL and Code Quality, then check the new checks on your still-open test PR before merging."
+---
+
+import Aside from '../../../components/handson/Aside.astro';
+
+<Aside type="reference">
+
+**📖 Reference**: See the [GHAS](/theomonfort/en/playbook/github-advanced-security/?present=1), [Secret Scanning](/theomonfort/en/playbook/secret-scanning/?present=1), [Code Scanning](/theomonfort/en/playbook/code-scanning/?present=1) and [Dependabot](/theomonfort/en/playbook/dependabot/?present=1) slides.
+
+</Aside>
+
+Keep the test PR from [Part 9](/theomonfort/en/handson/test-secure-actions/) **open**. Here you turn on the security features, then check that the same PR gets the new checks before merging. Passing browser tests does not replace security checks.
+
+<span id="101--open-the-advanced-security-settings"></span>
+
+### 10.1 — Open the Advanced Security settings
+
+In your repository, go to **Settings** → sidebar **Security and quality** → **Advanced Security**. Every feature below is enabled on this page (except Code Quality, which has its own page in the same section).
+
+<span id="102--secret-protection-and-push-protection"></span>
+
+### 10.2 — Secret Protection and Push Protection
+
+1. Next to **Secret Protection**, click **Enable** → confirm with **Enable Secret Protection**
+2. In the same section, click **Enable** next to **Push protection**
+
+- **Secret Protection**: detects leaked secrets in the repository and raises alerts in the **Security** tab.
+- **Push protection**: **blocks a push** that contains a secret from a supported provider (GitHub, AWS, Azure…). Bypassing it still leaves an alert.
+
+<span id="103--dependabot"></span>
+<span id="81--enable-dependabot"></span>
+<span id="91--enable-dependabot"></span>
+<span id="101--enable-dependabot"></span>
+
+### 10.3 — Dependabot
+
+1. In the **Dependabot** section, enable **Dependency graph**, **Dependabot alerts** and **Dependabot security updates**
+2. Enable **Dependabot version updates** → an editor opens `.github/dependabot.yml`; change `package-ecosystem: ""` to **`"npm"`**
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+```
+
+3. **Commit changes…** → **Create a new branch and start a pull request** → create and merge the PR (the Ruleset blocks direct commits to `main`)
+
+- **Security updates**: automatically open PRs that fix vulnerable dependencies.
+- **Version updates**: open PRs that keep dependencies up to date, on the `dependabot.yml` schedule.
+
+<span id="104--codeql-default-setup"></span>
+<span id="111--enable-codeql"></span>
+
+### 10.4 — CodeQL (Default setup)
+
+**Code scanning** → **CodeQL analysis** → **Set up** → **Default** → **Enable CodeQL**
+
+**Default setup** needs no config file. It detects the languages (here JavaScript/TypeScript), uses the standard query suite, and runs on pushes and PRs to the default branch plus a weekly schedule. Results appear in **Security** → **Code scanning**, and PRs get comments on the affected lines.
+
+<span id="105--code-quality"></span>
+
+### 10.5 — Code Quality (if available)
+
+**Settings** → **Security and quality** → **Code quality** → **Enable code quality** → **Save changes**
+
+It finds maintainability and reliability issues on PRs and the default branch. If the menu is missing, your enterprise has not allowed it; skip this step.
+
+<span id="106--check-the-test-pr-then-merge"></span>
+
+### 10.6 — Check the test PR, then merge
+
+Go back to the Part 9 test PR. Push an empty commit to run the new checks:
+
+```bash
+git commit --allow-empty -m "run security checks"
+git push
+```
+
+<Aside type="positive">
+
+**What you should see**:
+
+- **PR checks**: **CodeQL** (and **Code Quality** if enabled) now run next to your E2E tests.
+- **Pull requests tab**: **Dependabot** opens dependency update PRs.
+- **Push protection**: from now on, pushes containing provider secrets are blocked.
+
+</Aside>
+
+Once all checks are reviewed, review and merge the test PR. Review Dependabot PRs and merge them if you want.
+
+Then continue to the optional [Part 11: Copilot App / Projects](/theomonfort/en/handson/code-copilot-app/), or skip to [Part 12: Operate](/theomonfort/en/handson/operate-agentic-workflow/).

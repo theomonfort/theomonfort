@@ -89,9 +89,9 @@ Escape and slide-link reload, each with a concrete expected result.
 Ask which tests I want, then wait. Do not generate them yet.
 ```
 
-Check that browser tools actually ran, then review all test cases in **`specs/presentation.md`**.
+Check that browser tools actually ran, then review all test cases in **`specs/presentation.md`**. In real projects you would pick which tests to add; **in this hands-on, just approve them all.**
 
-#### Generate and run the chosen tests
+#### Generate and run the tests
 
 Select **`playwright-test-generator`**, attach **`specs/presentation.md`**, and send:
 
@@ -127,8 +127,8 @@ Upload the test report as an artifact on failure.
 <span id="102--create-an-actions-workflow-that-runs-automatically-on-prs"></span>
 <span id="112--create-an-actions-workflow-that-runs-automatically-on-prs"></span>
 
-### 9.4 — Check the PR, then continue to security
+### 9.4 — Open the PR and keep it open for security
 
-Commit/push and open the test PR, linked to the existing Issue. Inspect its Actions check and report. Review and merge any prerequisite PR first (including checkpoint2 if used), then the test PR. Keep your agreed tests and instructions; no checkpoint import is needed here.
+Commit/push and open the test PR, linked to the existing Issue. Inspect its Actions check and report. Review and merge any prerequisite PR first (including checkpoint2 if used).
 
-**Continue with [Part 10: Dependabot](/theomonfort/en/handson/test-secure-dependabot/), [Part 11: CodeQL](/theomonfort/en/handson/test-secure-codeql/), then [GHAS](/theomonfort/en/playbook/github-advanced-security/?present=1).** Passing browser tests does not replace security checks.
+**Do not merge the test PR yet.** In [Part 10: GHAS](/theomonfort/en/handson/test-secure-ghas/) you turn on security features, check that this PR gets the new checks, then merge it.

@@ -1,6 +1,6 @@
 ---
 title: "OPERATE: Agentic Workflow"
-order: 13
+order: 12
 stepSlug: "operate-agentic-workflow"
 duration: 15
 summary: "Combine GitHub Actions with Copilot (AI) to experience an Agentic Workflow that detects code changes and runs autonomous tasks on its own."
@@ -16,11 +16,13 @@ import Aside from '../../../components/handson/Aside.astro';
 
 **What is an Agentic Workflow?**: A mechanism that leverages Copilot inside GitHub Actions workflows to execute autonomous tasks (report generation, documentation updates, code fixes, etc.) in response to repository changes.
 
-Use your reviewed, merged working state; the core site after Part 11 is enough. Optional Projects, 3D and Zettelkasten are not prerequisites. This workflow is a separate exercise, not prebuilt in checkpoint3.
+Use your reviewed, merged working state; the core site after Part 10 is enough. Optional Projects, 3D and Zettelkasten are not prerequisites. This workflow is a separate exercise, not prebuilt in checkpoint3.
 
 <span id="141--verify-the-copilot-policy-and-workflow-permissions"></span>
 
-### 13.1 — Verify the Copilot policy and Workflow permissions
+<span id="131--verify-the-copilot-policy-and-workflow-permissions"></span>
+
+### 12.1 — Verify the Copilot policy and Workflow permissions
 
 Previously you had to create and store a Personal Access Token (PAT) to use Copilot, but it now runs on the built-in GitHub Actions `GITHUB_TOKEN`, so a **PAT is no longer needed**. This eliminates the operational and security risks of managing long-lived PATs.
 
@@ -31,7 +33,7 @@ When you run in an organization-owned repository, the AI credits consumed are bi
 1. In your Organization, go to **Settings** → **Copilot** → **Policies**
 2. Confirm **Allow use of Copilot CLI billed to the organization** is enabled (it's on by default if the existing **Copilot CLI** policy is enabled)
 
-To enable billing to the organization, add `copilot-requests: write` to the `permissions` section in your workflow's front matter (it's included in the prompt in 13.3).
+To enable billing to the organization, add `copilot-requests: write` to the `permissions` section in your workflow's front matter (it's included in the prompt in 12.3).
 
 <Aside type="positive">
 
@@ -46,7 +48,9 @@ To enable billing to the organization, add `copilot-requests: write` to the `per
 
 <span id="142--if-youre-not-on-a-codespace-install-the-gh-aw-extension"></span>
 
-### 13.2 — (If you're not on a Codespace) Install the gh-aw extension
+<span id="132--if-youre-not-on-a-codespace-install-the-gh-aw-extension"></span>
+
+### 12.2 — (If you're not on a Codespace) Install the gh-aw extension
 
 The `gh aw` command that compiles Agentic Workflows is provided by the GitHub CLI extension **gh-aw**. The workshop Codespace already has it **pre-installed**, so you can skip this step. Only if you're working locally and don't have it yet, run:
 
@@ -62,7 +66,9 @@ gh extension install github/gh-aw
 
 <span id="143--create-a-daily-repo-status-workflow"></span>
 
-### 13.3 — Create a Daily Repo Status workflow
+<span id="133--create-a-daily-repo-status-workflow"></span>
+
+### 12.3 — Create a Daily Repo Status workflow
 
 Let's create an Agentic Workflow that automatically reports today's repository activity.
 

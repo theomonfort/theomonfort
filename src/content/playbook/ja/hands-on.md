@@ -77,10 +77,11 @@ flowchart TB
 
 最短ルート — ブラウザだけで完結:
 
-1. 🌐 リポジトリを開く: <a class="retro-link" href="https://github.com/theomonfort/Github-copilot-workshop" target="_blank" rel="noopener noreferrer">theomonfort/Github-copilot-workshop ↗</a>
-2. 🟢 緑の **Code** ボタン → **Codespaces** タブ → **Create codespace on main**
-3. 📖 ハンズオンを開く: <a class="retro-link" href="/theomonfort/handson/">ハンズオンを開く →</a>
-4. ⌨️ 1 ステップずつ進めながら Copilot に話しかける
+1. 🌐 テンプレートを開く: <a class="retro-link" href="https://github.com/theomonfort/Github-copilot-workshop" target="_blank" rel="noopener noreferrer">theomonfort/Github-copilot-workshop ↗</a>
+2. 📋 **Use this template** → **Create a new repository** で自分のリポジトリを作成
+3. 🟢 作成したリポジトリで緑の **Code** ボタン → **Codespaces** タブ → **Create codespace on main**
+4. 📖 ハンズオンを開く: <a class="retro-link" href="/theomonfort/handson/">ハンズオンを開く →</a>
+5. ⌨️ 1 ステップずつ進めながら Copilot に話しかける
 
 > 💡 ローカルに環境が無くても OK。Codespaces で必要な拡張機能・依存関係はすべて準備済みです。
 > 🤖 ワークショップ中に詰まったら、その場で Copilot Chat に質問するのも学びの一部です。

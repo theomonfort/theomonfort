@@ -89,9 +89,9 @@ Chat のエージェント選択で **`playwright-test-planner`** を選び、�
 どれを追加するか私に質問して待ってください。まだ生成しないでください。
 ```
 
-ブラウザーツールが実際に動いたことを確認し、**`specs/presentation.md`** の全テストケースをレビューします。
+ブラウザーツールが実際に動いたことを確認し、**`specs/presentation.md`** の全テストケースをレビューします。実際の開発では追加するテストを選びますが、**このハンズオンでは考えずにすべて承認します。**
 
-#### 選んだテストを生成して実行する
+#### テストを生成して実行する
 
 **`playwright-test-generator`** を選び、**`specs/presentation.md`** を添付して送信します。
 
@@ -126,8 +126,8 @@ Node 22、npm ci、対応する Chromium を使い、headless で実行してく
 <span id="102--pr-で自動実行する-actions-ワークフローを作成する"></span>
 <span id="112--pr-で自動実行する-actions-ワークフローを作成する"></span>
 
-### 9.4 — PR を確認してからセキュリティへ進む
+### 9.4 — PR を作成し、開いたままセキュリティへ進む
 
-コミットして push し、既存 Issue に関連付けたテスト PR を作ります。Actions のチェックとレポートを確認してください。前提の PR（利用した場合は checkpoint2 も）を先にレビューしてマージし、続けてテスト PR をマージします。合意したテストと指示を残し、この段階ではチェックポイントを取り込みません。
+コミットして push し、既存 Issue に関連付けたテスト PR を作ります。Actions のチェックとレポートを確認してください。前提の PR（利用した場合は checkpoint2 も）は先にレビューしてマージします。
 
-**続けて [Part 10: Dependabot](/theomonfort/handson/test-secure-dependabot/)、[Part 11: CodeQL](/theomonfort/handson/test-secure-codeql/)、[GHAS](/theomonfort/playbook/github-advanced-security/?present=1) を扱います。** ブラウザーテストの成功はセキュリティチェックの代わりにはなりません。
+**テスト PR はまだマージしません。** [Part 10: GHAS](/theomonfort/handson/test-secure-ghas/) でセキュリティ機能を有効化し、この PR に新しいチェックが付くことを確認してからマージします。

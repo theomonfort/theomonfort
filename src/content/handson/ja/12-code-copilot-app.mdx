@@ -1,6 +1,6 @@
 ---
 title: "CODE: Copilot App / Projects（任意）"
-order: 12
+order: 11
 stepSlug: "code-copilot-app"
 duration: 20
 summary: "任意の発展編として、Copilot App の Project と Word 仕様書で参照リポジトリを適応し、AI 駆動開発のこれからを体験します。"
@@ -12,9 +12,11 @@ import Aside from '../../../components/handson/Aside.astro';
 使うのは **GitHub Copilot App の Project** であり、Issue を管理する GitHub Projects ではありません。[プレイブック / Copilot App](/theomonfort/playbook/copilot-app/) と [Projects の公式ドキュメント](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects)を参照してください。
 </Aside>
 
-**任意の発展編です。** 3D と読み取り専用の知識グラフを通じて、AI 駆動開発のこれからを体験します。基本コースだけを進める場合はこのパートをスキップし、[Part 13: Operate](/theomonfort/handson/operate-agentic-workflow/) に進めます。
+**任意の発展編です。** 3D と読み取り専用の知識グラフを通じて、AI 駆動開発のこれからを体験します。基本コースだけを進める場合はこのパートをスキップし、[Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進めます。
 
-### 12.1 — リポジトリと仕様書を集める
+<span id="121--リポジトリと仕様書を集める"></span>
+
+### 11.1 — リポジトリと仕様書を集める
 
 まず **Codespaces の作業を保存、コミット、push** し、Test & Secure の PR をレビューしてマージします。ハンズオン repo にアクセスできるアカウントで Copilot App を開きます。古いローカルの `main` ではなく、このレビュー済みの状態から続けてください。
 
@@ -35,7 +37,9 @@ import Aside from '../../../components/handson/Aside.astro';
 
 太陽系の参照は、太陽と天文学上の8惑星、紺とアンバーの配色、詳細パネルという、サイトとは異なる構成です。そのままコピーせず、データと操作を **SDLC のカテゴリ、Playbook のルート、レトロテーマ**に合わせます。
 
-### 12.2 — 比較してから計画を承認する
+<span id="122--比較してから計画を承認する"></span>
+
+### 11.2 — 比較してから計画を承認する
 
 リポジトリ名を置き換え、次の1つのプロンプトを Project に送信します。
 
@@ -54,10 +58,12 @@ Library の Word 仕様書を読み、3つのリポジトリを比較してく�
 
 提案された計画とテストを確認し、会話で承認します。
 
-### 12.3 — 統合結果をレビューする
+<span id="123--統合結果をレビューする"></span>
+
+### 11.3 — 統合結果をレビューする
 
 **Overview** と会話で、3D の移動先がサイトのカテゴリとルートに合い、既存機能が引き続き動くことを確認します。グラフ探索、検索、ノート閲覧、リンクが、編集やノート書き込みリクエストなしで使えることも確認してください。
 
 実装先だけの差分、テスト結果、ライセンス表記を確認し、統合 PR を作成してレビュー、マージします。
 
-[Part 13: Operate](/theomonfort/handson/operate-agentic-workflow/) に進みます。発展編の統合は、このパートの前提ではありません。
+[Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進みます。発展編の統合は、このパートの前提ではありません。
