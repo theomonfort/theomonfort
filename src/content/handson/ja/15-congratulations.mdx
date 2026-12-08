@@ -1,6 +1,6 @@
 ---
 title: "おめでとうございます"
-order: 14
+order: 13
 stepSlug: "congratulations"
 duration: 5
 summary: "このワークショップでは、GitHub Copilot を PLAN → CODE → REVIEW → TEST & SECURE → OPERATE のフェーズに沿って横断的に体験しました："
@@ -21,13 +21,13 @@ import MonaDialog from '../../../components/handson/MonaDialog.astro';
 
 - **PLAN：MCP サーバー** — GitHub MCP・Context7 で Copilot に最新コンテキストを与える
 - **PLAN：Instruction** — `copilot-instructions.md` と Path Instruction で Copilot の前提・スタイル・言語を固定する
-- **PLAN：Skills** — awesome-copilot の Skill を導入し、Issue 作成を自動化する
+- **PLAN：Skills** — theomonfort/skills の Skill を導入し、Issue 作成を自動化する
 - **CODE：Copilot Chat** — Plan モードで設計し、Agent モードでサイトを実装する
 - **REVIEW：Copilot Code Review** — PR の自動レビューで品質を担保する
-- **TEST & SECURE：Actions**：Playwright テストを選んで生成し、PR チェックを自動化して演習をレビュー、マージする
-- **TEST & SECURE：Dependabot & CodeQL**：機能テストの後に依存関係のチェック、コードスキャン、GHAS の説明へ進む
+- **TEST & SECURE：Actions**：Playwright テストを生成し、PR ごとに実行する
+- **TEST & SECURE：GHAS**：Secret Protection、Dependabot、CodeQL、Code Quality を有効化し、PR の新しいチェックを確認してマージする
 - **CODE：Cloud Agent（任意）**：Issue を Copilot にアサインしてバックグラウンドで実装させる
-- **CODE：Copilot App / Projects（任意の発展編）**：Word 仕様書で3Dと読み取り専用 Zettelkasten を適応し、AI 駆動開発のこれからを体験する
+- **CODE：Copilot App / Projects（任意の発展編）**：ユーザーのフィードバックを Project で並列の改善に分けて進める
 - **OPERATE：Agentic Workflow** — `gh-aw` で AI を組み込んだ自律的な CI/CD を構築する
 
 ### 次のステップ

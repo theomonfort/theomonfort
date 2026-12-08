@@ -53,12 +53,12 @@ In Copilot Chat's mode switcher, select **"Plan"**.
 Copy the following prompt as-is and paste it into Copilot Chat:
 
 ````
-Build the Playbook landing page in Japanese only (work on a new branch: `feature/playbook-landing-page`).
+Build the Playbook landing page in English only (work on a new branch: `feature/playbook-landing-page`).
 
 Requirements:
-* Use `src/content/playbook/ja/*.md` as the source.
+* Use `src/content/playbook/en/*.md` as the source.
 * Create `/playbook` with cards grouped by `category` (2 columns of cards).
-* Use `src/lib/playbook-categories.ts` for category labels, actor names, avatars, descriptions, colors etc.
+* Use `src/lib/playbook-categories.ts` for category labels, actor names, avatars, descriptions, colors etc. (use the English fields such as `labelEn`, `actorEn` and `descriptionEn`).
 * Each card shows icon, title, summary, and uses the `color` frontmatter for colors (`cyan`, `magenta`, `amber`, `green`).
 * Add decorative floating assets near the matching SDLC category (about 450px wide):
     * introduction → `public/planet-introduction.webp`
@@ -119,7 +119,7 @@ From the port-forwarding notification, click **"Open in browser"** and try it ou
 
 ### 6.6 — File the improvements as Issues
 
-Continue from the base site with **6 implementation Issues**. Each `[playbook:...]` is a stable work key, not a GitHub-assigned Issue number. Advanced 3D and Zettelkasten work comes later from the Project and Word brief, not this initial Issue catalogue.
+Continue from the base site with **6 implementation Issues**. Each `[playbook:...]` is a stable work key, not a GitHub-assigned Issue number. Advanced 3D and Zettelkasten work comes later from the Project and user feedback, not this initial Issue catalogue.
 
 <table>
   <thead>
@@ -128,9 +128,9 @@ Continue from the base site with **6 implementation Issues**. Each `[playbook:..
   <tbody>
     <tr><td>Part 6 / checkpoint1</td><td>Base site already built</td><td>Catalogue and Markdown details</td></tr>
     <tr><td>Cloud Agent (optional Part 8), or checkpoint2</td><td><code>presentation-core</code> → <code>presentation-content</code> / <code>mermaid-rendering</code> / <code>responsive-navigation</code></td><td>checkpoint2</td></tr>
-    <tr><td>Test &amp; Secure (Parts 9–11)</td><td><code>presentation-tests</code>, then repository security settings</td><td>Your reviewed, merged tests/CI and security work</td></tr>
-    <tr><td>Copilot App / Projects (optional Part 12)</td><td>Project + Word brief, not initial Issues</td><td>3D and read-only Zettelkasten; checkpoint3 is the completed-site reference</td></tr>
-    <tr><td>Operate (Part 13)</td><td><code>daily-repo-status</code></td><td>Daily report</td></tr>
+    <tr><td>Test &amp; Secure (Parts 9–10)</td><td><code>presentation-tests</code>, then repository security settings</td><td>Your reviewed, merged tests/CI and security work</td></tr>
+    <tr><td>Copilot App / Projects (optional Part 11)</td><td>Project + user feedback, not initial Issues</td><td>Parallel improvements such as 3D and read-only Zettelkasten; checkpoint3 is the completed-site reference</td></tr>
+    <tr><td>Operate (Part 12)</td><td><code>daily-repo-status</code></td><td>Daily report</td></tr>
   </tbody>
 </table>
 
@@ -141,7 +141,7 @@ Keep the `[playbook:...]` title keys and `workshop-issue` body markers so the pr
 `checkpoint1` prepares Issues before stashing or switching branches, reusing existing open or closed Issues without changing them. Even if the snapshot already matches `main`, it prepares missing Issues without another PR. If Issue preparation fails, fix the reported error and rerun `./checkpoint1`; already-created Issues are retained. Run only one import per repository at a time, including across clones. `checkpoint2` / `checkpoint3` do not prepare Issues. Older copies may have extra Issues; leave them unchanged and use the six keys below.
 
 <Aside type="negative">
-**`presentation-core` is required before testing.** Checkpoint2 is the presentation milestone; checkpoint3 already includes tests/CI, 3D and read-only Zettelkasten. After Test & Secure, review and merge your own work before starting a Project. Reuse any integrations already present rather than rebuilding them. Skip optional Part 12 to continue directly to Part 13: Operate. Previously created Issue bodies are not rewritten.
+**`presentation-core` is required before testing.** Checkpoint2 is the presentation milestone; checkpoint3 already includes tests/CI, 3D and read-only Zettelkasten. After Test & Secure, review and merge your own work before starting a Project. Reuse any integrations already present rather than rebuilding them. Skip optional Part 11 to continue directly to Part 12: Operate. Previously created Issue bodies are not rewritten.
 </Aside>
 
 On the normal Part 6 path, send this prompt to Copilot Chat to prepare the Issues. It does not start implementation.
@@ -211,7 +211,7 @@ Title: [playbook:presentation-tests] Protect presentation controls with Playwrig
 Body:
 <!-- workshop-issue:presentation-tests -->
 ## Stage
-Test & Secure (Part 9), after merging presentation or starting from checkpoint2. Complete tests and CI on the exercise branch, then review and merge before security.
+Test & Secure (Part 9), after merging presentation or starting from checkpoint2. Complete tests and CI on the exercise branch, keep the PR open while enabling security features in Part 10, and merge once the new checks are reviewed.
 
 ## Acceptance criteria
 - In `tests/e2e/presentation.spec.ts`, enter presentation from a `/playbook` card and test arrow keys, TOC switching, Esc and deep links. Do not assume presentation is the default landing page.
@@ -224,11 +224,11 @@ Title: [playbook:daily-repo-status] Report daily development activity with an Ag
 Body:
 <!-- workshop-issue:daily-repo-status -->
 ## Stage
-Operate (Part 13), after its policy and permission checks. Not included in checkpoints 1–3.
+Operate (Part 12), after its policy and permission checks. Not included in checkpoints 1–3.
 
 ## Acceptance criteria
 - Define a daily schedule and manual trigger in `.github/workflows/daily-repo-status.md` to summarize Issues, PRs and code changes.
-- Use Part 13's permissions and safe-outputs to create a report Issue prefixed `[repo-status]`. Do not commit credentials.
+- Use Part 12's permissions and safe-outputs to create a report Issue prefixed `[repo-status]`. Do not commit credentials.
 - Review and merge a PR including the lockfile generated by `gh aw compile`, then verify the report from a manual run.
 
 Reference: https://theomonfort.github.io/theomonfort/en/handson/operate-agentic-workflow/

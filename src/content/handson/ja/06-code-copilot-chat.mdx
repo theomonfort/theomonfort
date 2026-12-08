@@ -119,7 +119,7 @@ npm run dev
 
 ### 6.6 — 改善点を Issue 化する
 
-ここからは **6 件の実装 Issue** で進めます。`[playbook:...]` は固定の作業キーであり、GitHub が付ける Issue 番号ではありません。発展編の3Dと Zettelkasten は初期 Issue に含めず、後の Project と Word 仕様書で扱います。
+ここからは **6 件の実装 Issue** で進めます。`[playbook:...]` は固定の作業キーであり、GitHub が付ける Issue 番号ではありません。発展編の3Dと Zettelkasten は初期 Issue に含めず、後の Project とユーザーのフィードバックで扱います。
 
 <table>
   <thead>
@@ -128,9 +128,9 @@ npm run dev
   <tbody>
     <tr><td>Part 6 / checkpoint1</td><td>基本サイトは実装済み</td><td>一覧と Markdown 詳細</td></tr>
     <tr><td>Cloud Agent (任意の Part 8)、または checkpoint2</td><td><code>presentation-core</code> → <code>presentation-content</code> / <code>mermaid-rendering</code> / <code>responsive-navigation</code></td><td>checkpoint2</td></tr>
-    <tr><td>Test &amp; Secure (Part 9〜11)</td><td><code>presentation-tests</code>、続けて repo のセキュリティ設定</td><td>自分のテスト / CI とセキュリティの作業をレビュー、マージ</td></tr>
-    <tr><td>Copilot App / Projects (任意の Part 12)</td><td>初期 Issue ではなく Project + Word 仕様書</td><td>3Dと読み取り専用 Zettelkasten。checkpoint3 は完成サイトの参考</td></tr>
-    <tr><td>Operate (Part 13)</td><td><code>daily-repo-status</code></td><td>日次レポート</td></tr>
+    <tr><td>Test &amp; Secure (Part 9〜10)</td><td><code>presentation-tests</code>、続けて repo のセキュリティ設定</td><td>自分のテスト / CI とセキュリティの作業をレビュー、マージ</td></tr>
+    <tr><td>Copilot App / Projects (任意の Part 11)</td><td>初期 Issue ではなく Project + ユーザーのフィードバック</td><td>3Dや読み取り専用 Zettelkasten などの並列の改善。checkpoint3 は完成サイトの参考</td></tr>
+    <tr><td>Operate (Part 12)</td><td><code>daily-repo-status</code></td><td>日次レポート</td></tr>
   </tbody>
 </table>
 
@@ -141,7 +141,7 @@ npm run dev
 `checkpoint1` は stash やブランチ切り替えの前に Issue を準備し、既存の open / closed Issue は変更せず再利用します。スナップショットが `main` と同じ場合も、新しい PR を作らず不足する Issue を準備します。Issue の準備に失敗したら、表示されたエラーを解消して `./checkpoint1` を再実行してください。作成済みの Issue は保持されます。別 clone を含め、同じリポジトリで同時に複数の取り込みを実行しないでください。`checkpoint2` / `checkpoint3` は Issue を準備しません。古いコピーに余分な Issue があっても変更せず、以下の6キーを使います。
 
 <Aside type="negative">
-**`presentation-core` はテストの前に必須です。** checkpoint2 はプレゼンの到達点で、checkpoint3 にはテスト / CI、3D、読み取り専用 Zettelkasten も含まれます。Test & Secure の後、自分の作業をレビューしてマージしてから Project を始めます。統合済みの機能は作り直さず再利用してください。任意の Part 12 をスキップし、Part 13: Operate へ直接進むこともできます。既存の Issue 本文は書き換えません。
+**`presentation-core` はテストの前に必須です。** checkpoint2 はプレゼンの到達点で、checkpoint3 にはテスト / CI、3D、読み取り専用 Zettelkasten も含まれます。Test & Secure の後、自分の作業をレビューしてマージしてから Project を始めます。統合済みの機能は作り直さず再利用してください。任意の Part 11 をスキップし、Part 12: Operate へ直接進むこともできます。既存の Issue 本文は書き換えません。
 </Aside>
 
 通常の Part 6 では、次のプロンプトを Copilot Chat に送って Issue を準備します。これは実装の依頼ではありません。
@@ -211,7 +211,7 @@ open / closed の両方を確認し、本文の workshop-issue マーカーま�
 本文:
 <!-- workshop-issue:presentation-tests -->
 ## 段階
-Test & Secure (Part 9)。プレゼン機能をマージ後、または checkpoint2 から開始。演習ブランチでテストと CI を完成し、レビューとマージを経てセキュリティへ進む。
+Test & Secure (Part 9)。プレゼン機能をマージ後、または checkpoint2 から開始。演習ブランチでテストと CI を完成し、PR を開いたまま Part 10 でセキュリティ機能を有効化して、新しいチェックを確認してからマージする。
 
 ## 完了条件
 - `tests/e2e/presentation.spec.ts` で `/playbook` のカードからプレゼンに入り、矢印キー、目次での切り替え、Esc、深いリンクを検証する。プレゼンを既定のトップページと仮定しない。
@@ -224,11 +224,11 @@ Test & Secure (Part 9)。プレゼン機能をマージ後、または checkpoin
 本文:
 <!-- workshop-issue:daily-repo-status -->
 ## 段階
-Operate (Part 13)。Part 13 のポリシーと権限の確認後に実施。checkpoint1〜3 には含まれない。
+Operate (Part 12)。Part 12 のポリシーと権限の確認後に実施。checkpoint1〜3 には含まれない。
 
 ## 完了条件
 - `.github/workflows/daily-repo-status.md` で日次スケジュールと手動実行を定義し、Issue / PR / コード変更を要約する。
-- Part 13 の権限と safe-outputs を使い、`[repo-status]` で始まるレポート Issue を作る。資格情報をコミットしない。
+- Part 12 の権限と safe-outputs を使い、`[repo-status]` で始まるレポート Issue を作る。資格情報をコミットしない。
 - `gh aw compile` で生成した lockfile を含む PR をレビュー / マージし、手動実行のレポートを確認する。
 
 参考: https://theomonfort.github.io/theomonfort/handson/operate-agentic-workflow/

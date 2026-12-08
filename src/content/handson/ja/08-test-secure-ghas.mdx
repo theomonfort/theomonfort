@@ -1,0 +1,100 @@
+---
+title: "TEST & SECURE: GHAS"
+order: 10
+stepSlug: "test-secure-ghas"
+duration: 10
+summary: "Secret Protection、Dependabot、CodeQL、Code Quality を有効化し、開いたままのテスト PR で新しいチェックを確認してからマージします。"
+---
+
+import Aside from '../../../components/handson/Aside.astro';
+
+<Aside type="reference">
+
+**📖 参考**: [GHAS](/theomonfort/playbook/github-advanced-security/?present=1)、[Secret Scanning](/theomonfort/playbook/secret-scanning/?present=1)、[Code Scanning](/theomonfort/playbook/code-scanning/?present=1)、[Dependabot](/theomonfort/playbook/dependabot/?present=1) のスライドを参照してください。
+
+</Aside>
+
+[Part 9](/theomonfort/handson/test-secure-actions/) のテスト PR は **開いたまま** にしておきます。ここでセキュリティ機能を有効化し、同じ PR に新しいチェックが付くことを確認してからマージします。ブラウザーテストの成功はセキュリティチェックの代わりにはなりません。
+
+<span id="101--advanced-security-の設定を開く"></span>
+
+### 10.1 — Advanced Security の設定を開く
+
+リポジトリの **Settings** → サイドバーの **Security and quality** → **Advanced Security** を開きます。以下の機能はすべてこのページで有効化します（Code Quality だけは同じセクションの別ページです）。
+
+<span id="102--secret-protection-と-push-protection"></span>
+
+### 10.2 — Secret Protection と Push Protection
+
+1. **Secret Protection** の右の **Enable** → 確認画面で **Enable Secret Protection**
+2. 同じセクションの **Push protection** を **Enable**
+
+- **Secret Protection**: リポジトリ内の漏洩したシークレットを検出し、**Security** タブにアラートを出します。
+- **Push protection**: 対応プロバイダー（GitHub、AWS、Azure など）のシークレットを含む push を **push の時点でブロック** します。回避した場合もアラートが残ります。
+
+<span id="103--dependabot"></span>
+<span id="81--dependabot-を有効化する"></span>
+<span id="91--dependabot-を有効化する"></span>
+<span id="101--dependabot-を有効化する"></span>
+
+### 10.3 — Dependabot
+
+1. **Dependabot** セクションで **Dependency graph**、**Dependabot alerts**、**Dependabot security updates** を有効化
+2. **Dependabot version updates** を有効化 → `.github/dependabot.yml` のエディタが開くので、`package-ecosystem: ""` を **`"npm"`** に変更
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+```
+
+3. **Commit changes…** → **Create a new branch and start a pull request** → PR を作成してマージ（Ruleset で `main` への直接 commit はブロックされます）
+
+- **Security updates**: 脆弱性が見つかった依存関係を修正する PR を自動で作成します。
+- **Version updates**: `dependabot.yml` のスケジュールで、依存関係を最新化する PR を作成します。
+
+<span id="104--codeql-default-setup"></span>
+<span id="111--codeql-を有効化する"></span>
+
+### 10.4 — CodeQL（Default setup）
+
+**Code scanning** → **CodeQL analysis** → **Set up** → **Default** → **Enable CodeQL**
+
+**Default setup** は設定ファイル不要です。言語（ここでは JavaScript / TypeScript）を自動検出し、標準のクエリセットで、デフォルトブランチへの push、PR、週次スケジュールで実行します。結果は **Security** タブ → **Code scanning** に表示され、PR では該当行にコメントが付きます。
+
+<span id="105--code-quality"></span>
+
+### 10.5 — Code Quality（利用できる場合）
+
+**Settings** → **Security and quality** → **Code quality** → **Enable code quality** → **Save changes**
+
+PR とデフォルトブランチで保守性や信頼性の問題を検出します。メニューが表示されない場合は Enterprise で許可されていないので、スキップしてください。
+
+<span id="106--テスト-pr-で確認してマージする"></span>
+
+### 10.6 — テスト PR で確認してマージする
+
+Part 9 のテスト PR に戻ります。新しいチェックを実行するため、空のコミットを push します。
+
+```bash
+git commit --allow-empty -m "run security checks"
+git push
+```
+
+<Aside type="positive">
+
+**ここで見えるもの**:
+
+- **PR のチェック**: E2E テストに加えて **CodeQL**（有効化した場合は **Code Quality** も）のチェックが表示されます。
+- **Pull requests タブ**: **Dependabot** が依存関係の更新 PR を作成します。
+
+</Aside>
+
+空のコミットにはシークレットが含まれないため、**Push protection** はここでは発動しません。有効化した時点から、プロバイダーのシークレットを含む push はブロックされます。本物のシークレットで試さないでください。
+
+すべてのチェックを確認したら、テスト PR をレビューしてマージします。Dependabot の PR は内容を確認してから任意でマージしてください。
+
+続けて任意の [Part 11: Copilot App / Projects](/theomonfort/handson/code-copilot-app/) へ進むか、スキップして [Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) へ進みます。

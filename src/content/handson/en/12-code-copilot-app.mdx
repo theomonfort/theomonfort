@@ -1,9 +1,9 @@
 ---
 title: "CODE: Copilot App / Projects (optional)"
-order: 12
+order: 11
 stepSlug: "code-copilot-app"
 duration: 20
-summary: "Optional advanced features: explore the future of AI-driven development by adapting reference repositories with a Copilot App Project and a Word brief."
+summary: "Optional advanced part: give a Copilot App Project user feedback and three repositories, let it pick the themes, and run several sessions in parallel."
 ---
 
 import Aside from '../../../components/handson/Aside.astro';
@@ -12,52 +12,59 @@ import Aside from '../../../components/handson/Aside.astro';
 Use a **Project in the GitHub Copilot App**, not a GitHub Projects issue board. See [Playbook / Copilot App](/theomonfort/en/playbook/copilot-app/) and the [Projects documentation](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects).
 </Aside>
 
-**Optional advanced extension:** explore the future of AI-driven development with 3D and a read-only knowledge graph. To stay on the core workshop path, skip this part and continue to [Part 13: Operate](/theomonfort/en/handson/operate-agentic-workflow/).
+**Optional advanced part.** A single session is enough for one task. A Project is useful when you have a broader goal: here, turning user feedback into several improvements that Copilot coordinates in parallel. To stay on the core path, skip to [Part 12: Operate](/theomonfort/en/handson/operate-agentic-workflow/).
 
-### 12.1 — Bring the repositories and brief together
+<span id="121--bring-the-repositories-and-brief-together"></span>
 
-First, **save, commit and push your Codespaces work**, then review and merge your Test & Secure PRs. Open the Copilot App with access to your hands-on repository and continue from that updated, reviewed state, not a stale local `main`.
+### 11.1 — Create the Project
 
-1. Use **+ beside Projects** to create a Project for this website.
-2. Add these three repositories to the Project. Only your hands-on repository is an implementation target.
-3. [Download the Word brief](/theomonfort/handson/copilot-app-project-brief.docx), then use **Library → Add → Add file…** to attach it.
+First, **commit and push your Codespaces work**, then merge your Test & Secure PR. Open the Copilot App with an account that can access your hands-on repository.
+
+1. Click **+** next to **Projects** to create a Project.
+2. Add these three repositories:
 
 <table>
   <thead>
     <tr><th scope="col">Repository</th><th scope="col">Role</th></tr>
   </thead>
   <tbody>
-    <tr><td>Your generated hands-on repository</td><td>Make all implementation changes here</td></tr>
-    <tr><td><a href="https://github.com/irl-odyssey/zettelkasten">irl-odyssey/zettelkasten</a></td><td>Read-only graph, search and note-reading reference</td></tr>
-    <tr><td><a href="https://github.com/irl-odyssey/3d-solar-system">irl-odyssey/3d-solar-system</a></td><td>Read-only Three.js design reference</td></tr>
+    <tr><td>Your hands-on repository</td><td>The only repository that changes</td></tr>
+    <tr><td><a href="https://github.com/irl-odyssey/3d-solar-system">irl-odyssey/3d-solar-system</a></td><td>Read-only reference for a Three.js 3D map</td></tr>
+    <tr><td><a href="https://github.com/irl-odyssey/zettelkasten">irl-odyssey/zettelkasten</a></td><td>Read-only reference for a notes graph with search</td></tr>
   </tbody>
 </table>
 
-The solar-system reference deliberately differs from our site: Sun + eight astronomy planets, navy/amber styling and a detail panel. Adapt its data and interactions to **SDLC categories, Playbook routes and the retro theme**, rather than copying the astronomy UI.
+3. [Download the user feedback](/theomonfort/handson/playbook-feedback.en.md) and add it with **Library → Add → Add file…**. Click it in Library to read it.
 
-### 12.2 — Compare first, then approve a plan
+<span id="122--compare-first-then-approve-a-plan"></span>
 
-Send this single prompt to the Project, replacing the repository name:
+### 11.2 — Turn feedback into themes
+
+Send this prompt to the Project, replacing the repository name:
 
 ```text
-Read the Word brief in Library and compare all three repositories.
-Only <my hands-on repo> may change; the two irl-odyssey repos are read-only references.
-Start from current main; inspect current features and tests.
-Propose one plan and tests for adapting the solar system to our SDLC categories,
-Playbook routes and retro theme, and integrating read-only Zettelkasten with bundled notes.
-Preserve licenses, existing features and content.
-Follow the brief's read-only configuration: no visitor editing, note-write requests or backend.
-Wait for my approval, then implement both agreed integrations and tests on a dedicated branch
-in my repo, reusing existing features without duplication.
-Run relevant checks, show the reviewable diff and results, and stop task-owned browsers/servers.
+Read the feedback file in Library. Group the feedback by theme and propose priorities.
+For each theme, say which reference repository helps and what already exists in <my hands-on repo>.
+Only <my hands-on repo> may change; the two irl-odyssey repositories are read-only references.
+Do not change code yet. Wait for me to choose the themes.
 ```
 
-Review the proposed plan and tests, then approve them in the conversation.
+You should get themes such as a **3D map**, a **knowledge graph**, an **equipment room** and a **changelog page**. If you used `checkpoint3`, the 3D map and graph already exist: let the Project propose improvements instead.
 
-### 12.3 — Review the integrations
+<span id="123--review-the-integrations"></span>
 
-In **Overview** and the conversation, check that 3D destinations match your site's categories/routes and existing features still work. Confirm that graph exploration, search, note reading and links work without editing or note-write requests.
+### 11.3 — Run the themes in parallel
 
-Review the target-only diff, test results and license notices before opening and merging the integration PR.
+Pick two or three themes and send:
 
-Continue to [Part 13: Operate](/theomonfort/en/handson/operate-agentic-workflow/). The advanced integrations are not prerequisites for that part.
+```text
+Start one session per chosen theme, in parallel, each on its own branch with its own PR.
+Adapt the references to our SDLC categories, routes and retro theme instead of copying them.
+Keep the knowledge graph read-only: no editing, note creation or write requests.
+Keep existing pages, links and presentation mode working. Add relevant tests and run them.
+Stop the browsers and servers you start.
+```
+
+Open **Overview** to follow the sessions. Answer anything under **Needs input**, then review each PR and merge them one by one. If a PR conflicts after a merge, ask the Project to update it.
+
+Continue to [Part 12: Operate](/theomonfort/en/handson/operate-agentic-workflow/). This part is not required for it.

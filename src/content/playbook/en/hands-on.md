@@ -77,10 +77,11 @@ flowchart TB
 
 Fastest route — browser only:
 
-1. 🌐 Open the repo: <a class="retro-link" href="https://github.com/theomonfort/Github-copilot-workshop" target="_blank" rel="noopener noreferrer">theomonfort/Github-copilot-workshop ↗</a>
-2. 🟢 Click the green **Code** button → **Codespaces** tab → **Create codespace on main**
-3. 📖 Open the hands-on: <a class="retro-link" href="/theomonfort/en/handson/">Open the hands-on →</a>
-4. ⌨️ Step through one task at a time, talking to Copilot as you go
+1. 🌐 Open the template: <a class="retro-link" href="https://github.com/theomonfort/Github-copilot-workshop" target="_blank" rel="noopener noreferrer">theomonfort/Github-copilot-workshop ↗</a>
+2. 📋 Click **Use this template** → **Create a new repository** to create your own copy
+3. 🟢 In your new repo, click the green **Code** button → **Codespaces** tab → **Create codespace on main**
+4. 📖 Open the hands-on: <a class="retro-link" href="/theomonfort/en/handson/">Open the hands-on →</a>
+5. ⌨️ Step through one task at a time, talking to Copilot as you go
 
 > 💡 No local setup needed — Codespaces ships with all extensions and dependencies preinstalled.
 > 🤖 If you get stuck, ask Copilot Chat right there in the IDE — that's part of the learning.
