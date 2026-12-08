@@ -90,9 +90,10 @@ git push
 
 - **PR checks**: **CodeQL** (and **Code Quality** if enabled) now run next to your E2E tests.
 - **Pull requests tab**: **Dependabot** opens dependency update PRs.
-- **Push protection**: from now on, pushes containing provider secrets are blocked.
 
 </Aside>
+
+An empty commit contains no secret, so **Push protection** does not trigger here. Since you enabled it, any push containing a provider secret is blocked. Do not test it with a real secret.
 
 Once all checks are reviewed, review and merge the test PR. Review Dependabot PRs and merge them if you want.
 
