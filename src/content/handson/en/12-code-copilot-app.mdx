@@ -9,7 +9,7 @@ summary: "Optional advanced part: give a Copilot App Project user feedback and t
 import Aside from '../../../components/handson/Aside.astro';
 
 <Aside type="reference">
-Use a **Project in the GitHub Copilot App**, not a GitHub Projects issue board. See [Playbook / Copilot App](/theomonfort/en/playbook/copilot-app/) and the [Projects documentation](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects).
+Use a **Project in the GitHub Copilot App**. See [Playbook / Copilot App](/theomonfort/en/playbook/copilot-app/) and the [Projects documentation](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects).
 </Aside>
 
 **Optional advanced part.** A single session is enough for one task. A Project is useful when you have a broader goal: here, turning user feedback into several improvements that Copilot coordinates in parallel. To stay on the core path, skip to [Part 12: Operate](/theomonfort/en/handson/operate-agentic-workflow/).
@@ -18,7 +18,9 @@ Use a **Project in the GitHub Copilot App**, not a GitHub Projects issue board. 
 
 ### 11.1 — Create the Project
 
-First, **commit and push your Codespaces work**, then merge your Test & Secure PR. Open the Copilot App with an account that can access your hands-on repository.
+If you completed Test & Secure, **commit and push your Codespaces work**, then merge that PR. To start directly at Part 11 instead, run [`./checkpoint2`](/theomonfort/en/handson/intro-2/#checkpoints) and review and merge the checkpoint PR. It includes working presentation mode. The tests, CI, and security setup from Parts 9 and 10 are not required for this exercise.
+
+Open the Copilot App with an account that can access your hands-on repository.
 
 1. Click **+** next to **Projects** to create a Project.
 2. Add these three repositories:
@@ -34,7 +36,15 @@ First, **commit and push your Codespaces work**, then merge your Test & Secure P
   </tbody>
 </table>
 
-3. [Download the user feedback](/theomonfort/handson/playbook-feedback.en.md) and add it with **Library → Add → Add file…**. Click it in Library to read it.
+**irl-odyssey/3d-solar-system**
+
+![A 3D solar system map with labeled planets and orbit controls](/theomonfort/handson/img/3d-solar-system-reference.png)
+
+**irl-odyssey/zettelkasten**
+
+![A searchable knowledge graph of connected notes](/theomonfort/handson/img/zettelkasten-reference.png)
+
+3. <a href="/theomonfort/handson/playbook-feedback.en.md" download="playbook-feedback.en.md">Download the user feedback</a> and add it with **Library → Add → Add file…**. Click it in Library to read it.
 
 <span id="122--compare-first-then-approve-a-plan"></span>
 
@@ -46,7 +56,11 @@ Send this prompt to the Project, replacing the repository name:
 Read the feedback file in Library. Group the feedback by theme and propose priorities.
 For each theme, say which reference repository helps and what already exists in <my hands-on repo>.
 Only <my hands-on repo> may change; the two irl-odyssey repositories are read-only references.
-Do not change code yet. Wait for me to choose the themes.
+After I choose the themes, start one session per chosen theme, in parallel, each on its own branch and PR.
+Give each session the path of its reference repository. Each session must read that code first
+and reuse as much of it as possible (port and adapt it), instead of rebuilding from scratch.
+Adapt the ported code to our SDLC categories, routes and retro theme.
+Keep the knowledge graph read-only: no editing, note creation or write requests.
 ```
 
 You should get themes such as a **3D map**, a **knowledge graph**, an **equipment room** and a **changelog page**. If you used `checkpoint3`, the 3D map and graph already exist: let the Project propose improvements instead.
@@ -55,15 +69,7 @@ You should get themes such as a **3D map**, a **knowledge graph**, an **equipmen
 
 ### 11.3 — Run the themes in parallel
 
-Pick two or three themes and send:
-
-```text
-Start one session per chosen theme, in parallel, each on its own branch with its own PR.
-Adapt the references to our SDLC categories, routes and retro theme instead of copying them.
-Keep the knowledge graph read-only: no editing, note creation or write requests.
-Keep existing pages, links and presentation mode working. Add relevant tests and run them.
-Stop the browsers and servers you start.
-```
+Choose two or three themes when the Project asks. It starts one session per theme.
 
 Open **Overview** to follow the sessions. Answer anything under **Needs input**, then review each PR and merge them one by one. If a PR conflicts after a merge, ask the Project to update it.
 

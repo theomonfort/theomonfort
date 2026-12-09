@@ -9,7 +9,7 @@ summary: "任意の発展編として、Copilot App の Project にユーザー�
 import Aside from '../../../components/handson/Aside.astro';
 
 <Aside type="reference">
-使うのは **GitHub Copilot App の Project** であり、Issue を管理する GitHub Projects ではありません。[プレイブック / Copilot App](/theomonfort/playbook/copilot-app/) と [Projects の公式ドキュメント](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects)を参照してください。
+**GitHub Copilot App の Project** を使います。[プレイブック / Copilot App](/theomonfort/playbook/copilot-app/) と [Projects の公式ドキュメント](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects)を参照してください。
 </Aside>
 
 **任意の発展編です。** 1つのタスクなら1つのセッションで十分です。Project が役立つのは、より大きな目標があるときです。ここでは、ユーザーのフィードバックを複数の改善に分け、Copilot に並列で進めてもらいます。基本コースだけを進める場合は [Part 12: Operate](/theomonfort/handson/operate-agentic-workflow/) に進んでください。
@@ -18,7 +18,9 @@ import Aside from '../../../components/handson/Aside.astro';
 
 ### 11.1 — Project を作成する
 
-まず **Codespaces の作業をコミットして push** し、Test & Secure の PR をマージします。ハンズオン repo にアクセスできるアカウントで Copilot App を開きます。
+Test & Secure を完了した場合は、**Codespaces の作業をコミットして push** し、その PR をマージします。Part 11 から直接始める場合は、[`./checkpoint2`](/theomonfort/handson/intro-2/#checkpoints) を実行し、作成された PR をレビューしてマージします。プレゼンモードは動作する状態です。Part 9 と Part 10 のテスト、CI、セキュリティ設定はこの演習の前提ではありません。
+
+ハンズオン repo にアクセスできるアカウントで Copilot App を開きます。
 
 1. **Projects** の横にある **+** から Project を作成します。
 2. 次の3つのリポジトリを追加します。
@@ -34,7 +36,15 @@ import Aside from '../../../components/handson/Aside.astro';
   </tbody>
 </table>
 
-3. [ユーザーのフィードバックをダウンロード](/theomonfort/handson/playbook-feedback.ja.md)し、**Library → Add → Add file…** で追加します。Library でクリックすると内容を確認できます。
+**irl-odyssey/3d-solar-system**
+
+![惑星名と軌道操作を表示した3D太陽系マップ](/theomonfort/handson/img/3d-solar-system-reference.png)
+
+**irl-odyssey/zettelkasten**
+
+![ノート同士のつながりを表示する検索可能なナレッジグラフ](/theomonfort/handson/img/zettelkasten-reference.png)
+
+3. <a href="/theomonfort/handson/playbook-feedback.ja.md" download="playbook-feedback.ja.md">ユーザーのフィードバックをダウンロード</a>し、**Library → Add → Add file…** で追加します。Library でクリックすると内容を確認できます。
 
 <span id="122--比較してから計画を承認する"></span>
 
@@ -46,7 +56,11 @@ import Aside from '../../../components/handson/Aside.astro';
 Library のフィードバックを読み、テーマごとにまとめて優先順位を提案してください。
 テーマごとに、役立つ参照リポジトリと、<自分のハンズオンrepo> にすでにあるものを示してください。
 変更可能なのは <自分のハンズオンrepo> だけで、irl-odyssey の2つは読み取り専用の参照です。
-まだコードは変更せず、私がテーマを選ぶまで待ってください。
+私がテーマを選んだら、選んだテーマごとにセッションを1つずつ並列で開始し、それぞれ専用ブランチと PR を作成してください。
+各セッションには参照リポジトリのパスを渡してください。各セッションはまずそのコードを読み、
+ゼロから作り直さず、できるだけ多く再利用（移植して調整）してください。
+移植したコードは SDLC のカテゴリ、ルート、レトロテーマに合わせてください。
+知識グラフは読み取り専用にし、編集、ノート作成、書き込みリクエストを設けないでください。
 ```
 
 **3Dマップ**、**知識グラフ**、**装備の部屋**、**チェンジログページ**などのテーマが出てきます。`checkpoint3` を使った場合、3Dマップとグラフはすでにあるので、改善案を提案してもらいます。
@@ -55,15 +69,7 @@ Library のフィードバックを読み、テーマごとにまとめて優先
 
 ### 11.3 — テーマを並列で進める
 
-2〜3個のテーマを選んで、次のプロンプトを送信します。
-
-```text
-選んだテーマごとにセッションを1つずつ並列で開始し、それぞれ専用ブランチと PR を作成してください。
-参照をそのままコピーせず、SDLC のカテゴリ、ルート、レトロテーマに合わせてください。
-知識グラフは読み取り専用にし、編集、ノート作成、書き込みリクエストを設けないでください。
-既存のページ、リンク、プレゼンモードは維持し、関連するテストを追加して実行してください。
-自分で起動したブラウザーとサーバーは停止してください。
-```
+Project に聞かれたら、2〜3個のテーマを選びます。テーマごとにセッションが1つずつ開始されます。
 
 **Overview** でセッションの進捗を確認します。**Needs input** に表示された項目に答え、PR を1つずつレビューしてマージします。マージ後に PR が競合した場合は、Project に更新を依頼してください。
 
