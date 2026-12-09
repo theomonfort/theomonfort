@@ -16,6 +16,7 @@ This is an Astro/Tailwind static site for a bilingual GitHub/Copilot playbook. U
 
 ## UI and presentation mode
 
+- When the user says "show me" or "montre moi ça" (including "montre moi ca") about a site change, start or reuse the local dev server and give them a clickable URL to the exact page, including the locale and any relevant slide or section. Verify the URL responds and leave the server running for them to open it.
 - The main playbook renderer is duplicated in `src/pages/playbook/[slug].astro` and `src/pages/en/playbook/[slug].astro`; keep behavior in sync.
 - Mermaid diagrams are rendered client-side. Presentation mode intentionally hides content while Mermaid is preparing so diagrams are fully rendered before the slide appears.
 - Public assets are referenced from the `/theomonfort/` base path in content and CSS where appropriate.
