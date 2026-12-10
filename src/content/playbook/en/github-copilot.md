@@ -158,7 +158,7 @@ flowchart LR
 <div class="fusion-features">
 <div class="fusion-feature"><span>01</span><div><strong>Just choose the effort level</strong><p>Fusion picks models to reduce cost, rework and manual switching.</p></div></div>
 <div class="fusion-feature"><span>02</span><div><strong>A plan for every request</strong><p>Scores <b>reasoning, coding, debugging and tool use</b> to pick a workflow, models and reasoning effort.</p></div></div>
-<div class="fusion-feature"><span>03</span><div><strong>Faster, cheaper, ranked #1</strong><p>Fusion Max led both benchmarks shown here in December 2026.</p></div></div>
+<div class="fusion-feature"><span>03</span><div><strong>Better, faster, cheaper</strong><p>Fusion Max led both benchmarks shown here in December 2026.</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="Benchmark results">
 <div class="fusion-metric"><strong>#1 <small>of 17 agents</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max: 60 (Artificial Analysis, Dec 4, 2026).</span></div>
