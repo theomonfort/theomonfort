@@ -24,6 +24,7 @@ interface TeamsLink {
 }
 interface Item {
   label: string;
+  references?: { label: string; path: string }[];
   stepKind?: 'prep' | 'explain' | 'demo';
   checklistIndex?: number;
   checklistKey?: string;
@@ -51,6 +52,11 @@ const COLORS: Record<SectionColor, { text: string; accent: string; cssVar: strin
   amber: { text: 'text-crt-amber', accent: 'accent-crt-amber', cssVar: 'var(--c-crt-amber)' },
   green: { text: 'text-gb-green', accent: 'accent-gb-green', cssVar: 'var(--c-gb-green)' },
 };
+
+const slide = (label: string, slug: string, number = 1) => ({
+  label,
+  path: `/playbook/${slug}/?present=1&slide=${number}`,
+});
 
 const sections: Section[] = [
   {
@@ -85,9 +91,9 @@ const sections: Section[] = [
           { label: 'アンケート', url: 'https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbRxfrxixxnh1AkgHlZ0RLul1UNUNIN0tHWlhCSTkxUlJLVVdGM1lPNFJCVi4u' },
         ],
       },
-      { label: 'Explain GITHUB (SLIDE)' },
-      { label: 'Explain COPILOT (SLIDE)' },
-      { label: 'Explain HANDS-ON (SLIDE)' },
+      { label: 'Explain GITHUB (SLIDE)', references: [slide('GitHub', 'github')] },
+      { label: 'Explain COPILOT (SLIDE)', references: [slide('GitHub Copilot', 'github-copilot')] },
+      { label: 'Explain HANDS-ON (SLIDE)', references: [slide('Hands-on', 'hands-on')] },
     ],
   },
   {
@@ -95,8 +101,16 @@ const sections: Section[] = [
     subtitle: 'Copilotにハーネスを着せる',
     color: 'green',
     items: [
-      { label: 'Explain HARNESS ENGINEERING (SLIDE)' },
-      { label: 'Explain MCP, INSTRUCTIONS, SKILLS, CUSTOM AGENT (SLIDES)' },
+      { label: 'Explain HARNESS ENGINEERING (SLIDE)', references: [slide('Harness Engineering', 'harness-engineering')] },
+      {
+        label: 'Explain MCP, INSTRUCTIONS, SKILLS, CUSTOM AGENT (SLIDES)',
+        references: [
+          slide('MCP', 'mcp'),
+          slide('Instructions', 'instructions'),
+          slide('Skills', 'agent-skills'),
+          slide('Custom Agents', 'custom-agent'),
+        ],
+      },
       { label: 'Demo CODESPACES : Pre-set, Share environment, Secure (cloud)' },
       { label: 'Demo REPO: Markdown file + assets only' },
       { label: 'Demo MCP, INSTRUCTIONS, SKILLS (Start session runtime or MCP start fails)' },
@@ -111,7 +125,16 @@ const sections: Section[] = [
       { label: 'Demo Agent Mode (Plan), Permission (Allow-all), Models (Fusion), Sandbox (/sandbox policy)', checklistKey: 'code-agent-configuration' },
       { label: 'Send prompt and validate until switching to Autopilot', checklistKey: 'code-prompt-autopilot' },
       { label: 'Demo inline request (Cmd + I)', checklistIndex: 25 },
-      { label: 'Candidate explanations: Context windows, Token optimization, CLI (Subagents, credit, session), Copilot (App)', checklistKey: 'code-explanation-candidates' },
+      {
+        label: 'Candidate explanations: Context windows, Token optimization, CLI (Subagents, credit, session), Copilot (App)',
+        checklistKey: 'code-explanation-candidates',
+        references: [
+          slide('Context windows', 'context-engineering', 4),
+          slide('Token optimization', 'token-optimization'),
+          slide('Copilot CLI', 'cli'),
+          slide('Copilot App', 'copilot-app'),
+        ],
+      },
     ],
   },
   {
@@ -121,7 +144,7 @@ const sections: Section[] = [
     color: 'amber',
     items: [
       // Preserve following progress IDs without reusing retired CODE items.
-      { label: 'Explain Code Review', checklistIndex: 29 },
+      { label: 'Explain Code Review', checklistIndex: 29, references: [slide('Copilot Code Review', 'copilot-code-review')] },
       { label: 'Demo Rulesets Setting' },
       { label: 'Demo Implementation Result' },
       { label: 'Demo Code Review Result' },
@@ -134,7 +157,7 @@ const sections: Section[] = [
     note: 'Build presentation and its TOC from the base site, then finish presentation-content / mermaid-rendering / responsive-navigation. If this milestone is not ready, use checkpoint2 as the fallback and review/merge its PR before testing.',
     color: 'magenta',
     items: [
-      { label: 'Explain Copilot coding agent (Cloud Agent)', checklistIndex: 33 },
+      { label: 'Explain Copilot coding agent (Cloud Agent)', checklistIndex: 33, references: [slide('Cloud Agent', 'cloud-agent')] },
       { label: 'Demo assign [playbook:presentation-core] to build presentation mode and its TOC', checklistIndex: 35 },
       { label: 'Demo inspect coding-agent implementation and PR', checklistIndex: 39 },
       { label: 'Demo review and merge before TEST & SECURE', checklistKey: 'coding-agent-review-merge' },
@@ -152,7 +175,14 @@ const sections: Section[] = [
       { label: 'Demo planner (SWITCH AGENT + COPY LOCAL SERVER LINK)', checklistKey: 'tests-plan-selection' },
       { label: 'Demo test generator', checklistKey: 'tests-generate-assertion' },
       { label: 'Demo workflow generator (SWITCH TO AGENT first)', checklistKey: 'tests-generate-workflow' },
-      { label: 'Explain tool choice', checklistKey: 'tests-tool-choice' },
+      {
+        label: 'Explain tool choice',
+        checklistKey: 'tests-tool-choice',
+        references: [{
+          label: '9.2 Web and desktop test tools',
+          path: `/handson/test-secure-actions/#92--${locale === 'en' ? 'choose-tools-for-web-and-desktop-apps' : 'web-とデスクトップでツールを選ぶ'}`,
+        }],
+      },
       { label: 'Run checkpoint3 (separate demo checkout)', stepKind: 'demo', checklistKey: 'tests-prepare-demo-checkpoint3' },
       {
         label: 'Run demo if necessary',
@@ -162,7 +192,7 @@ const sections: Section[] = [
         commandCopyOnly: true,
       },
       { label: 'Demo GHAS and Code Quality on PR', checklistIndex: 41 },
-      { label: 'Explain GHAS' },
+      { label: 'Explain GHAS', references: [slide('GitHub Advanced Security', 'github-advanced-security')] },
     ],
   },
   {
@@ -171,12 +201,21 @@ const sections: Section[] = [
     sectionIndex: 9,
     color: 'magenta',
     items: [
-      { label: 'If need explain worktree / subsession / Canvas / Automation', stepKind: 'demo', checklistKey: 'app-project-concepts' },
+      {
+        label: 'If need explain worktree / subsession / Canvas / Automation',
+        stepKind: 'demo',
+        checklistKey: 'app-project-concepts',
+        references: [slide('Copilot App Projects', 'copilot-app', 3)],
+      },
       { label: 'Add the three remote repos (hands-on remote main: checkpoint2)', stepKind: 'demo', checklistKey: 'app-project-context' },
       { label: 'Add the feedback file to Library', stepKind: 'demo', checklistKey: 'app-project-feedback' },
       { label: 'Send the triage prompt, then pick themes to run in parallel', stepKind: 'demo', checklistKey: 'app-project-prompt' },
       { label: 'Show Library and Overview', checklistKey: 'app-project-overview' },
-      { label: 'Explain Memory/dreaming', checklistKey: 'app-project-memory' },
+      {
+        label: 'Explain Memory/dreaming',
+        checklistKey: 'app-project-memory',
+        references: [slide('Copilot Memory', 'copilot-memory'), slide('Copilot Dreaming', 'copilot-memory', 4)],
+      },
     ],
   },
   {
@@ -185,7 +224,7 @@ const sections: Section[] = [
     sectionIndex: 8,
     color: 'green',
     items: [
-      { label: 'Explain AGENTIC WORKFLOW', checklistIndex: 47 },
+      { label: 'Explain AGENTIC WORKFLOW', checklistIndex: 47, references: [slide('Agentic Workflows', 'agentic-workflow')] },
       { label: 'Demo Send Prompt' },
       { label: 'Demo results in theomonfort repo' },
     ],
@@ -504,6 +543,13 @@ const tabOrder: WorkshopId[] = ['github', 'copilot', 'ghas'];
                         </button>
                       )}
                     </label>
+                    {item.references && (
+                      <div class="ml-9 mr-2.5 mb-2 flex flex-wrap gap-x-3 gap-y-1 font-body text-sm">
+                        {item.references.map(({ label, path }) => (
+                          <a class="text-neon-cyan underline underline-offset-2 hover:text-phosphor" href={localizedPath(locale, path)}>{label}</a>
+                        ))}
+                      </div>
+                    )}
                     {item.command && !item.commandCopyOnly && (
                       <div class="ml-9 mr-2.5 mb-3 space-y-2">
                         {item.note && <p class="font-body text-sm text-phosphor">{item.note}</p>}
