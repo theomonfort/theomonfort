@@ -249,7 +249,7 @@ flowchart LR
 <section class="fusion-zone" aria-label="Offer conditions">
 <p class="fusion-zone-label">ELIGIBILITY + TIMING</p>
 <div class="fusion-choice-row"><strong>Plans</strong><p>Users on <b>paid Copilot plans</b>.</p></div>
-<div class="fusion-choice-row"><strong>Ends</strong><p><strong><time datetime="2026-11-30">2026-11-30</time></strong><small>Published end date</small></p></div>
+<div class="fusion-choice-row"><strong>Ends</strong><p><strong><time datetime="2026-12-31">2026-12-31</time></strong><small>Published end date</small></p></div>
 </section>
 </div>
 <p class="fusion-availability"><strong>Model costs only.</strong> Not a discount on the subscription price.</p>
