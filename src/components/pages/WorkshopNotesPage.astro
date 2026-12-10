@@ -22,9 +22,10 @@ interface TeamsLink {
   label: string;
   url: string;
 }
+type LabelPart = string | { text: string; path: string };
+
 interface Item {
-  label: string;
-  references?: { label: string; path: string }[];
+  label: string | LabelPart[];
   stepKind?: 'prep' | 'explain' | 'demo';
   checklistIndex?: number;
   checklistKey?: string;
@@ -53,8 +54,8 @@ const COLORS: Record<SectionColor, { text: string; accent: string; cssVar: strin
   green: { text: 'text-gb-green', accent: 'accent-gb-green', cssVar: 'var(--c-gb-green)' },
 };
 
-const slide = (label: string, slug: string, number = 1) => ({
-  label,
+const slide = (text: string, slug: string, number = 1) => ({
+  text,
   path: `/playbook/${slug}/?present=1&slide=${number}`,
 });
 
@@ -91,9 +92,9 @@ const sections: Section[] = [
           { label: 'アンケート', url: 'https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbRxfrxixxnh1AkgHlZ0RLul1UNUNIN0tHWlhCSTkxUlJLVVdGM1lPNFJCVi4u' },
         ],
       },
-      { label: 'Explain GITHUB (SLIDE)', references: [slide('GitHub', 'github')] },
-      { label: 'Explain COPILOT (SLIDE)', references: [slide('GitHub Copilot', 'github-copilot')] },
-      { label: 'Explain HANDS-ON (SLIDE)', references: [slide('Hands-on', 'hands-on')] },
+      { label: ['Explain ', slide('GITHUB', 'github'), ' (SLIDE)'] },
+      { label: ['Explain ', slide('COPILOT', 'github-copilot'), ' (SLIDE)'] },
+      { label: ['Explain ', slide('HANDS-ON', 'hands-on'), ' (SLIDE)'] },
     ],
   },
   {
@@ -101,14 +102,11 @@ const sections: Section[] = [
     subtitle: 'Copilotにハーネスを着せる',
     color: 'green',
     items: [
-      { label: 'Explain HARNESS ENGINEERING (SLIDE)', references: [slide('Harness Engineering', 'harness-engineering')] },
+      { label: ['Explain ', slide('HARNESS ENGINEERING', 'harness-engineering'), ' (SLIDE)'] },
       {
-        label: 'Explain MCP, INSTRUCTIONS, SKILLS, CUSTOM AGENT (SLIDES)',
-        references: [
-          slide('MCP', 'mcp'),
-          slide('Instructions', 'instructions'),
-          slide('Skills', 'agent-skills'),
-          slide('Custom Agents', 'custom-agent'),
+        label: [
+          'Explain ', slide('MCP', 'mcp'), ', ', slide('INSTRUCTIONS', 'instructions'), ', ',
+          slide('SKILLS', 'agent-skills'), ', ', slide('CUSTOM AGENT', 'custom-agent'), ' (SLIDES)',
         ],
       },
       { label: 'Demo CODESPACES : Pre-set, Share environment, Secure (cloud)' },
@@ -126,14 +124,12 @@ const sections: Section[] = [
       { label: 'Send prompt and validate until switching to Autopilot', checklistKey: 'code-prompt-autopilot' },
       { label: 'Demo inline request (Cmd + I)', checklistIndex: 25 },
       {
-        label: 'Candidate explanations: Context windows, Token optimization, CLI (Subagents, credit, session), Copilot (App)',
-        checklistKey: 'code-explanation-candidates',
-        references: [
-          slide('Context windows', 'context-engineering', 4),
-          slide('Token optimization', 'token-optimization'),
-          slide('Copilot CLI', 'cli'),
-          slide('Copilot App', 'copilot-app'),
+        label: [
+          'Candidate explanations: ', slide('Context windows', 'context-engineering', 4), ', ',
+          slide('Token optimization', 'token-optimization'), ', ', slide('CLI', 'cli'),
+          ' (Subagents, credit, session), ', slide('Copilot (App)', 'copilot-app'),
         ],
+        checklistKey: 'code-explanation-candidates',
       },
     ],
   },
@@ -144,7 +140,7 @@ const sections: Section[] = [
     color: 'amber',
     items: [
       // Preserve following progress IDs without reusing retired CODE items.
-      { label: 'Explain Code Review', checklistIndex: 29, references: [slide('Copilot Code Review', 'copilot-code-review')] },
+      { label: ['Explain ', slide('Code Review', 'copilot-code-review')], checklistIndex: 29 },
       { label: 'Demo Rulesets Setting' },
       { label: 'Demo Implementation Result' },
       { label: 'Demo Code Review Result' },
@@ -157,7 +153,7 @@ const sections: Section[] = [
     note: 'Build presentation and its TOC from the base site, then finish presentation-content / mermaid-rendering / responsive-navigation. If this milestone is not ready, use checkpoint2 as the fallback and review/merge its PR before testing.',
     color: 'magenta',
     items: [
-      { label: 'Explain Copilot coding agent (Cloud Agent)', checklistIndex: 33, references: [slide('Cloud Agent', 'cloud-agent')] },
+      { label: ['Explain ', slide('Copilot coding agent (Cloud Agent)', 'cloud-agent')], checklistIndex: 33 },
       { label: 'Demo assign [playbook:presentation-core] to build presentation mode and its TOC', checklistIndex: 35 },
       { label: 'Demo inspect coding-agent implementation and PR', checklistIndex: 39 },
       { label: 'Demo review and merge before TEST & SECURE', checklistKey: 'coding-agent-review-merge' },
@@ -176,12 +172,11 @@ const sections: Section[] = [
       { label: 'Demo test generator', checklistKey: 'tests-generate-assertion' },
       { label: 'Demo workflow generator (SWITCH TO AGENT first)', checklistKey: 'tests-generate-workflow' },
       {
-        label: 'Explain tool choice',
-        checklistKey: 'tests-tool-choice',
-        references: [{
-          label: '9.2 Web and desktop test tools',
+        label: ['Explain ', {
+          text: 'tool choice',
           path: `/handson/test-secure-actions/#92--${locale === 'en' ? 'choose-tools-for-web-and-desktop-apps' : 'web-とデスクトップでツールを選ぶ'}`,
         }],
+        checklistKey: 'tests-tool-choice',
       },
       { label: 'Run checkpoint3 (separate demo checkout)', stepKind: 'demo', checklistKey: 'tests-prepare-demo-checkpoint3' },
       {
@@ -192,7 +187,7 @@ const sections: Section[] = [
         commandCopyOnly: true,
       },
       { label: 'Demo GHAS and Code Quality on PR', checklistIndex: 41 },
-      { label: 'Explain GHAS', references: [slide('GitHub Advanced Security', 'github-advanced-security')] },
+      { label: ['Explain ', slide('GHAS', 'github-advanced-security')] },
     ],
   },
   {
@@ -202,19 +197,17 @@ const sections: Section[] = [
     color: 'magenta',
     items: [
       {
-        label: 'If need explain worktree / subsession / Canvas / Automation',
+        label: ['If need explain ', slide('worktree / subsession / Canvas / Automation', 'copilot-app', 3)],
         stepKind: 'demo',
         checklistKey: 'app-project-concepts',
-        references: [slide('Copilot App Projects', 'copilot-app', 3)],
       },
       { label: 'Add the three remote repos (hands-on remote main: checkpoint2)', stepKind: 'demo', checklistKey: 'app-project-context' },
       { label: 'Add the feedback file to Library', stepKind: 'demo', checklistKey: 'app-project-feedback' },
       { label: 'Send the triage prompt, then pick themes to run in parallel', stepKind: 'demo', checklistKey: 'app-project-prompt' },
       { label: 'Show Library and Overview', checklistKey: 'app-project-overview' },
       {
-        label: 'Explain Memory/dreaming',
+        label: ['Explain ', slide('Memory', 'copilot-memory'), '/', slide('dreaming', 'copilot-memory', 4)],
         checklistKey: 'app-project-memory',
-        references: [slide('Copilot Memory', 'copilot-memory'), slide('Copilot Dreaming', 'copilot-memory', 4)],
       },
     ],
   },
@@ -224,7 +217,7 @@ const sections: Section[] = [
     sectionIndex: 8,
     color: 'green',
     items: [
-      { label: 'Explain AGENTIC WORKFLOW', checklistIndex: 47, references: [slide('Agentic Workflows', 'agentic-workflow')] },
+      { label: ['Explain ', slide('AGENTIC WORKFLOW', 'agentic-workflow')], checklistIndex: 47 },
       { label: 'Demo Send Prompt' },
       { label: 'Demo results in theomonfort repo' },
     ],
@@ -513,28 +506,30 @@ const tabOrder: WorkshopId[] = ['github', 'copilot', 'ghas'];
                 const copyText = item.teams
                   ? item.teams.map((t) => `${t.label}\n${t.url}`).join('\n\n')
                   : item.commandCopyOnly ? item.command : undefined;
+                const labelParts = typeof item.label === 'string' ? [item.label] : item.label;
+                const labelText = labelParts.map((part) => typeof part === 'string' ? part : part.text).join('');
                 const stepKind = item.stepKind ?? (
                   section.title === 'PREPARATION'
                     ? 'prep'
-                    : /^(explain|summarize|candidate explanations)\b/i.test(item.label)
+                    : /^(explain|summarize|candidate explanations)\b/i.test(labelText)
                       ? 'explain'
-                      : /^(demo|show|send prompt)\b/i.test(item.label)
+                      : /^(demo|show|send prompt)\b/i.test(labelText)
                         ? 'demo'
                         : section.title === 'INTRODUCTION'
                           ? 'explain'
                           : '');
                 return (
                   <li>
-                    <label
-                      class="ws-row group flex items-start gap-3 cursor-pointer px-2.5 py-2 rounded-[var(--radius-card)] border border-transparent hover:border-neon-cyan/25 hover:bg-deep-purple/65 transition-colors"
-                      for={id}
-                    >
-                      <input type="checkbox" id={id} class={`ws-check mt-0.5 h-4 w-4 shrink-0 ${c.accent} cursor-pointer`} />
-                      <span class="ws-label font-body text-sm md:text-[15px] text-phosphor leading-snug">
+                    <div class="ws-row group flex items-start gap-3 px-2.5 py-2 rounded-[var(--radius-card)] border border-transparent hover:border-neon-cyan/25 hover:bg-deep-purple/65 transition-colors">
+                      <input type="checkbox" id={id} aria-labelledby={`${id}-label`} class={`ws-check mt-0.5 h-4 w-4 shrink-0 ${c.accent} cursor-pointer`} />
+                      <span id={`${id}-label`} class="ws-label font-body text-sm md:text-[15px] text-phosphor leading-snug">
                         {stepKind === 'explain' && <span class="ws-step-ico" aria-hidden="true">💬</span>}
                         {stepKind === 'prep' && <span class="ws-step-ico" aria-hidden="true">🛠️</span>}
                         {stepKind === 'demo' && <img class="ws-step-ico ws-step-demo" src="/theomonfort/icons/arcade-machine.png" alt="" />}
-                        {item.label}
+                        {labelParts.map((part) => typeof part === 'string'
+                          ? <label for={id} class="cursor-pointer">{part}</label>
+                          : <a class="text-neon-cyan underline underline-offset-2 hover:text-phosphor" href={localizedPath(locale, part.path)}>{part.text}</a>
+                        )}
                       </span>
                       {copyText && (
                         <button type="button" class="ws-copy shrink-0" data-clip={copyText} data-copy-command={item.commandCopyOnly ? '' : undefined} aria-label={item.commandCopyOnly ? 'Copy demo command' : 'Copy Teams message'}>
@@ -542,14 +537,7 @@ const tabOrder: WorkshopId[] = ['github', 'copilot', 'ghas'];
                           <span class="ws-copy-text" role="status" aria-live="polite" aria-atomic="true">Copy</span>
                         </button>
                       )}
-                    </label>
-                    {item.references && (
-                      <div class="ml-9 mr-2.5 mb-2 flex flex-wrap gap-x-3 gap-y-1 font-body text-sm">
-                        {item.references.map(({ label, path }) => (
-                          <a class="text-neon-cyan underline underline-offset-2 hover:text-phosphor" href={localizedPath(locale, path)}>{label}</a>
-                        ))}
-                      </div>
-                    )}
+                    </div>
                     {item.command && !item.commandCopyOnly && (
                       <div class="ml-9 mr-2.5 mb-3 space-y-2">
                         {item.note && <p class="font-body text-sm text-phosphor">{item.note}</p>}
@@ -900,6 +888,8 @@ const tabOrder: WorkshopId[] = ['github', 'copilot', 'ghas'];
   /* Checked label dims to muted slate with a strike-through */
   .ws-check:checked + .ws-label {
     color: var(--c-fg-muted);
+  }
+  .ws-check:checked + .ws-label > label {
     text-decoration: line-through;
     text-decoration-color: rgb(var(--rgb-phosphor-muted) / 0.55);
   }
