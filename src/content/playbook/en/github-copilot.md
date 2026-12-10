@@ -33,8 +33,8 @@ links:
     label: "Copilot Fusion generally available (2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion
   - group: 📊 Benchmarks
-    label: "Artificial Analysis: Copilot Fusion Max (2026-10-28)"
-    url: https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost
+    label: "GitHub report: Copilot Fusion Max on Coding Agent Index v2.1 (2026-12-07)"
+    url: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
   - group: 📰 Recent Changelog
     label: "GPT-5.5 is generally available for GitHub Copilot (2026-04-24)"
     url: https://github.blog/changelog/2026-04-24-gpt-5-5-is-generally-available-for-github-copilot
@@ -151,21 +151,21 @@ flowchart LR
 </div>
 
 
-## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
+## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">Dec 7 report ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
 
 <div class="fusion-slide fusion-overview">
 <p class="fusion-lead"><strong>You choose effort.</strong> Fusion chooses the models.</p>
 <div class="fusion-value-grid">
 <div class="fusion-features">
-<div class="fusion-feature"><span>01</span><div><strong>Just choose the effort level</strong><p>Let the system choose models, avoiding costly models for every task, rework and manual switching.</p></div></div>
-<div class="fusion-feature"><span>02</span><div><strong>A plan for every request</strong><p>Evaluates <b>4 dimensions: reasoning, code generation, debugging and tool use</b>, then automatically selects the pattern, model and reasoning level.</p></div></div>
+<div class="fusion-feature"><span>01</span><div><strong>Just choose the effort level</strong><p>Fusion picks models to reduce cost, rework and manual switching.</p></div></div>
+<div class="fusion-feature"><span>02</span><div><strong>A plan for every request</strong><p>Scores <b>reasoning, coding, debugging and tool use</b> to pick a workflow, models and reasoning effort.</p></div></div>
 <div class="fusion-feature"><span>03</span><div><strong>One final response</strong><p>Extra review calls only when the task warrants them.</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="Benchmark results">
-<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index</span><span class="fusion-micro">Fusion Max, within 2 points of Opus 5.5 Max.</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">Fusion Max 71.2% vs Opus 5.5 Max 65.8%, at under half the cost (2026-12-10).</span></div>
-<div class="fusion-metric"><strong>40%</strong><span>Less time</span><span class="fusion-micro">About 40% less time per task.</span></div>
-<div class="fusion-metric"><strong>77%</strong><span>Max cost reduction</span><span class="fusion-micro">DeepSWE: Fusion High vs GPT-6 Astra (high), with higher accuracy.</span></div>
+<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max ranked #1 of 17 (Artificial Analysis, 2026-12-04).</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2% vs 65.8% (Opus 5.5 Max), at &lt;½ the cost (2026-12-10).</span></div>
+<div class="fusion-metric"><strong>30 min</strong><span>Time per task (v2.1)</span><span class="fusion-micro">66 min for Claude Code + Opus 5.5 Max.</span></div>
+<div class="fusion-metric"><strong>$4.13</strong><span>API cost per task (v2.1)</span><span class="fusion-micro">$12.61 for Claude Code + Opus 5.5 Max.</span></div>
 </div>
 </div>
 <p class="fusion-availability"><strong>GA, 2026-10-28.</strong> VS Code / Copilot CLI / Copilot App / JetBrains.</p>

@@ -33,8 +33,8 @@ links:
     label: "Copilot Fusion 一般提供（2026-10-28）"
     url: https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion
   - group: 📊 ベンチマーク
-    label: "Artificial Analysis: Copilot Fusion Max（2026-10-28）"
-    url: https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost
+    label: "GitHub レポート：Coding Agent Index v2.1 の Copilot Fusion Max（2026-12-07）"
+    url: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
   - group: 📰 発表
     label: "GPT-5.5 is generally available for GitHub Copilot (2026-04-24)"
     url: https://github.blog/changelog/2026-04-24-gpt-5-5-is-generally-available-for-github-copilot
@@ -151,7 +151,7 @@ flowchart LR
 </div>
 
 
-## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
+## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">12/7 レポート ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
 
 <div class="fusion-slide fusion-overview">
 <p class="fusion-lead"><strong>人が労力を選び、</strong>Fusion がモデルを選ぶ。</p>
@@ -162,10 +162,10 @@ flowchart LR
 <div class="fusion-feature"><span>03</span><div><strong>最終回答は 1 つ</strong><p>追加のレビューは、必要なタスクだけ。</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="ベンチマーク結果">
-<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index</span><span class="fusion-micro">Fusion Max。Opus 5.5 Max との差 2 ポイント以内</span></div>
+<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max は 17 エージェント中 1 位（Artificial Analysis、2026-12-04 時点）</span></div>
 <div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">Fusion Max 71.2%。Opus 5.5 Max（65.8%）超え、コスト半分以下（2026-12-10 時点）</span></div>
-<div class="fusion-metric"><strong>40%</strong><span>時間を短縮</span><span class="fusion-micro">タスクあたりの所要時間を約 40% 短縮</span></div>
-<div class="fusion-metric"><strong>77%</strong><span>コスト削減（最大）</span><span class="fusion-micro">DeepSWE：Fusion High と GPT-6 Astra（high）の比較。正答率も上回る</span></div>
+<div class="fusion-metric"><strong>30 min</strong><span>タスクあたりの所要時間（v2.1）</span><span class="fusion-micro">Claude Code + Opus 5.5 Max は 66 分</span></div>
+<div class="fusion-metric"><strong>$4.13</strong><span>タスクあたりの API コスト（v2.1）</span><span class="fusion-micro">Claude Code + Opus 5.5 Max は $12.61</span></div>
 </div>
 </div>
 <p class="fusion-availability"><strong>2026-10-28 に GA。</strong> VS Code / Copilot CLI / Copilot App / JetBrains。</p>
