@@ -249,7 +249,7 @@ flowchart LR
 <section class="fusion-zone" aria-label="割引の条件">
 <p class="fusion-zone-label">対象と期限</p>
 <div class="fusion-choice-row"><strong>対象</strong><p><b>有料 Copilot プラン</b>のユーザー。</p></div>
-<div class="fusion-choice-row"><strong>終了日</strong><p><strong><time datetime="2026-11-30">2026-11-30</time></strong><small>公表されている期限</small></p></div>
+<div class="fusion-choice-row"><strong>終了日</strong><p><strong><time datetime="2026-12-31">2026-12-31</time></strong><small>公表されている期限</small></p></div>
 </section>
 </div>
 <p class="fusion-availability"><strong>モデル費用のみ。</strong> サブスクリプション料金の割引ではありません。</p>
