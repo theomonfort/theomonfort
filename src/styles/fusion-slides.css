@@ -112,6 +112,14 @@
   padding: 8px 12px;
 }
 
+body.present-mode .prose-akq .fusion-overview {
+  --fusion-gap: 8px;
+}
+
+body.present-mode .prose-akq .fusion-overview .fusion-metric {
+  padding-block: 5px;
+}
+
 .prose-akq .fusion-metric {
   display: flex;
   flex-direction: column;
@@ -128,6 +136,11 @@
   font-size: 2.1em;
   line-height: 1.05;
   letter-spacing: -0.04em;
+}
+
+.prose-akq .fusion-overview .fusion-metric > strong > small {
+  font-size: 0.45em;
+  letter-spacing: normal;
 }
 
 .prose-akq .fusion-metric:nth-child(2) > strong,

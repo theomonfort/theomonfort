@@ -162,10 +162,10 @@ flowchart LR
 <div class="fusion-feature"><span>03</span><div><strong>最終回答は 1 つ</strong><p>追加のレビューは、必要なタスクだけ。</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="ベンチマーク結果">
-<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max は 17 エージェント中 1 位（Artificial Analysis、2026-12-04 時点）</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">Fusion Max 71.2%。Opus 5.5 Max（65.8%）超え、コスト半分以下（2026-12-10 時点）</span></div>
-<div class="fusion-metric"><strong>30 min</strong><span>タスクあたりの所要時間（v2.1）</span><span class="fusion-micro">Claude Code + Opus 5.5 Max は 66 分</span></div>
-<div class="fusion-metric"><strong>$4.13</strong><span>タスクあたりの API コスト（v2.1）</span><span class="fusion-micro">Claude Code + Opus 5.5 Max は $12.61</span></div>
+<div class="fusion-metric"><strong>#1 <small>（17 エージェント中）</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max：60（Artificial Analysis、2026-12-04）</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%、2 位に 5.4pt 差。Opus 5.5 Max の半額未満（2026-12-10 時点）</span></div>
+<div class="fusion-metric"><strong>55%</strong><span>タスクあたりの時間短縮（v2.1）</span><span class="fusion-micro">30 分 vs 66 分（Claude Code + Opus 5.5 Max）</span></div>
+<div class="fusion-metric"><strong>67%</strong><span>タスクあたりの API コスト削減（v2.1）</span><span class="fusion-micro">$4.13 vs $12.61（Claude Code + Opus 5.5 Max）</span></div>
 </div>
 </div>
 <p class="fusion-availability"><strong>2026-10-28 に GA。</strong> VS Code / Copilot CLI / Copilot App / JetBrains。</p>

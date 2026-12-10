@@ -162,10 +162,10 @@ flowchart LR
 <div class="fusion-feature"><span>03</span><div><strong>One final response</strong><p>Extra review calls only when the task warrants them.</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="Benchmark results">
-<div class="fusion-metric"><strong>60</strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max ranked #1 of 17 (Artificial Analysis, 2026-12-04).</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2% vs 65.8% (Opus 5.5 Max), at &lt;½ the cost (2026-12-10).</span></div>
-<div class="fusion-metric"><strong>30 min</strong><span>Time per task (v2.1)</span><span class="fusion-micro">66 min for Claude Code + Opus 5.5 Max.</span></div>
-<div class="fusion-metric"><strong>$4.13</strong><span>API cost per task (v2.1)</span><span class="fusion-micro">$12.61 for Claude Code + Opus 5.5 Max.</span></div>
+<div class="fusion-metric"><strong>#1 <small>of 17 agents</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max: 60 (Artificial Analysis, Dec 4, 2026).</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%, +5.4 pts vs #2; &lt;½ the cost of Opus 5.5 Max (Dec 10, 2026).</span></div>
+<div class="fusion-metric"><strong>55%</strong><span>Less time per task (v2.1)</span><span class="fusion-micro">30 vs 66 min (Claude Code + Opus 5.5 Max).</span></div>
+<div class="fusion-metric"><strong>67%</strong><span>Lower API cost per task (v2.1)</span><span class="fusion-micro">$4.13 vs $12.61 (Claude Code + Opus 5.5 Max).</span></div>
 </div>
 </div>
 <p class="fusion-availability"><strong>GA, 2026-10-28.</strong> VS Code / Copilot CLI / Copilot App / JetBrains.</p>
