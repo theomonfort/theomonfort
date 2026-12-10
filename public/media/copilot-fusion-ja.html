@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b12">
+  <title>Copilot Fusion | ワークフローとモデル振り分け</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --font-prose: 'IBM Plex Sans JP', 'Noto Sans JP', sans-serif;
+      --font-mono-hud: 'IBM Plex Mono', monospace;
+      font: 15px/1.45 var(--font-prose);
+      color: #ecf7fb;
+      background: #060b12;
+      -webkit-text-size-adjust: 100%;
+      --muted: #8faaba;
+      --body: #bad0de;
+      --strong: #ecf7fb;
+      --base: #060b12;
+      --panel: #0b1420;
+      --surface: #09121c;
+      --line: rgb(94 234 212 / .16);
+      --line-strong: rgb(94 234 212 / .32);
+      --accent: #5eead4;
+      --accent-soft: rgb(94 234 212 / .09);
+      --green: #86efac;
+      --green-soft: rgb(134 239 172 / .08);
+      --amber: #fcd34d;
+      --amber-soft: rgb(252 211 77 / .08);
+      --periwinkle: #a78bfa;
+      --periwinkle-soft: rgb(167 139 250 / .09);
+      --flow-single: #86efac;
+      --flow-single-soft: rgb(134 239 172 / .08);
+      --flow-cascade: #f0883e;
+      --flow-cascade-soft: rgb(240 136 62 / .09);
+      --flow-critique: #a78bfa;
+      --flow-critique-soft: rgb(167 139 250 / .09);
+      --wire: rgb(236 247 251 / .68);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+    }
+    [hidden] { display: none !important; }
+    h1, h2, p { margin: 0; }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    svg { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: auto; padding-block: clamp(14px, 4vh, 40px); }
+    .eyebrow {
+      font: 700 11px/1.35 var(--font-mono-hud);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-content: start; gap: 12px; }
+    .trace-slot { position: relative; min-width: 0; height: var(--panel-height, 408px); }
+    .trace-slot > .trace { width: 100%; }
+    .stage[data-intro] .trace {
+      position: absolute;
+      z-index: 2;
+      left: var(--intro-x);
+      top: var(--intro-y);
+      width: var(--intro-width);
+      height: var(--intro-height);
+    }
+    .stage[data-intro] .trace .panel-head { padding: calc(12px + var(--focus) * 5px) calc(17px + var(--focus) * 7px); }
+    .stage[data-intro] .trace .panel-title {
+      font-size: max(var(--trace-title-size, 14px), calc(14px + var(--focus) * 6px));
+    }
+    .stage[data-intro] .trace-view { padding: calc(13px + var(--focus) * 5px) calc(14px + var(--focus) * 8px); }
+    .stage[data-intro] .workflow-picker button {
+      padding-block: calc(6px + var(--focus) * 4px);
+      font-size: max(var(--workflow-size, 11px), calc(11px + var(--focus) * 4px));
+    }
+    .stage[data-intro] .flow-caption { font-size: calc(12px + var(--focus) * 4px); }
+    .panel {
+      min-width: 0;
+      height: var(--panel-height, 408px);
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      box-shadow: inset 0 1px 0 rgb(94 234 212 / .16);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 17px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .panel-title { display: flex; align-items: center; gap: 8px; font-size: var(--trace-title-size, 14px); font-weight: 750; }
+    .panel-title svg { color: var(--accent); }
+    .chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .chat-log { min-height: 0; display: flex; flex-direction: column; justify-content: safe flex-end; gap: 8px; padding: 14px 17px; overflow: auto; }
+    .empty { align-self: center; margin: auto; text-align: center; color: var(--muted); }
+    .empty-icon {
+      display: grid;
+      place-items: center;
+      width: 47px;
+      height: 47px;
+      margin: 0 auto 10px;
+      border-radius: 3px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 24px;
+    }
+    .empty strong { display: block; color: var(--strong); font-size: 16px; }
+    .empty p { margin-top: 2px; font-size: 13px; }
+    .bubble { flex: none; max-width: 92%; padding: 8px 11px; border-radius: 3px; font-size: 13px; }
+    .request { align-self: flex-end; background: var(--accent-soft); box-shadow: inset 2px 0 var(--accent); }
+    .reply { align-self: flex-start; border: 1px solid var(--line); color: var(--body); }
+    .reply strong { display: flex; align-items: center; gap: 5px; color: var(--strong); font-size: 12px; }
+    .reply strong svg { color: var(--accent); }
+    .composer {
+      position: relative;
+      margin: 0 17px 14px;
+      padding: 9px 10px 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--surface);
+    }
+    .composer[data-typing] { border-color: var(--accent); }
+    .draft { font-size: 13px; min-height: 1.45em; overflow-wrap: anywhere; }
+    .draft:empty::before { content: "変更内容を入力してください"; color: var(--muted); }
+    .composer[data-typing] .draft::after {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: .95em;
+      margin-inline-start: 2px;
+      vertical-align: -.1em;
+      background: var(--accent);
+    }
+    .composer-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-block-start: 6px; }
+    .setting, .pill, .send {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .setting { border: 1px solid var(--line-strong); color: var(--accent); background: var(--accent-soft); }
+    .setting[data-open] { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .setting b { padding-inline-start: 5px; border-inline-start: 1px solid var(--line-strong); }
+    .send { padding: 5px; color: var(--base); background: var(--accent); transform: scale(var(--send-scale, 1)); }
+    .picker {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: calc(100% + 9px);
+      width: min(100%, 280px);
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--panel);
+      box-shadow: 0 0 20px rgb(94 234 212 / .09);
+    }
+    .picker > .eyebrow { padding: 4px 7px 6px; }
+    .option {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 7px;
+      align-items: center;
+      color: var(--body);
+      border-radius: 3px;
+      padding: 5px 7px;
+      font-size: 12px;
+    }
+    .option[data-highlight] { background: var(--accent-soft); color: var(--accent); }
+    .option small { display: block; color: var(--muted); font-size: 11px; }
+    .bars { display: flex; gap: 2px; height: 12px; align-items: end; color: var(--accent); }
+    .bars i { width: 3px; border-radius: 2px; background: currentColor; }
+    .bars i:nth-child(1) { height: 35%; }
+    .bars i:nth-child(2) { height: 65%; }
+    .bars i:nth-child(3) { height: 100%; }
+    .bars i[data-off] { opacity: .22; }
+    .trace { display: grid; grid-template-rows: auto minmax(0, 1fr); --signal: var(--accent); --wash: var(--accent-soft); }
+    .trace[data-route="fast"] { --signal: var(--green); --wash: var(--green-soft); }
+    .trace[data-workflow="single"] { --workflow-accent: var(--flow-single); --workflow-wash: var(--flow-single-soft); --signal: var(--flow-single); --wash: var(--flow-single-soft); }
+    .trace[data-workflow="cascade"] { --workflow-accent: var(--flow-cascade); --workflow-wash: var(--flow-cascade-soft); --signal: var(--flow-cascade); --wash: var(--flow-cascade-soft); }
+    .trace[data-workflow="critique"] { --workflow-accent: var(--flow-critique); --workflow-wash: var(--flow-critique-soft); --signal: var(--flow-critique); --wash: var(--flow-critique-soft); }
+    .trace-view { padding: 13px 14px; min-height: 0; overflow: auto; }
+    #trace-effort[data-opening] { visibility: hidden; }
+    .standard-routing { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; overflow: hidden; }
+    .routing-content { display: grid; grid-template-rows: auto 1fr auto; gap: 7px; min-height: 0; overflow: auto; }
+    .routing-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px; }
+    .routing-heading .eyebrow { letter-spacing: .07em; }
+    .routing-heading small { color: var(--muted); font-size: 11px; }
+    .routing-grid { display: grid; grid-template-columns: minmax(0, 1.13fr) 22px minmax(0, 1fr); align-items: center; }
+    .capability-signals { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .capability-signals li {
+      display: grid;
+      gap: 2px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--surface);
+    }
+    .capability-signals strong { color: var(--strong); font-size: 12px; line-height: 1.25; }
+    .signal-reading { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px; }
+    .signal-level { color: var(--muted); text-align: end; font-size: 11px; min-height: 1.25em; line-height: 1.25; }
+    .signal-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+    .signal-track i { height: 5px; border-radius: 1px; overflow: hidden; background: var(--line); }
+    .signal-track i::before {
+      content: "";
+      display: block;
+      height: 100%;
+      background: var(--meter);
+      transform: scaleX(clamp(0, calc(var(--fill, 0) - var(--step)), 1));
+      transform-origin: left;
+    }
+    .signal-track i:nth-child(1) { --step: 0; }
+    .signal-track i:nth-child(2) { --step: 1; }
+    .signal-track i:nth-child(3) { --step: 2; }
+    .signal-reasoning { --meter: var(--periwinkle); }
+    .signal-code { --meter: var(--accent); }
+    .signal-debugging { --meter: var(--amber); }
+    .signal-tools { --meter: var(--green); }
+    .routing-arrow { width: 100%; height: 16px; padding-inline: 2px; color: var(--line-strong); }
+    .routing-arrow .route-fill { stroke: var(--signal); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 0)); }
+    .model-picker { padding: 8px 6px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); line-height: 1.25; }
+    .model-picker-title { color: var(--strong); font-size: 12px; font-weight: 750; }
+    .model-picker p + p { margin-block: 2px 7px; color: var(--muted); font-size: 11px; }
+    .route-options { display: grid; grid-auto-rows: 1fr; gap: 4px; }
+    .stage :is(.chat-log, .composer, .trace-view) { opacity: var(--scene-opacity, 1); }
+    .pill { color: var(--accent); background: var(--accent-soft); white-space: nowrap; }
+    .dot { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; flex: none; }
+    .route {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--body);
+      font-size: 12px;
+      line-height: 1.2;
+      background: var(--panel);
+    }
+    .route[data-active] { color: var(--signal); background: var(--wash); border-color: var(--signal); }
+    .route strong { display: block; }
+    .chosen { display: block; margin-block-start: 2px; font: 700 10px var(--font-mono-hud); }
+    .routing-content .note { position: relative; display: flex; align-items: center; gap: 8px; overflow: hidden; min-height: 44px; margin: 0; padding-block: 6px; line-height: 1.3; }
+    .task-indicator { width: 20px; height: 20px; color: var(--signal); }
+    .task-indicator circle { transform-origin: 12px 12px; }
+    .task-progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--signal); transform: scaleX(var(--task-progress, 0)); transform-origin: left; }
+    .note[data-working] { background: var(--wash); color: var(--signal); }
+    .note[data-complete] { background: var(--green-soft); color: var(--green); font-weight: 650; }
+    .note[data-complete] .task-indicator, .note[data-complete] .task-progress { color: var(--green); }
+    .note[data-complete] .task-progress { background: var(--green); }
+    .execution-steps { display: grid; align-content: center; gap: 7px; min-height: 0; margin: 0; padding: 0; list-style: none; }
+    .execution-step { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 41px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); background: var(--surface); }
+    .execution-step + .execution-step::before { content: ""; position: absolute; width: 2px; height: 7px; inset: -8px auto auto 18px; background: var(--line-strong); }
+    .execution-step strong { display: block; font-size: 12px; line-height: 1.25; }
+    .execution-step small { display: block; font-size: 11px; line-height: 1.25; }
+    .execution-step > div { min-width: 0; }
+    .execution-step > svg { width: 20px; height: 20px; }
+    .execution-step circle { transform-origin: 12px 12px; }
+    .execution-step[data-state="pending"] { opacity: .55; }
+    .execution-step[data-state="active"] { color: var(--signal); border-color: var(--signal); background: var(--wash); box-shadow: inset 2px 0 var(--signal), 0 0 12px color-mix(in srgb, var(--signal) 8%, transparent); }
+    .execution-step[data-state="done"] { color: var(--green); border-color: rgb(134 239 172 / .32); background: var(--green-soft); }
+    .execution-step[data-state="escalate"] { color: var(--flow-cascade); border-color: rgb(240 136 62 / .4); background: var(--flow-cascade-soft); }
+    .execution-step[data-state="done"]::before { background: var(--green); }
+    .execution-step[data-state="active"]::before { background: var(--signal); }
+    .execution-step[data-state="escalate"]::before { background: var(--flow-cascade); }
+    .critique-parallel { position: relative; min-width: 0; }
+    .critique-reviewers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .critique-reviewers .execution-step { min-height: 43px; gap: 4px; padding-inline: 5px; }
+    .critique-reviewers .execution-step > svg { width: 16px; height: 16px; }
+    .critique-reviewers .execution-step::before { content: none; }
+    .critique-connector { position: absolute; inset-inline: 0; width: 100%; height: 7px; display: block; color: var(--line-strong); }
+    .critique-connector.split { bottom: 100%; }
+    .critique-connector.merge { top: 100%; }
+    .critique-connector[data-lit] { color: var(--signal); }
+    .note {
+      margin-block-start: 10px;
+      padding: 8px 9px;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--body);
+      font-size: 12px;
+      min-height: 49px;
+    }
+    .note[data-emphasis] { background: var(--wash); color: var(--signal); font-weight: 650; }
+    .workflows { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+    .workflow-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-block: 7px 0; }
+    .workflow-picker > :is(button, span) {
+      min-width: 0;
+      padding: 6px 1px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: var(--workflow-size, 11px);
+      font-weight: 650;
+      text-align: center;
+    }
+    .workflow-picker button:hover { border-color: var(--workflow-accent, var(--accent)); color: var(--strong); }
+    .workflow-picker :is([aria-pressed="true"], [aria-current="true"]) {
+      color: var(--workflow-accent, var(--accent));
+      border-color: var(--workflow-accent, var(--accent));
+      background: var(--workflow-wash, var(--accent-soft));
+      box-shadow: inset 0 -2px var(--workflow-accent, var(--accent));
+    }
+    .flow { display: grid; grid-template-rows: minmax(0, 1fr) minmax(64px, auto); min-height: 0; }
+    .flow svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+    .flow [data-node] rect { rx: 3px; stroke: var(--periwinkle); fill: var(--periwinkle-soft); }
+    .flow [data-node].origin rect { stroke: var(--line-strong); fill: var(--surface); }
+    .flow [data-node].result rect { stroke: var(--green); fill: var(--green-soft); }
+    .flow [data-node].judge rect { stroke: var(--amber); fill: var(--amber-soft); }
+    .flow [data-node].router rect { stroke: var(--periwinkle); fill: var(--periwinkle-soft); }
+    .flow text { font: 700 12px var(--font-prose); text-anchor: middle; fill: var(--strong); }
+    .flow text.detail { font-size: 10px; font-weight: 500; fill: var(--body); }
+    .flow .result text { fill: var(--green); }
+    .flow-edge { fill: none; stroke: var(--wire); stroke-width: 1.6; stroke-linecap: round; }
+    .flow-edge.accept { stroke: var(--green); }
+    .flow-edge.feedback { stroke: var(--flow-cascade); }
+    .flow-packet { fill: var(--wire); stroke: var(--base); stroke-width: 1; }
+    .flow-packet.accept { fill: var(--green); }
+    .flow-packet.feedback { fill: var(--flow-cascade); }
+    .flow-caption { align-self: start; padding: 8px 9px; margin: 0; font-size: 12px; color: var(--body); }
+    .flow-caption b { color: var(--workflow-accent, var(--accent)); }
+    .flow [data-graph="cascade"] .cascade-node-2 rect,
+    .flow [data-graph="cascade"] .cascade-node-3 rect,
+    .flow [data-graph="cascade"] .cascade-node-5 rect { stroke: var(--flow-cascade); fill: var(--flow-cascade-soft); }
+    .flow [data-graph="cascade"] .cascade-node-2 text,
+    .flow [data-graph="cascade"] .cascade-node-3 text,
+    .flow [data-graph="cascade"] .cascade-node-5 text { fill: var(--flow-cascade); }
+    .flow [data-graph="cascade"] .flow-edge.feedback { stroke: var(--flow-cascade); }
+    .flow [data-graph="cascade"] .cascade-node-6 rect,
+    .flow [data-graph="single"] .single-node-2 rect { stroke: var(--wire); fill: var(--surface); }
+    .flow [data-graph="cascade"] .cascade-node-6 text,
+    .flow [data-graph="single"] .single-node-2 text { fill: var(--body); }
+    .flow [data-graph="critique"] .critique-node-2 rect,
+    .flow [data-graph="critique"] .critique-node-4 rect { stroke: var(--flow-critique); fill: var(--flow-critique-soft); }
+    .flow [data-graph="critique"] .critique-node-2 text,
+    .flow [data-graph="critique"] .critique-node-4 text { fill: var(--flow-critique); }
+    .flow [data-graph="critique"] .flow-edge.accept { stroke: var(--flow-critique); }
+    .flow [data-graph="critique"] .flow-packet.accept { fill: var(--flow-critique); }
+    .flow [data-graph="critique"] .critique-node-3 rect { stroke: var(--flow-cascade); fill: var(--flow-cascade-soft); }
+    .flow [data-graph="critique"] .critique-node-3 text { fill: var(--flow-cascade); }
+    .flow [data-graph="critique"] .flow-edge.feedback { stroke: var(--flow-cascade); }
+    .review-trace { padding-block-start: 14px; }
+    .review-state { display: flex; align-items: center; gap: 7px; margin-block-end: 10px; color: var(--accent); font-size: 12px; font-weight: 680; }
+    .review-state .dot { background: var(--accent); }
+    .controls {
+      display: grid;
+      grid-template-columns: auto auto minmax(35px, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      margin-block-start: 12px;
+      color: var(--body);
+    }
+    .controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .controls button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    #play { min-width: 81px; }
+    #seek { accent-color: var(--accent); width: 100%; min-width: 0; margin: 0; cursor: pointer; }
+    #time { font: 12px var(--font-mono-hud); color: var(--muted); white-space: nowrap; }
+    #fullscreen-error { margin-top: 6px; color: var(--amber); font-size: 12px; }
+    body[data-embedded] .shell { width: min(1400px, calc(100% - 24px)); padding-block: 12px; }
+    @media (width > 690px) {
+      body[data-embedded] .stage { --panel-height: calc(100dvh - 70px); }
+      .stage[data-intro] .panel-head { padding-block: 8px; }
+      .stage[data-intro] .trace-view { padding-block: 8px; }
+      .stage[data-intro] .workflow-picker button { padding-block: 5px; }
+      .stage[data-intro] .flow { grid-template-rows: minmax(0, 1fr) auto; }
+      .stage[data-intro] .flow-caption { min-height: 0; font-size: 13px; }
+      .stage[data-intro] .flow text { font-size: 24px; }
+      .stage[data-intro] .flow text.detail { font-size: 18px; }
+    }
+    @media (width > 690px) and (height < 450px) {
+      body[data-embedded] .routing-content,
+      body[data-embedded] .execution-steps { gap: 4px; }
+      body[data-embedded] .trace-view { padding-block: 8px; }
+      body[data-embedded] .execution-step { min-height: 34px; }
+      body[data-embedded] .stage[data-intro] .panel-head { padding-block: 8px; }
+      body[data-embedded] .stage[data-intro] .trace-view { padding-block: 8px; }
+      body[data-embedded] .stage[data-intro] .workflow-picker button { padding-block: 5px; }
+      body[data-embedded] .flow { grid-template-rows: minmax(0, 1fr) auto; }
+      body[data-embedded] .flow-caption { min-height: 0; font-size: 13px; }
+    }
+    @media (690px < width <= 890px) {
+      .stage { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    }
+    @media (min-width: 1050px) and (min-height: 540px) {
+      body[data-embedded] .stage {
+        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      }
+      body[data-embedded] .trace {
+        --trace-title-size: 21px;
+        --workflow-size: 17px;
+        --trace-label-size: 19px;
+        --trace-detail-size: 17px;
+      }
+      body[data-embedded] .trace .panel-head { padding-block: 10px; }
+      body[data-embedded] .trace :is(.eyebrow, .pill) { font-size: 14px; }
+      body[data-embedded] .standard-routing { gap: 8px; padding-block: 9px; }
+      body[data-embedded] .routing-content { grid-template-rows: auto 1fr max-content; gap: 5px; }
+      body[data-embedded] .capability-signals { gap: 4px; }
+      body[data-embedded] .capability-signals li { padding-block: 3px; }
+      body[data-embedded] .routing-content :is(.capability-signals strong, .model-picker-title, .route, .execution-step strong) {
+        font-size: var(--trace-label-size);
+      }
+      body[data-embedded] .routing-content :is(.routing-heading small, .signal-level, .model-picker p + p, .execution-step small) {
+        font-size: var(--trace-detail-size);
+      }
+      body[data-embedded] .signal-reading { grid-template-columns: minmax(0, 1fr) 4em; font-size: var(--trace-detail-size); }
+      body[data-embedded] .route { min-height: 30px; }
+      body[data-embedded] .route-options { grid-auto-rows: auto; }
+      body[data-embedded] .chosen { font-size: 13px; }
+      body[data-embedded] .routing-content .note { min-height: 38px; font-size: 18px; }
+      body[data-embedded] :is(.task-indicator, .execution-step > svg) { width: 24px; height: 24px; }
+      body[data-embedded] .execution-step + .execution-step::before { inset-inline-start: 20px; }
+      body[data-embedded] .execution-step[data-state="pending"] { opacity: .9; }
+      body[data-embedded] .critique-reviewers .execution-step > svg { width: 20px; height: 20px; }
+    }
+    @media (max-width: 890px) {
+      .flow text { font-size: 14px; }
+      .flow text.detail { font-size: 11px; }
+    }
+    @media (max-width: 690px) {
+        .flow text { font-size: 12px; }
+        .flow text.detail { font-size: 10px; }
+        .flow .router text.detail { font-size: 9px; }
+        .shell { display: flex; flex-direction: column; width: calc(100% - 24px); padding-block: 12px; }
+        .stage { order: 1; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .chat { --panel-height: 392px; }
+        .trace-slot { --panel-height: 430px; }
+        .controls { margin-block: 0 10px; }
+        .controls { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 6px; }
+        #seek { grid-row: 2; grid-column: 1 / -1; }
+        #fullscreen { grid-row: 1; grid-column: 4; }
+    }
+    @media (max-width: 365px) {
+      .controls { gap: 6px; }
+      .controls button { padding-inline: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 1.5 14.7 9.3 22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7L12 1.5Z"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 19V5m-5 5 5-5 5 5"/>
+    </symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7 4v16l14-8L7 4Z"/>
+    </symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+    </symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 11a8 8 0 1 1 1.5 5.5M4 5v6h6"/>
+    </symbol>
+  </svg>
+
+  <main class="shell" aria-label="Copilot Fusion のアニメーション">
+    <div class="stage" id="stage">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <header class="panel-head">
+          <h2 class="panel-title" id="chat-title"><svg aria-hidden="true"><use href="#spark"/></svg> Copilot Chat</h2>
+          <span class="eyebrow">デモ環境</span>
+        </header>
+        <div class="chat-log" id="chat-log">
+          <div class="empty" id="empty">
+            <span class="empty-icon"><svg aria-hidden="true"><use href="#spark"/></svg></span>
+            <strong>タスクを入力</strong>
+            <p>作業の強度を選ぶと、Fusion がモデルを選択します。</p>
+          </div>
+          <p class="bubble request" id="request-1" hidden>設定ページに検索ボックスを追加してください。</p>
+          <p class="bubble reply" id="reply-1" hidden>
+            <strong><svg aria-hidden="true"><use href="#spark"/></svg> Copilot</strong>
+            入力に合わせて設定を絞り込む検索ボックスを追加しました。
+          </p>
+          <p class="bubble request" id="request-2" hidden>設定の保存方法をリファクタリングしてください。既存の設定を維持し、移行テストも追加してください。</p>
+          <p class="bubble reply" id="reply-2" hidden>
+            <strong><svg aria-hidden="true"><use href="#spark"/></svg> Copilot</strong>
+            設定の保存方法を更新し、既存の設定を維持したうえで、移行テストを追加しました。
+          </p>
+          <p class="bubble request" id="cascade-request" hidden>設定の同時編集時にも自動保存が確実に動作するようにしてください。</p>
+          <p class="bubble reply" id="cascade-done" hidden>
+            <strong><svg aria-hidden="true"><use href="#spark"/></svg> Copilot</strong>
+            同時編集時の自動保存を修正し、回帰テストを追加しました。すべてのチェックに合格しました。
+          </p>
+          <p class="bubble request" id="review-request" hidden>更新を中断せずに月払いから年払いへ移行する計画を立ててください。</p>
+          <p class="bubble reply" id="review-done" hidden>
+            <strong><svg aria-hidden="true"><use href="#spark"/></svg> Copilot</strong>
+            計画を見直し、本格展開の前にドライラン、請求書の確認、ロールバック手順を追加しました。
+          </p>
+        </div>
+        <div class="composer" id="composer">
+          <div class="picker" id="picker" hidden>
+            <p class="eyebrow">Fusion の作業強度</p>
+            <div class="option" id="standard-option">
+              <span class="bars" aria-hidden="true"><i></i><i data-off></i><i data-off></i></span>
+              <span><strong>標準</strong><small>日常的なタスク向け</small></span>
+              <span id="standard-check" hidden aria-label="選択済み">&#10003;</span>
+            </div>
+            <div class="option" id="high-option">
+              <span class="bars" aria-hidden="true"><i></i><i></i><i data-off></i></span>
+              <span><strong>高</strong><small>難しいタスク向け</small></span>
+              <span id="high-check" hidden aria-label="選択済み">&#10003;</span>
+            </div>
+            <div class="option" id="max-option">
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span><strong>最大</strong><small>複雑なタスク向け</small></span>
+            </div>
+          </div>
+          <div class="draft" id="draft"></div>
+          <div class="composer-foot">
+            <span class="setting" id="setting">Fusion <b id="chat-effort">Choose effort</b></span>
+            <span class="send"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="trace-slot" id="trace-slot">
+      <section class="panel trace" id="trace" aria-labelledby="trace-title">
+        <header class="panel-head">
+          <h2 class="panel-title" id="trace-title"><svg aria-hidden="true"><use href="#layers"/></svg> Fusion の振り分け</h2>
+          <span class="pill" id="trace-effort">未選択</span>
+        </header>
+        <div class="trace-view standard-routing" id="routing" hidden>
+          <div role="group" aria-label="現在の実行ワークフロー">
+            <p class="eyebrow">ワークフロー</p>
+            <div class="workflow-picker">
+              <span data-routing-workflow="single" aria-current="true">シングル</span><span data-routing-workflow="cascade">カスケード</span><span data-routing-workflow="critique">クリティーク</span>
+            </div>
+          </div>
+          <div class="routing-content">
+            <div class="routing-heading">
+              <p class="eyebrow" id="signal-heading">HyDRA のタスク評価</p>
+              <small id="signal-disclaimer">振り分けの例</small>
+            </div>
+            <div class="routing-grid" id="routing-grid">
+              <ul class="capability-signals" aria-labelledby="signal-heading" aria-describedby="signal-disclaimer" role="list">
+                <li class="signal-reasoning">
+                  <strong>推論</strong>
+                  <div class="signal-reading"><span class="signal-track" aria-hidden="true"><i></i><i></i><i></i></span><span class="signal-level"></span></div>
+                </li>
+                <li class="signal-code">
+                  <strong>コード生成</strong>
+                  <div class="signal-reading"><span class="signal-track" aria-hidden="true"><i></i><i></i><i></i></span><span class="signal-level"></span></div>
+                </li>
+                <li class="signal-debugging">
+                  <strong>デバッグ</strong>
+                  <div class="signal-reading"><span class="signal-track" aria-hidden="true"><i></i><i></i><i></i></span><span class="signal-level"></span></div>
+                </li>
+                <li class="signal-tools">
+                  <strong>ツール利用</strong>
+                  <div class="signal-reading"><span class="signal-track" aria-hidden="true"><i></i><i></i><i></i></span><span class="signal-level"></span></div>
+                </li>
+              </ul>
+              <svg class="routing-arrow" id="routing-arrow" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h17m-5-5 5 5-5 5"/>
+                <path class="route-fill" d="M2 8h17m-5-5 5 5-5 5" pathLength="1"/>
+              </svg>
+              <div class="model-picker">
+                <p class="model-picker-title">モデルを選択</p>
+                <p>品質、コスト、速度</p>
+                <div class="route-options">
+                  <div class="route" id="fast"><div><strong>MAI-Code-2</strong><span class="chosen" id="fast-chosen" hidden>選択済み</span></div></div>
+                  <div class="route"><strong>Claude Sonnet 4.6</strong></div>
+                  <div class="route" id="deep"><div><strong>GPT-6.1 Sol</strong><span class="chosen" id="deep-chosen" hidden>選択済み</span></div></div>
+                </div>
+              </div>
+            </div>
+            <ol class="execution-steps" id="cascade-execution" aria-label="カスケードの実行手順" role="list" hidden>
+              <li class="execution-step" data-cascade-step><div><strong>初回生成</strong><small>MAI-Code-2</small></div></li>
+              <li class="execution-step" data-cascade-step><div><strong>品質チェック</strong><small id="cascade-quality">判定モデルが草案を確認</small></div></li>
+              <li class="execution-step" data-cascade-step><div><strong>上位モデルに移行</strong><small id="cascade-model">必要に応じて上位モデルを選択</small></div></li>
+              <li class="execution-step" data-cascade-step><div><strong>品質チェック</strong><small id="cascade-tests">回帰テストを実行</small></div></li>
+            </ol>
+            <ol class="execution-steps" id="critique-execution" aria-label="クリティークの実行手順" role="list" hidden>
+              <li class="execution-step" data-critique-step><div><strong>回答を作成</strong><small>GPT-6.1 Sol</small></div></li>
+              <li class="critique-parallel">
+                <svg class="critique-connector split" id="critique-split" viewBox="0 0 100 7" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M50 0v3.5H25V7m25-3.5h25V7" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <ul class="critique-reviewers" aria-label="複数モデルによる独立レビュー" role="list">
+                  <li class="execution-step" data-critique-step><div><strong>独立レビュー</strong><small id="critique-renewals">更新を確認</small></div></li>
+                  <li class="execution-step" data-critique-step><div><strong>独立レビュー</strong><small id="critique-rollback">ロールバックを確認</small></div></li>
+                </ul>
+                <svg class="critique-connector merge" id="critique-merge" viewBox="0 0 100 7" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M25 0v3.5h50V0M50 3.5V7" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </li>
+              <li class="execution-step" data-critique-step><div><strong>レビューを統合</strong><small id="critique-feedback">両方のレビューを待機</small></div></li>
+              <li class="execution-step" data-critique-step><div><strong>回答を改訂</strong><small>GPT-6.1 Sol（最初のモデル）</small></div></li>
+            </ol>
+            <p class="note" id="note">
+              <svg class="task-indicator" id="task-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+                <circle id="task-spinner" cx="12" cy="12" r="8" pathLength="1" stroke-dasharray=".65 .35"/>
+                <path id="task-check" d="m5 12 4 4L19 6" hidden/>
+              </svg>
+              <span id="note-text">作業強度を選択してください。タスクを送信するとモデルが選ばれます。</span>
+              <span class="task-progress" id="task-progress" aria-hidden="true" hidden></span>
+            </p>
+          </div>
+        </div>
+        <div class="trace-view workflows" id="workflows">
+          <p class="eyebrow">ワークフロー</p>
+          <div class="workflow-picker" role="group" aria-label="ワークフローの章">
+            <button type="button" data-workflow="single" aria-pressed="false">シングル</button>
+            <button type="button" data-workflow="cascade" aria-pressed="false">カスケード</button>
+            <button type="button" data-workflow="critique" aria-pressed="false">クリティーク</button>
+          </div>
+          <div class="flow" id="flow">
+            <svg viewBox="0 0 360 190" role="img" aria-labelledby="flow-title" focusable="false">
+              <title id="flow-title"></title>
+              <defs>
+                <marker id="edge-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M1 1L7 4L1 7" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+                </marker>
+              </defs>
+              <g id="flow-graphs"></g>
+            </svg>
+            <p class="flow-caption note"><b id="flow-name"></b> <span id="flow-description"></span></p>
+          </div>
+          <div class="review-trace" id="review-trace" hidden>
+            <p class="review-state"><span class="dot"></span>タスクを待機中</p>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="再生コントロール">
+      <button type="button" id="play"><svg aria-hidden="true"><use id="play-use" href="#play-icon"/></svg><span id="play-label">再生</span></button>
+      <button type="button" id="restart" aria-label="最初から"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button>
+      <input type="range" id="seek" min="0" step=".1" value="0" aria-label="再生位置">
+      <output id="time" aria-hidden="true"></output>
+      <button type="button" id="fullscreen" aria-label="全画面表示" aria-pressed="false" hidden>⛶ 全画面</button>
+    </div>
+    <p id="fullscreen-error" role="status" hidden></p>
+  </main>
+
+  <script>
+    const embedded = new URLSearchParams(location.search).get('embed') === '1';
+    if (embedded) document.body.dataset.embedded = '';
+    const standardStart = 20;
+    const dockingStart = 18;
+    const highStart = 66;
+    const cascadeStart = highStart + 8;
+    const critiqueStart = cascadeStart + 34;
+    const duration = critiqueStart + 32;
+    const secondDraftAt = 28.5;
+    const firstTask = {
+      sentAt: 11.7, selectedAt: 18, doneAt: 25.6, model: 'fast', levels: [1, 2, 1, 1],
+    };
+    const secondTask = {
+      sentAt: 32.6, selectedAt: 35.2, doneAt: 38.4, model: 'deep', levels: [3, 3, 2, 2],
+    };
+    const cascadeTask = {
+      sentAt: 3.3, selectedAt: 7, doneAt: 30, model: 'fast', levels: [2, 2, 3, 2],
+    };
+    const executionViewAt = 8.2;
+    const cascadePhases = [
+      { start: 7, end: 11.5, status: '初回の回答を作成中...' },
+      { start: 11.5, end: 16, status: '回答の品質を確認中...' },
+      { start: 16, end: 18, status: '上位モデルに引き継ぎ中...' },
+      { start: 18, end: 27, status: '上位モデルがタスクを解決中...' },
+      { start: 27, end: 30, status: '回答の品質を確認中...' },
+    ];
+    const cascadeSteps = [[7, 11.5], [11.5, 16], [16, 27], [27, 30]];
+    const critiqueTask = {
+      sentAt: 3.3, selectedAt: 7, doneAt: 28, model: 'deep', levels: [3, 1, 2, 2],
+    };
+    const critiqueCues = { review: 12, renewalsDone: 16, merge: 18, revise: 21 };
+    const critiqueSteps = [
+      [critiqueTask.selectedAt, critiqueCues.review],
+      [critiqueCues.review, critiqueCues.renewalsDone],
+      [critiqueCues.review, critiqueCues.merge],
+      [critiqueCues.merge, critiqueCues.revise],
+      [critiqueCues.revise, critiqueTask.doneAt],
+    ];
+    const byId = id => document.getElementById(id);
+    const elements = Object.fromEntries(
+      ['stage', 'trace-slot', 'chat-log', 'empty', 'request-1', 'reply-1', 'request-2', 'reply-2', 'composer', 'picker',
+        'standard-option', 'high-option', 'max-option', 'standard-check', 'high-check', 'draft', 'setting',
+        'chat-effort', 'trace', 'trace-effort', 'routing-arrow', 'fast', 'deep',
+        'fast-chosen', 'deep-chosen', 'note', 'note-text', 'task-indicator', 'task-spinner', 'task-check', 'task-progress', 'routing',
+        'signal-heading', 'routing-grid', 'cascade-execution', 'cascade-quality', 'cascade-model', 'cascade-tests', 'cascade-request', 'cascade-done',
+        'workflows', 'flow', 'flow-graphs', 'flow-title',
+        'flow-name', 'flow-description', 'review-trace',
+        'review-request', 'review-done', 'critique-execution', 'critique-renewals', 'critique-rollback', 'critique-feedback', 'critique-split', 'critique-merge',
+        'play', 'play-use', 'play-label', 'restart', 'seek', 'time']
+        .map(id => [id, byId(id)])
+    );
+    const workflowButtons = [...document.querySelectorAll('[data-workflow]')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const prompt1 = elements['request-1'].textContent;
+    const prompt2 = elements['request-2'].textContent;
+    const critiquePrompt = elements['review-request'].textContent;
+    const cascadePrompt = elements['cascade-request'].textContent;
+    const routingWorkflows = [...document.querySelectorAll('[data-routing-workflow]')];
+    const cascadeMessages = [['cascade-request', cascadeTask.sentAt], ['cascade-done', cascadeTask.doneAt]];
+    const standardMessages = [['request-1', firstTask.sentAt], ['reply-1', firstTask.doneAt], ['request-2', secondTask.sentAt], ['reply-2', secondTask.doneAt]];
+    const taskSignals = [...document.querySelectorAll('.capability-signals li')].map(row => ({
+      track: row.querySelector('.signal-track'), label: row.querySelector('.signal-level'),
+    }));
+    const levelNames = ['', '低', '中', '高'];
+    const effortNames = { standard: '標準', high: '高' };
+    const chat = document.querySelector('.chat');
+    let layout;
+    const critiqueMessages = [['review-request', critiqueTask.sentAt], ['review-done', critiqueTask.doneAt]];
+    const scenes = {
+      single: {
+        start: 0, end: 5,
+        description: '1つのモデルがタスクを解決します。',
+        nodes: [
+          [4, 12, 60, 34, .05, '依頼', '', 'origin'],
+          [4, 71, 60, 44, .45, '振り分け', 'モデル選択', 'router'],
+          [104, 64, 124, 57, .83, 'タスクを解く', '1つのモデル'],
+          [282, 73, 70, 39, 2.68, '回答', '', 'result'],
+        ],
+        edges: [
+          ['M34 46V71', .2, .25],
+          ['M64 92.5H104', .6, .25],
+          ['M228 92.5H282', 1.95, .73, 'accept'],
+        ],
+      },
+      cascade: {
+        start: 5, end: 10,
+        description: '効率的なモデルが初回の回答を作成します。品質を確認し、承認するか上位モデルに引き継ぎます。',
+        nodes: [
+          [4, 12, 60, 34, .04, '依頼', '', 'origin'],
+          [4, 71, 60, 44, .38, '振り分け', '複数モデル', 'router'],
+          [78, 68, 90, 50, .67, '初回生成', '効率的なモデル'],
+          [188, 68, 91, 50, 1.65, '品質確認', '判定モデル', 'judge'],
+          [263, 10, 91, 36, 2.89, '承認', '', 'result'],
+          [176, 140, 104, 44, 3.27, '引き継ぎ', '上位モデル'],
+          [296, 143, 58, 38, 4.05, '回答', '', 'result'],
+        ],
+        edges: [
+          ['M34 46V71', .18, .2],
+          ['M64 93H78', .48, .2],
+          ['M168 93H188', 1.11, .54],
+          ['M234 68C234 38 248 28 263 28', 2.22, .67, 'accept'],
+          ['M234 118V140', 2.58, .69, 'feedback'],
+          ['M280 162H296', 3.65, .4, 'accept'],
+        ],
+      },
+      critique: {
+        start: 10, end: standardStart,
+        description: 'メインモデルが下書きを作成し、複数モデルが独立してレビューします。元のモデルがフィードバックを読み、回答を改訂します。',
+        nodes: [
+          [4, 12, 60, 34, .05, '依頼', '', 'origin'],
+          [4, 69, 60, 44, .4, '振り分け', '複数モデル', 'router'],
+          [87, 65, 108, 52, .72, '下書き', 'メインモデル'],
+          [229, 65, 125, 52, 1.91, 'レビュー', '独立モデル', 'judge'],
+          [224, 8, 109, 36, 4.94, '改訂版', '', 'result'],
+        ],
+        edges: [
+          ['M34 46V69', .2, .2],
+          ['M64 91H87', .5, .22],
+          ['M195 91H229', 1.13, .78],
+          ['M291 117C291 169 141 169 141 117', 2.66, 1.21, 'feedback'],
+          ['M141 65C141 30 170 26 224 26', 4.10, .84, 'accept'],
+        ],
+        feedback: [211, 172, 3.76, 'メインモデルへのフィードバック'],
+      },
+    };
+    const sceneNames = { single: 'シングル', cascade: 'カスケード', critique: 'クリティーク' };
+    const wideLayouts = {
+      single: {
+        nodes: [[16, 85, 120, 70], [196, 80, 160, 80], [446, 80, 260, 80], [906, 85, 190, 70]],
+        edges: ['M136 120H196', 'M356 120H446', 'M706 120H906'],
+      },
+      cascade: {
+        nodes: [[16, 80, 110, 65], [166, 72, 140, 80], [346, 72, 180, 80], [566, 72, 190, 80], [886, 8, 210, 65], [756, 180, 210, 72], [1000, 188, 104, 56]],
+        edges: ['M126 112H166', 'M306 112H346', 'M526 112H566', 'M661 72C661 40 780 40 886 40', 'M661 152V216H756', 'M966 216H1000'],
+      },
+      critique: {
+        nodes: [[16, 88, 110, 65], [166, 80, 140, 80], [356, 80, 200, 80], [666, 80, 260, 80], [806, 4, 290, 60]],
+        edges: ['M126 120H166', 'M306 120H356', 'M556 120H666', 'M796 160C796 238 456 238 456 160', 'M456 80C456 34 656 34 806 34'],
+        feedback: [626, 252],
+      },
+    };
+    let wideDiagram;
+    let position = reduced.matches ? duration : 0;
+    let playing = false;
+    let frame = 0;
+    let lastFrame = null;
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    // Keep decimal cues exact when subtracting the scene's start from the scrubber position.
+    const elapsed = (time, start) => Math.round((time - start) * 1000) / 1000;
+    const progress = (t, from, to) => clamp((t - from) / (to - from));
+    const timecode = t => `${Math.floor(t / 60)}:${String(Math.floor(t) % 60).padStart(2, '0')}`;
+    const setText = (id, text) => {
+      if (elements[id].textContent !== text) elements[id].textContent = text;
+    };
+    const easeOut = n => 1 - (1 - n) ** 3;
+    const type = (text, t, from, to) => text.slice(0, Math.floor(progress(t, from, to) * text.length));
+    const reveal = (id, t, start, visible = true) => {
+      const item = elements[id];
+      const amount = easeOut(progress(t, start, start + .36));
+      const changed = item.hidden !== (!visible || t < start);
+      item.hidden = !visible || t < start;
+      if (!item.hidden) {
+        item.style.opacity = amount;
+        item.style.transform = `translateY(${(1 - amount) * 7}px)`;
+      }
+      return changed;
+    };
+    const svg = (tag, attrs = {}, text) => {
+      const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attrs)) item.setAttribute(name, value);
+      if (text !== undefined) item.textContent = text;
+      return item;
+    };
+    const executionRows = selector => [...document.querySelectorAll(selector)].map(row => {
+      const icon = svg('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' });
+      const ring = svg('circle', { cx: 12, cy: 12, r: 8, pathLength: 1 });
+      const mark = svg('path', { hidden: '' });
+      icon.append(ring, mark);
+      row.prepend(icon);
+      return { row, ring, mark };
+    });
+    const cascadeRows = executionRows('[data-cascade-step]');
+    const critiqueRows = executionRows('[data-critique-step]');
+    for (const [id, scene] of Object.entries(scenes)) {
+      const group = svg('g', { 'data-graph': id, display: 'none' });
+      scene.group = group;
+      scene.paths = scene.edges.map(([d, start, span, kind = '']) => {
+        const path = svg('path', { d, pathLength: 1, class: `flow-edge ${kind}` });
+        const packet = svg('circle', { r: 3.75, class: `flow-packet ${kind}`.trim() });
+        group.append(path, packet);
+        return { path, packet, start, span };
+      });
+      scene.labels = scene.nodes.map(([x, y, width, height, start, label, detail = '', kind = ''], index) => {
+        const item = svg('g', { class: `${kind} ${id}-node-${index}`.trim(), 'data-node': '' });
+        item.append(
+          svg('rect', { width, height, rx: 8 }),
+          svg('text', { x: width / 2, y: detail ? height / 2 - 3 : height / 2 + 4 }, label)
+        );
+        if (detail) item.append(svg('text', { x: width / 2, y: height / 2 + 12, class: 'detail' }, detail));
+        group.append(item);
+        return { item, x, y, start };
+      });
+      if (scene.feedback) {
+        const [x, y, start, text] = scene.feedback;
+        const item = svg('text', { class: 'detail' }, text);
+        group.append(item);
+        scene.labels.push({ item, x, y, start });
+      }
+      elements['flow-graphs'].append(group);
+    }
+
+    function layoutDiagrams() {
+      const wide = innerWidth > 690;
+      if (wide === wideDiagram) return;
+      wideDiagram = wide;
+      elements.flow.querySelector('svg').setAttribute('viewBox', wide ? '0 0 1120 270' : '0 0 360 190');
+      for (const [id, scene] of Object.entries(scenes)) {
+        const geometry = wide ? wideLayouts[id] : scene;
+        scene.paths.forEach((edge, index) => {
+          edge.path.setAttribute('d', wide ? geometry.edges[index] : scene.edges[index][0]);
+          edge.length = undefined;
+        });
+        scene.labels.forEach((label, index) => {
+          if (index >= scene.nodes.length) {
+            [label.x, label.y] = geometry.feedback;
+            return;
+          }
+          const [x, y, width, height] = geometry.nodes[index];
+          label.x = x;
+          label.y = y;
+          const rect = label.item.querySelector('rect');
+          rect.setAttribute('width', width);
+          rect.setAttribute('height', height);
+          const texts = label.item.querySelectorAll('text');
+          texts[0].setAttribute('x', width / 2);
+          texts[0].setAttribute('y', texts.length > 1 ? height / 2 - (wide ? 5 : 3) : height / 2 + (wide ? 8 : 4));
+          if (texts.length > 1) {
+            texts[1].setAttribute('x', width / 2);
+            texts[1].setAttribute('y', height / 2 + (wide ? 22 : 12));
+          }
+        });
+      }
+    }
+
+    function renderStandard(t) {
+      const second = t >= secondDraftAt;
+      const selected = t >= 7.7;
+      const picker = t >= 2.3 && t < 8.4;
+      const firstSent = t >= firstTask.sentAt;
+      const secondSent = t >= secondTask.sentAt;
+      const task = secondSent ? secondTask : firstSent ? firstTask : null;
+      const assessment = task ? progress(t, task.sentAt, task.selectedAt) : 0;
+      const route = assessment === 1 ? task.model : '';
+      const complete = !!route && t >= task.doneAt;
+      const insight = route ? complete ? 'タスクが完了しました' : 'タスクを実行中...' :
+        task ? '品質を満たすモデルを選び、コストと応答速度を比較します。' :
+        selected ? 'タスクを送信すると、Fusion がモデルを選択します。' :
+        '作業強度を選択してください。タスクを送信するとモデルが選ばれます。';
+
+      renderTaskSignals(task, assessment, route);
+      renderTaskStatus(t, insight, route, task?.selectedAt, task?.doneAt);
+      return {
+        selected, picker, typing: (t >= 8.8 && !firstSent) || (second && !secondSent),
+        draft: !firstSent ? type(prompt1, t, 8.8, 11.2) : second && !secondSent ? type(prompt2, t, secondDraftAt, 32.1) : '',
+      };
+    }
+
+    function renderTaskSignals(task, assessment, route) {
+      if (route) elements.trace.dataset.route = route;
+      else elements.trace.removeAttribute('data-route');
+      taskSignals.forEach(({ track, label }, index) => {
+        const start = .08 + index * .13;
+        const fill = progress(assessment, start, start + .26);
+        const level = task ? task.levels[index] : 0;
+        track.style.setProperty('--fill', level * (reduced.matches ? Number(fill === 1) : easeOut(fill)));
+        const text = fill === 1 ? levelNames[level] : '';
+        if (label.textContent !== text) label.textContent = text;
+      });
+      const arrow = progress(assessment, .79, 1);
+      elements['routing-arrow'].style.setProperty('--draw', reduced.matches ? Number(arrow === 1) : easeOut(arrow));
+      for (const model of ['fast', 'deep']) {
+        elements[model].toggleAttribute('data-active', route === model);
+        elements[`${model}-chosen`].hidden = route !== model;
+      }
+    }
+
+    function renderTaskStatus(t, text, route, selectedAt, doneAt) {
+      const complete = !!route && t >= doneAt;
+      setText('note-text', text);
+      elements.note.toggleAttribute('data-working', !!route && !complete);
+      elements.note.toggleAttribute('data-complete', complete);
+      elements['task-indicator'].toggleAttribute('hidden', !route);
+      elements['task-progress'].hidden = !route;
+      elements['task-spinner'].toggleAttribute('hidden', complete);
+      elements['task-check'].toggleAttribute('hidden', !complete);
+      const execution = route ? progress(t, selectedAt, doneAt) : 0;
+      elements.note.style.setProperty('--task-progress', reduced.matches ? Number(complete) : execution);
+      elements['task-spinner'].style.transform = reduced.matches ? '' : `rotate(${route ? elapsed(t, selectedAt) * 240 : 0}deg)`;
+    }
+
+    function renderCascade(t) {
+      const sent = t >= cascadeTask.sentAt;
+      const assessment = progress(t, cascadeTask.sentAt, cascadeTask.selectedAt);
+      const running = t >= cascadeTask.selectedAt;
+      const complete = t >= cascadeTask.doneAt;
+      renderTaskSignals(sent ? cascadeTask : null, assessment, running ? t >= 18 ? 'deep' : 'fast' : '');
+      const phase = cascadePhases.find(item => t >= item.start && t < item.end);
+      const text = complete ? 'タスクが完了しました' : phase ? phase.status :
+        sent ? '品質を満たすモデルを選び、コストと応答速度を比較します。' :
+        'タスクを送信して、カスケードの動作を確認します。';
+      renderTaskStatus(t, text, running, cascadeTask.selectedAt, cascadeTask.doneAt);
+      setText('cascade-quality', t >= 16 ? '同時編集は対象外' : '判定モデルが草案を確認');
+      setText('cascade-model', t < 16 ? '必要に応じて上位モデルへ' : t < 18 ? '上位モデルを選択中...' : 'GPT-6.1 Sol');
+      setText('cascade-tests', complete ? 'すべてのチェックに合格' : '回帰テストを実行');
+      cascadeRows.forEach(({ row, ring, mark }, index) => {
+        const [start, end] = cascadeSteps[index];
+        renderExecutionStep({ row, ring, mark }, t, start, end, index === 1 ? 'escalate' : 'done');
+      });
+      return {
+        selected: true, picker: false, typing: !sent,
+        draft: !sent ? type(cascadePrompt, t, 0, 3) : '',
+      };
+    }
+
+    function renderExecutionStep({ row, ring, mark }, t, start, end, outcome = 'done') {
+      const complete = t >= end;
+      const active = t >= start && !complete;
+      row.dataset.state = complete ? outcome : active ? 'active' : 'pending';
+      ring.toggleAttribute('hidden', complete);
+      ring.setAttribute('stroke-dasharray', active ? '.65 .35' : '1');
+      ring.style.transform = active && !reduced.matches ? `rotate(${elapsed(t, start) * 240}deg)` : '';
+      mark.toggleAttribute('hidden', !complete);
+      mark.setAttribute('d', outcome === 'escalate' ? 'M12 5v9m0 4h.01' : 'm5 12 4 4L19 6');
+    }
+
+    function renderCritique(t) {
+      const { sentAt, selectedAt, doneAt, model } = critiqueTask;
+      const { review, renewalsDone, merge, revise } = critiqueCues;
+      const sent = t >= sentAt;
+      const running = t >= selectedAt;
+      renderTaskSignals(sent ? critiqueTask : null, progress(t, sentAt, selectedAt), running ? model : '');
+      const text = t >= doneAt ? 'タスクが完了しました' :
+        t >= revise ? '最初のモデルが回答を改訂中...' :
+        t >= merge ? 'フィードバックを統合中...' :
+        t >= review ? '複数モデルが並行してレビュー中...' :
+        running ? '回答の草案を作成中...' :
+        sent ? '品質を満たすモデルを選び、コストと応答速度を比較します。' :
+        'タスクを送信して、クリティークの動作を確認します。';
+      renderTaskStatus(t, text, running, selectedAt, doneAt);
+      setText('critique-renewals', t >= renewalsDone ? 'ドライランを追加' : '更新を確認');
+      setText('critique-rollback', t >= merge ? 'ロールバック手順を追加' : 'ロールバックを確認');
+      setText('critique-feedback', t >= merge ? '更新のドライランとロールバック' : '両方のレビューを待機');
+      elements['critique-split'].toggleAttribute('data-lit', t >= review);
+      elements['critique-merge'].toggleAttribute('data-lit', t >= merge);
+      critiqueRows.forEach((row, index) => renderExecutionStep(row, t, ...critiqueSteps[index]));
+      return {
+        selected: true, picker: false, typing: !sent,
+        draft: !sent ? type(critiquePrompt, t, 0, 3) : '',
+      };
+    }
+
+    function renderDiagram(workflow, t) {
+      for (const [id, scene] of Object.entries(scenes)) {
+        const active = workflow === id;
+        scene.group.setAttribute('display', active ? 'inline' : 'none');
+        if (!active) continue;
+        const local = t - scene.start;
+        const name = sceneNames[id];
+        setText('flow-name', `${name}：`);
+        setText('flow-description', scene.description);
+        setText('flow-title', `${name}。${scene.description}`);
+        elements.flow.style.opacity = .35 + .65 * easeOut(progress(local, 0, .22));
+        for (const label of scene.labels) {
+          const amount = easeOut(progress(local, label.start, label.start + .32));
+          label.item.setAttribute('opacity', amount);
+          label.item.setAttribute('transform', `translate(${label.x} ${label.y + (1 - amount) * 5})`);
+        }
+        for (const edge of scene.paths) {
+          const amount = progress(local, edge.start, edge.start + edge.span);
+          edge.path.setAttribute('opacity', amount === 0 ? 0 : 1);
+          edge.path.setAttribute('stroke-dasharray', '1 1');
+          edge.path.setAttribute('stroke-dashoffset', 1 - amount);
+          edge.path.setAttribute('marker-end', amount === 1 ? 'url(#edge-tip)' : '');
+          const moving = amount > 0 && amount < 1;
+          edge.packet.setAttribute('opacity', moving ? 1 : 0);
+          if (moving) {
+            edge.length ??= edge.path.getTotalLength();
+            const point = edge.path.getPointAtLength(edge.length * amount);
+            edge.packet.setAttribute('cx', point.x);
+            edge.packet.setAttribute('cy', point.y);
+          }
+        }
+      }
+    }
+
+    function measureLayout() {
+      layoutDiagrams();
+      const slot = elements['trace-slot'];
+      layout = {
+        width: elements.stage.clientWidth,
+        x: slot.offsetLeft,
+        y: slot.offsetTop,
+        targetWidth: slot.offsetWidth,
+        targetHeight: slot.offsetHeight,
+        openingHeight: embedded ? (innerWidth > 690 ? slot.offsetHeight : 430) : Math.max(430, Math.min(620, innerHeight - 120)),
+      };
+    }
+
+    function renderLayout(t) {
+      const opening = t < standardStart;
+      const amount = progress(t, dockingStart, standardStart);
+      const dock = reduced.matches ? Number(amount === 1) : amount * amount * (3 - 2 * amount);
+      const focus = 1 - dock;
+      elements.stage.toggleAttribute('data-intro', opening);
+      if (opening) {
+        const mix = (from, to) => from + (to - from) * dock;
+        elements.stage.style.height = `${mix(layout.openingHeight, layout.y + layout.targetHeight)}px`;
+        elements.stage.style.setProperty('--intro-x', `${-layout.x * focus}px`);
+        elements.stage.style.setProperty('--intro-y', `${-layout.y * focus}px`);
+        elements.stage.style.setProperty('--intro-width', `${mix(layout.width, layout.targetWidth)}px`);
+        elements.stage.style.setProperty('--intro-height', `${mix(layout.openingHeight, layout.targetHeight)}px`);
+        elements.stage.style.setProperty('--focus', focus);
+      } else {
+        for (const property of ['height', '--intro-x', '--intro-y', '--intro-width', '--intro-height', '--focus']) {
+          elements.stage.style.removeProperty(property);
+        }
+      }
+      const chatAmount = opening ? reduced.matches ? 0 : easeOut(progress(t, dockingStart + .6, standardStart)) : 1;
+      chat.style.opacity = chatAmount;
+      chat.style.transform = chatAmount < 1 ? `translateY(${(1 - chatAmount) * 14}px)` : '';
+      chat.style.visibility = chatAmount === 0 ? 'hidden' : '';
+      chat.inert = chatAmount === 0;
+    }
+
+    function render(t) {
+      const opening = t < standardStart;
+      const standard = t >= standardStart && t < highStart;
+      const cascading = t >= cascadeStart && t < critiqueStart;
+      const critiquing = t >= critiqueStart;
+      const standardTime = elapsed(t, standardStart);
+      const cascadeTime = elapsed(t, cascadeStart);
+      const highTime = elapsed(t, highStart);
+      const critiqueTime = elapsed(t, critiqueStart);
+      const diagram = opening ? t < scenes.cascade.start ? 'single' :
+        t < scenes.critique.start ? 'cascade' : 'critique' : '';
+      const routingState = standard ? renderStandard(standardTime) :
+        cascading ? renderCascade(cascadeTime) : critiquing ? renderCritique(critiqueTime) : null;
+      const picker = routingState ? routingState.picker : highTime >= 1.2 && highTime < 6.2;
+      const picked = routingState ? routingState.selected : highTime >= 5.2;
+      const pickerOpacity = !picker ? 0 : standard
+        ? Math.min(progress(standardTime, 2.3, 2.55), 1 - progress(standardTime, 8.15, 8.4))
+        : Math.min(progress(highTime, 1.2, 1.48), 1 - progress(highTime, 5.94, 6.2));
+      const effort = picked ? standard ? effortNames.standard : effortNames.high : '';
+      const typing = routingState?.typing ?? false;
+
+      renderLayout(t);
+      const change = 1 - clamp(Math.abs(t - highStart) / .24);
+      elements.stage.style.setProperty('--scene-opacity', 1 - .86 * change);
+      elements.composer.style.visibility = opening && t < dockingStart ? 'hidden' : '';
+      elements['trace-effort'].toggleAttribute('data-opening', opening);
+      elements.routing.hidden = !routingState;
+      elements.workflows.hidden = !!routingState;
+      const executingCascade = cascading && cascadeTime >= executionViewAt;
+      const executingCritique = critiquing && critiqueTime >= executionViewAt;
+      elements['routing-grid'].hidden = executingCascade || executingCritique;
+      elements['cascade-execution'].hidden = !executingCascade;
+      elements['critique-execution'].hidden = !executingCritique;
+      setText('signal-heading', executingCascade ? 'カスケードの実行状況' : executingCritique ? 'クリティークの実行状況' : 'HyDRA のタスク評価');
+      const liveWorkflow = cascading ? 'cascade' : critiquing ? 'critique' : 'single';
+      elements.trace.dataset.workflow = liveWorkflow;
+      for (const item of routingWorkflows) {
+        if (item.dataset.routingWorkflow === liveWorkflow) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      }
+      elements.flow.hidden = !opening;
+      elements['review-trace'].hidden = !!routingState || opening;
+      if (!routingState) elements.trace.removeAttribute('data-route');
+      for (const button of workflowButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.workflow === diagram));
+      }
+      renderDiagram(diagram, embedded && !playing && t === 0 ? scenes.single.end : t);
+      elements.workflows.style.opacity = opening && !reduced.matches ? 1 - progress(t, standardStart - .2, standardStart) : '';
+      elements.routing.style.opacity = standard && !reduced.matches ? progress(t, standardStart, standardStart + .25) : '';
+
+      elements.empty.hidden = opening ? t < dockingStart : standard ? standardTime >= firstTask.sentAt :
+        cascading ? cascadeTime >= cascadeTask.sentAt : critiqueTime >= critiqueTask.sentAt;
+      elements.empty.style.opacity = 1 - pickerOpacity;
+      elements.picker.hidden = !picker;
+      if (picker) {
+        elements.picker.style.opacity = pickerOpacity;
+        elements.picker.style.transform = `translateY(${(1 - pickerOpacity) * 6}px)`;
+      }
+      elements.setting.toggleAttribute('data-open', picker);
+      elements['standard-option'].toggleAttribute('data-highlight', standard && (standardTime < 4.3 || picked));
+      elements['high-option'].toggleAttribute('data-highlight', standard ? standardTime >= 4.3 && standardTime < 5.7 : highTime >= 2.4);
+      elements['max-option'].toggleAttribute('data-highlight', standard && standardTime >= 5.7 && !picked);
+      elements['standard-check'].hidden = !standard || !picked;
+      elements['high-check'].hidden = standard || !picked;
+      setText('chat-effort', effort || '強度を選択');
+      setText('trace-effort', effort || '未選択');
+      setText('draft', routingState?.draft ?? '');
+      elements.composer.toggleAttribute('data-typing', typing);
+      const sendCue = standard ? standardTime < secondDraftAt ? firstTask.sentAt : secondTask.sentAt : cascading ? cascadeTask.sentAt : critiqueTask.sentAt;
+      const pulse = Math.sin(Math.PI * progress(standard ? standardTime : cascading ? cascadeTime : critiqueTime, sendCue - .16, sendCue + .2));
+      elements.composer.style.setProperty('--send-scale', 1 - .16 * pulse);
+      let messagesChanged = false;
+      for (const [messages, time, visible] of [[standardMessages, standardTime, standard], [cascadeMessages, cascadeTime, cascading], [critiqueMessages, critiqueTime, critiquing]]) {
+        for (const [id, start] of messages) messagesChanged = reveal(id, time, start, visible) || messagesChanged;
+      }
+      if (messagesChanged) {
+        const log = elements['chat-log'];
+        log.scrollTop = log.scrollHeight;
+      }
+      const sceneName = standard ? '標準の振り分け、シングル' : cascading ? '高い強度、カスケードの例' :
+        critiquing ? '高い強度、クリティークの例' : diagram ? sceneNames[diagram] : '作業強度を高に設定';
+      elements.seek.value = t;
+      elements.seek.setAttribute('aria-valuetext', `${sceneName}、${timecode(t)} / ${timecode(duration)}`);
+      setText('time', `${timecode(t)} / ${timecode(duration)}`);
+    }
+
+    function updateControls() {
+      setText('play-label', playing ? '一時停止' : position >= duration ? 'もう一度再生' : '再生');
+      elements['play-use'].setAttribute('href', playing ? '#pause-icon' : '#play-icon');
+    }
+    function pause() {
+      playing = false;
+      cancelAnimationFrame(frame);
+      updateControls();
+    }
+    function tick(now) {
+      if (!playing) return;
+      if (lastFrame !== null) position = Math.min(duration, position + Math.min(.1, (now - lastFrame) / 1000));
+      lastFrame = now;
+      render(position);
+      if (position < duration) frame = requestAnimationFrame(tick);
+      else pause();
+    }
+    function play() {
+      if (position >= duration) position = 0;
+      playing = true;
+      lastFrame = null;
+      updateControls();
+      frame = requestAnimationFrame(tick);
+    }
+    function seek(value) {
+      position = value;
+      pause();
+      render(position);
+    }
+
+    elements.play.addEventListener('click', () => playing ? pause() : play());
+    elements.restart.addEventListener('click', () => {
+      seek(0);
+      if (!reduced.matches) play();
+    });
+    elements.seek.addEventListener('input', () => seek(elements.seek.valueAsNumber));
+    workflowButtons.forEach(button => button.addEventListener('click', () => {
+      const scene = scenes[button.dataset.workflow];
+      seek(reduced.matches ? scene.end - .1 : scene.start);
+      if (!reduced.matches) play();
+    }));
+    document.addEventListener('visibilitychange', () => { lastFrame = null; });
+    const fullscreenButton = byId('fullscreen');
+    const fullscreenError = byId('fullscreen-error');
+    fullscreenButton.hidden = !document.fullscreenEnabled;
+    fullscreenButton.addEventListener('click', async () => {
+      fullscreenError.hidden = true;
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch (error) {
+        console.error('Could not change fullscreen mode:', error);
+        fullscreenError.textContent = '全画面表示にできませんでした。スライドの「デモを開く」リンクから別タブでご覧ください。';
+        fullscreenError.hidden = false;
+      }
+    });
+    if (embedded) {
+      new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting && playing) pause();
+      }).observe(elements.stage);
+    }
+    reduced.addEventListener('change', event => { if (event.matches) seek(duration); });
+    const resize = () => {
+      measureLayout();
+      render(position);
+    };
+    document.addEventListener('fullscreenchange', () => {
+      const active = !!document.fullscreenElement;
+      fullscreenButton.textContent = active ? '⛶ 全画面を終了' : '⛶ 全画面';
+      fullscreenButton.setAttribute('aria-label', active ? '全画面表示を終了' : '全画面表示');
+      fullscreenButton.setAttribute('aria-pressed', String(active));
+      requestAnimationFrame(resize);
+    });
+    window.addEventListener('resize', resize);
+    new ResizeObserver(() => {
+      if (elements.stage.clientWidth !== layout.width) resize();
+    }).observe(elements.stage);
+    elements.seek.max = duration;
+    measureLayout();
+    render(position);
+    updateControls();
+    if (!embedded && !reduced.matches) play();
+  </script>
+</body>
+</html>

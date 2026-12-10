@@ -13,15 +13,9 @@ related: ['github-copilot']
 
 <div class="cfx-slide cfx-selection" data-source-slide="2">
 <div class="cfx-selection-grid" role="list" aria-label="Three model selection lenses">
-<div class="cfx-selection-card" role="listitem">
-<p>Intuition or<br />Standard Model</p>
-</div>
-<div class="cfx-selection-card" role="listitem">
-<p>Evaluation</p>
-</div>
-<div class="cfx-selection-card" role="listitem">
-<p>Model Provider<br />Card</p>
-</div>
+<div class="cfx-selection-card" role="listitem"><p>Intuition or<br />Standard Model</p></div>
+<div class="cfx-selection-card" role="listitem"><p>Evaluation</p></div>
+<div class="cfx-selection-card" role="listitem"><p>Model Provider Card</p></div>
 </div>
 </div>
 
@@ -29,31 +23,84 @@ related: ['github-copilot']
 
 <div class="cfx-slide cfx-radars" data-source-slide="3">
 <div class="cfx-radar-grid">
-<svg class="cfx-radar-svg" role="img" aria-label="Claude Opus 5.5 radar chart" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="hidden"><rect x="0" y="0" width="520" height="600" fill="#FCFCFB"/><image x="121" y="24" width="28" height="28" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiIgdGV4dC1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiIgaW1hZ2UtcmVuZGVyaW5nPSJvcHRpbWl6ZVF1YWxpdHkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3QgZmlsbD0iI0NDOUI3QSIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDQuMTg3IiByeT0iMTA1LjA0MiIvPjxwYXRoIGZpbGw9IiMxRjFGMUUiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTMxOC42NjMgMTQ5Ljc4N2gtNDMuMzY4bDc4Ljk1MiAyMTIuNDIzIDQzLjM2OC4wMDQtNzguOTUyLTIxMi40Mjd6bS0xMjUuMzI2IDBsLTc4Ljk1MiAyMTIuNDI3aDQ0LjI1NWwxNS45MzItNDQuNjA4IDgyLjg0Ni0uMDA0IDE2LjEwNyA0NC42MTJoNDQuMjU1bC03OS4xMjYtMjEyLjQyN2gtNDUuMzE3em0tNC4yNTEgMTI4LjM0MWwyNi45MS03NC43MDEgMjcuMDgzIDc0LjcwMWgtNTMuOTkzeiIvPjwvc3ZnPgo="></image><text fill="#0B0B0B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-weight="600" font-size="22" text-anchor="middle" x="274" y="44">Claude Opus 5.5</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="14" text-anchor="middle" x="260" y="68">anthropic/claude-opus-5.5-20260921</text><path d="M260 258 289.4 275 289.4 309 260 326 230.6 309 230.6 275Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 224 318.9 258 318.9 326 260 360 201.1 326 201.1 258Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 190 348.3 241 348.3 343 260 394 171.7 343 171.7 241Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 156 377.8 224 377.8 360 260 428 142.2 360 142.2 224Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 122 407.2 207 407.2 377 260 462 112.8 377 112.8 207Z" stroke="#D9D8D3" stroke-width="1.5" fill="none"/><line x1="260" y1="292" x2="260" y2="122" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="407.2" y2="207" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="407.2" y2="377" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="260" y2="462" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="112.8" y2="377" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="112.8" y2="207" stroke="#D9D8D3" stroke-width="1"/><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="262">1</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="194">3</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="126">5</text><path d="M260 122 407.2 207 348.3 343 260 462 171.7 343 171.7 241Z" stroke="#2A78D6" stroke-width="2" stroke-linejoin="round" fill="#2A78D6" fill-opacity="0.18"/><circle cx="260" cy="122" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="407.2" cy="207" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="348.3" cy="343" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="260" cy="462" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="171.7" cy="343" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="171.7" cy="241" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="middle" x="260" y="98"><tspan x="260" dy="0">Correctness</tspan><tspan fill="#0B0B0B" font-weight="700" x="260" dy="19">5 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="start" x="426.3" y="194"><tspan x="426.3" dy="0">Narrative</tspan><tspan fill="#0B0B0B" font-weight="700" x="426.3" dy="19">5 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="start" x="426.3" y="392"><tspan x="426.3" dy="0">Visual</tspan><tspan fill="#0B0B0B" font-weight="700" x="426.3" dy="19">3 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="middle" x="260" y="482"><tspan x="260" dy="0">Data-viz</tspan><tspan x="260" dy="18">approach</tspan><tspan fill="#0B0B0B" font-weight="700" x="260" dy="19">5 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="end" x="93.7" y="392"><tspan x="93.7" dy="0">Speed</tspan><tspan fill="#0B0B0B" font-weight="700" x="93.7" dy="19">3 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="end" x="93.7" y="194"><tspan x="93.7" dy="0">Cost</tspan><tspan fill="#0B0B0B" font-weight="700" x="93.7" dy="19">3 / 5</tspan></text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="13" text-anchor="end" x="504" y="586">unicornds.org · data-viz benchmark 2026</text></svg>
-<svg class="cfx-radar-svg" role="img" aria-label="Gemini 3.7 Flash radar chart" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="hidden"><rect x="0" y="0" width="520" height="600" fill="#FCFCFB"/><image x="114" y="24" width="28" height="28" xlink:href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNMTYgOC4wMTZBOC41MjIgOC41MjIgMCAwMDguMDE2IDE2aC0uMDMyQTguNTIxIDguNTIxIDAgMDAwIDguMDE2di0uMDMyQTguNTIxIDguNTIxIDAgMDA3Ljk4NCAwaC4wMzJBOC41MjIgOC41MjIgMCAwMDE2IDcuOTg0di4wMzJ6IiBmaWxsPSJ1cmwoI3ByZWZpeF9fcGFpbnQwX3JhZGlhbF85ODBfMjAxNDcpIi8+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJwcmVmaXhfX3BhaW50MF9yYWRpYWxfOTgwXzIwMTQ3IiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE2LjEzMjYgNS40NTUzIC00My43MDA0NSAxMjkuMjMyMiAxLjU4OCA2LjUwMykiPjxzdG9wIG9mZnNldD0iLjA2NyIgc3RvcC1jb2xvcj0iIzkxNjhDMCIvPjxzdG9wIG9mZnNldD0iLjM0MyIgc3RvcC1jb2xvcj0iIzU2ODREMSIvPjxzdG9wIG9mZnNldD0iLjY3MiIgc3RvcC1jb2xvcj0iIzFCQTFFMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPgo="></image><text fill="#0B0B0B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-weight="600" font-size="22" text-anchor="middle" x="274" y="44">Gemini 3.7 Flash</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="14" text-anchor="middle" x="260" y="68">google/gemini-3.7-flash-20260813</text><path d="M260 258 289.4 275 289.4 309 260 326 230.6 309 230.6 275Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 224 318.9 258 318.9 326 260 360 201.1 326 201.1 258Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 190 348.3 241 348.3 343 260 394 171.7 343 171.7 241Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 156 377.8 224 377.8 360 260 428 142.2 360 142.2 224Z" stroke="#D9D8D3" stroke-width="1" fill="none"/><path d="M260 122 407.2 207 407.2 377 260 462 112.8 377 112.8 207Z" stroke="#D9D8D3" stroke-width="1.5" fill="none"/><line x1="260" y1="292" x2="260" y2="122" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="407.2" y2="207" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="407.2" y2="377" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="260" y2="462" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="112.8" y2="377" stroke="#D9D8D3" stroke-width="1"/><line x1="260" y1="292" x2="112.8" y2="207" stroke="#D9D8D3" stroke-width="1"/><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="262">1</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="194">3</text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="12" x="266" y="126">5</text><path d="M260 156 377.8 224 407.2 377 260 360 112.8 377 142.2 224Z" stroke="#2A78D6" stroke-width="2" stroke-linejoin="round" fill="#2A78D6" fill-opacity="0.18"/><circle cx="260" cy="156" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="377.8" cy="224" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="407.2" cy="377" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="260" cy="360" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="112.8" cy="377" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><circle cx="142.2" cy="224" r="5" stroke="#FCFCFB" stroke-width="2" fill="#2A78D6"/><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="middle" x="260" y="98"><tspan x="260" dy="0">Correctness</tspan><tspan fill="#0B0B0B" font-weight="700" x="260" dy="19">4 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="start" x="426.3" y="194"><tspan x="426.3" dy="0">Narrative</tspan><tspan fill="#0B0B0B" font-weight="700" x="426.3" dy="19">4 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="start" x="426.3" y="392"><tspan x="426.3" dy="0">Visual</tspan><tspan fill="#0B0B0B" font-weight="700" x="426.3" dy="19">5 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="middle" x="260" y="482"><tspan x="260" dy="0">Data-viz</tspan><tspan x="260" dy="18">approach</tspan><tspan fill="#0B0B0B" font-weight="700" x="260" dy="19">2 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="end" x="93.7" y="392"><tspan x="93.7" dy="0">Speed</tspan><tspan fill="#0B0B0B" font-weight="700" x="93.7" dy="19">5 / 5</tspan></text><text fill="#52514E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="16" text-anchor="end" x="93.7" y="194"><tspan x="93.7" dy="0">Cost</tspan><tspan fill="#0B0B0B" font-weight="700" x="93.7" dy="19">4 / 5</tspan></text><text fill="#8A8984" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,Arial" font-size="13" text-anchor="end" x="504" y="586">unicornds.org · data-viz benchmark 2026</text></svg>
+<svg class="cfx-radar-svg cfx-radar--claude" viewBox="0 0 560 610" role="img" aria-label="Claude Opus 5.5: Correctness 5 of 5, Narrative 5 of 5, Visual 3 of 5, Data-viz 5 of 5, Speed 3 of 5, Cost 3 of 5">
+<title>Claude Opus 5.5 Model evaluation radar</title>
+<desc>anthropic/claude-opus-5.5-20260921. Correctness: 5/5, Narrative: 5/5, Visual: 3/5, Data-viz: 5/5, Speed: 3/5, Cost: 3/5. Source: unicornds.org, data-viz benchmark 2026.</desc>
+<rect class="cfx-radar-frame" x="1" y="1" width="558" height="608" rx="4"/>
+<text class="cfx-radar-model" x="280" y="44" text-anchor="middle">Claude Opus 5.5</text>
+<text class="cfx-radar-id" x="280" y="72" text-anchor="middle">anthropic/claude-opus-5.5-20260921</text>
+<g aria-hidden="true"><path class="cfx-radar-ring" d="M280.0,310.0 303.4,323.5 303.4,350.5 280.0,364.0 256.6,350.5 256.6,323.5Z"/>
+<path class="cfx-radar-ring" d="M280.0,283.0 326.8,310.0 326.8,364.0 280.0,391.0 233.2,364.0 233.2,310.0Z"/>
+<path class="cfx-radar-ring" d="M280.0,256.0 350.1,296.5 350.1,377.5 280.0,418.0 209.9,377.5 209.9,296.5Z"/>
+<path class="cfx-radar-ring" d="M280.0,229.0 373.5,283.0 373.5,391.0 280.0,445.0 186.5,391.0 186.5,283.0Z"/>
+<path class="cfx-radar-ring" d="M280.0,202.0 396.9,269.5 396.9,404.5 280.0,472.0 163.1,404.5 163.1,269.5Z"/><path class="cfx-radar-axis" d="M280,337L280.0,202.0"/>
+<path class="cfx-radar-axis" d="M280,337L396.9,269.5"/>
+<path class="cfx-radar-axis" d="M280,337L396.9,404.5"/>
+<path class="cfx-radar-axis" d="M280,337L280.0,472.0"/>
+<path class="cfx-radar-axis" d="M280,337L163.1,404.5"/>
+<path class="cfx-radar-axis" d="M280,337L163.1,269.5"/><text class="cfx-radar-scale" x="289" y="314.0">1</text>
+<text class="cfx-radar-scale" x="289" y="260.0">3</text>
+<text class="cfx-radar-scale" x="289" y="206.0">5</text></g>
+<polygon class="cfx-radar-data" points="280.0,202.0 396.9,269.5 350.1,377.5 280.0,472.0 209.9,377.5 209.9,296.5"/>
+<g aria-hidden="true"><circle class="cfx-radar-point" cx="280.0" cy="202.0" r="5"/>
+<circle class="cfx-radar-point" cx="396.9" cy="269.5" r="5"/>
+<circle class="cfx-radar-point" cx="350.1" cy="377.5" r="5"/>
+<circle class="cfx-radar-point" cx="280.0" cy="472.0" r="5"/>
+<circle class="cfx-radar-point" cx="209.9" cy="377.5" r="5"/>
+<circle class="cfx-radar-point" cx="209.9" cy="296.5" r="5"/></g>
+<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">Correctness</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">Narrative</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">Visual</tspan><tspan class="cfx-radar-score" x="422" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="280" y="527" text-anchor="middle"><tspan x="280">Data-viz</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">Speed</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">Cost</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text></g>
+<text class="cfx-radar-source" x="280" y="590" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
+</svg>
+<svg class="cfx-radar-svg cfx-radar--gemini" viewBox="0 0 560 610" role="img" aria-label="Gemini 3.7 Flash: Correctness 4 of 5, Narrative 4 of 5, Visual 5 of 5, Data-viz 2 of 5, Speed 5 of 5, Cost 4 of 5">
+<title>Gemini 3.7 Flash Model evaluation radar</title>
+<desc>google/gemini-3.7-flash-20260813. Correctness: 4/5, Narrative: 4/5, Visual: 5/5, Data-viz: 2/5, Speed: 5/5, Cost: 4/5. Source: unicornds.org, data-viz benchmark 2026.</desc>
+<rect class="cfx-radar-frame" x="1" y="1" width="558" height="608" rx="4"/>
+<text class="cfx-radar-model" x="280" y="44" text-anchor="middle">Gemini 3.7 Flash</text>
+<text class="cfx-radar-id" x="280" y="72" text-anchor="middle">google/gemini-3.7-flash-20260813</text>
+<g aria-hidden="true"><path class="cfx-radar-ring" d="M280.0,310.0 303.4,323.5 303.4,350.5 280.0,364.0 256.6,350.5 256.6,323.5Z"/>
+<path class="cfx-radar-ring" d="M280.0,283.0 326.8,310.0 326.8,364.0 280.0,391.0 233.2,364.0 233.2,310.0Z"/>
+<path class="cfx-radar-ring" d="M280.0,256.0 350.1,296.5 350.1,377.5 280.0,418.0 209.9,377.5 209.9,296.5Z"/>
+<path class="cfx-radar-ring" d="M280.0,229.0 373.5,283.0 373.5,391.0 280.0,445.0 186.5,391.0 186.5,283.0Z"/>
+<path class="cfx-radar-ring" d="M280.0,202.0 396.9,269.5 396.9,404.5 280.0,472.0 163.1,404.5 163.1,269.5Z"/><path class="cfx-radar-axis" d="M280,337L280.0,202.0"/>
+<path class="cfx-radar-axis" d="M280,337L396.9,269.5"/>
+<path class="cfx-radar-axis" d="M280,337L396.9,404.5"/>
+<path class="cfx-radar-axis" d="M280,337L280.0,472.0"/>
+<path class="cfx-radar-axis" d="M280,337L163.1,404.5"/>
+<path class="cfx-radar-axis" d="M280,337L163.1,269.5"/><text class="cfx-radar-scale" x="289" y="314.0">1</text>
+<text class="cfx-radar-scale" x="289" y="260.0">3</text>
+<text class="cfx-radar-scale" x="289" y="206.0">5</text></g>
+<polygon class="cfx-radar-data" points="280.0,229.0 373.5,283.0 396.9,404.5 280.0,391.0 163.1,404.5 186.5,283.0"/>
+<g aria-hidden="true"><circle class="cfx-radar-point" cx="280.0" cy="229.0" r="5"/>
+<circle class="cfx-radar-point" cx="373.5" cy="283.0" r="5"/>
+<circle class="cfx-radar-point" cx="396.9" cy="404.5" r="5"/>
+<circle class="cfx-radar-point" cx="280.0" cy="391.0" r="5"/>
+<circle class="cfx-radar-point" cx="163.1" cy="404.5" r="5"/>
+<circle class="cfx-radar-point" cx="186.5" cy="283.0" r="5"/></g>
+<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">Correctness</tspan><tspan class="cfx-radar-score" x="280" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">Narrative</tspan><tspan class="cfx-radar-score" x="422" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">Visual</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="280" y="527" text-anchor="middle"><tspan x="280">Data-viz</tspan><tspan class="cfx-radar-score" x="280" dy="18">2/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">Speed</tspan><tspan class="cfx-radar-score" x="138" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">Cost</tspan><tspan class="cfx-radar-score" x="138" dy="18">4/5</tspan></text></g>
+<text class="cfx-radar-source" x="280" y="590" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
+</svg>
 </div>
 </div>
 
-## Average new model releases per month
+## Model releases by year
 
 <div class="cfx-slide cfx-releases" data-source-slide="4">
-<figure class="cfx-release-panel">
-<svg class="cfx-release-chart" viewBox="0 0 1160 606" role="img" aria-label="New model releases per year: 2022 0, 2023 4, 2024 6, 2025 7, 2026 YTD 16">
-<defs><linearGradient id="cfx-bar-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset="1" stop-color="#161616"/></linearGradient><linearGradient id="cfx-bar-ytd-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232323"/><stop offset="1" stop-color="#121212"/></linearGradient></defs>
-<rect width="1160" height="606" fill="#0a0a0a"/>
-<text class="cfx-release-claim" x="580" y="50" text-anchor="middle">&gt;5x faster since 2023</text>
-<g class="cfx-release-grid"><path d="M62 94H1088M62 196H1088M62 298H1088M62 400H1088"/></g>
-<rect x="319" y="414" width="102" height="95" rx="12" fill="url(#cfx-bar-en)"/>
-<rect x="524" y="369" width="102" height="140" rx="12" fill="url(#cfx-bar-en)"/>
-<rect x="729" y="347" width="102" height="162" rx="12" fill="url(#cfx-bar-en)"/>
-<rect x="935" y="148" width="102" height="361" rx="12" fill="url(#cfx-bar-ytd-en)"/>
-<rect x="62" y="500" width="1026" height="110" fill="#0a0a0a"/>
-<path class="cfx-release-baseline" d="M62 501.5H1088"/>
-<g class="cfx-release-value" text-anchor="middle"><text x="164" y="484">0</text><text x="370" y="394">4</text><text x="575" y="349">6</text><text x="780" y="327">7</text><text x="985" y="128">16</text></g>
-<g class="cfx-release-year" text-anchor="middle"><text x="164" y="531">2022</text><text x="370" y="531">2023</text><text x="575" y="531">2024</text><text x="780" y="531">2025</text><text x="985" y="531">2026 <tspan class="cfx-ytd">YTD</tspan></text></g>
+<svg class="cfx-release-chart" viewBox="0 0 1100 570" role="img" aria-label="Anthropic model releases by year: 2022 0, 2023 4, 2024 6, 2025 7, 2026 year to date 16">
+<title>Model releases by year</title>
+<desc>Anthropic model releases by year: 2022 0, 2023 4, 2024 6, 2025 7, 2026 year to date 16. Source: aireleasetracker.com, November 7, 2026</desc>
+<text class="cfx-release-kicker" x="95" y="55">ANTHROPIC · RELEASES BY YEAR</text>
+<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">More than 5x faster since 2023</text>
+<g><path class="cfx-release-gridline" d="M95 458H1035"/><text class="cfx-release-tick" x="75" y="463" text-anchor="end">0</text></g>
+<g><path class="cfx-release-gridline" d="M95 383H1035"/><text class="cfx-release-tick" x="75" y="388" text-anchor="end">5</text></g>
+<g><path class="cfx-release-gridline" d="M95 308H1035"/><text class="cfx-release-tick" x="75" y="313" text-anchor="end">10</text></g>
+<g><path class="cfx-release-gridline" d="M95 233H1035"/><text class="cfx-release-tick" x="75" y="238" text-anchor="end">15</text></g>
+<g><path class="cfx-release-gridline" d="M95 158H1035"/><text class="cfx-release-tick" x="75" y="163" text-anchor="end">20</text></g>
+<path class="cfx-release-baseline" d="M95 458H1035"/>
+<circle class="cfx-release-zero" cx="155" cy="458" r="5"/><rect class="cfx-release-bar" x="312" y="398" width="96" height="60" rx="4"/><rect class="cfx-release-bar" x="517" y="368" width="96" height="90" rx="4"/><rect class="cfx-release-bar" x="722" y="353" width="96" height="105" rx="4"/><rect class="cfx-release-bar cfx-release-bar--current" x="927" y="218" width="96" height="240" rx="4"/>
+<text class="cfx-release-value" x="155" y="440" text-anchor="middle">0</text><text class="cfx-release-value" x="360" y="382" text-anchor="middle">4</text><text class="cfx-release-value" x="565" y="352" text-anchor="middle">6</text><text class="cfx-release-value" x="770" y="337" text-anchor="middle">7</text><text class="cfx-release-value" x="975" y="202" text-anchor="middle">16</text>
+<text class="cfx-release-year" x="155" y="494" text-anchor="middle">2022</text><text class="cfx-release-year" x="360" y="494" text-anchor="middle">2023</text><text class="cfx-release-year" x="565" y="494" text-anchor="middle">2024</text><text class="cfx-release-year" x="770" y="494" text-anchor="middle">2025</text><text class="cfx-release-year" x="975" y="494" text-anchor="middle">2026 <tspan class="cfx-release-ytd">YTD</tspan></text>
+<text class="cfx-release-source" x="1035" y="548" text-anchor="end">Source: aireleasetracker.com, November 7, 2026</text>
 </svg>
-</figure>
-<p class="cfx-release-source">Source: aireleasetracker.com, November 7, 2026</p>
 </div>
 
 ## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">Dec 7 report ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
@@ -78,57 +125,72 @@ related: ['github-copilot']
 ## From selection to orchestration <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
 <div class="cfx-slide cfx-evolution" data-source-slide="7" lang="en" aria-label="From Selection to Orchestration">
-<svg class="cfx-evolution__svg" viewBox="0 105 1000 355" role="img" aria-label="Four-stage evolution timeline from January to October 2026">
+<svg class="cfx-evolution__svg" viewBox="0 105 1000 355" role="img" aria-label="Timeline from model availability to task fitness, multi-model orchestration, and workflow selection">
+<defs><marker id="cfx-evolution-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path class="cfx-evo-arrowhead" d="M1 1L9 5L1 9Z"/></marker></defs>
 <text class="cfx-date" x="48" y="146">Jan 2026</text>
 <text class="cfx-stage" x="48" y="178">Auto V1</text>
-<circle class="cfx-dot" cx="66.5" cy="284.5" r="10.5"></circle>
-<polygon class="cfx-arrow" points="88,280 122,280 122,277 133,285 122,293 122,290 88,290"></polygon>
-<rect class="cfx-model-off" x="153" y="233" width="43" height="33" rx="3"></rect>
-<rect class="cfx-model-on" x="153" y="274" width="43" height="33" rx="3"></rect>
-<rect class="cfx-model-off" x="153" y="315" width="43" height="33" rx="3"></rect>
-<text class="cfx-check" x="164" y="297">✓</text>
+<g aria-hidden="true"><rect class="cfx-board" x="48" y="241" width="165" height="102" rx="7"/>
+<circle class="cfx-dot" cx="70" cy="292" r="6"/>
+<path class="cfx-evo-wire" d="M80 292H105" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-off" x="114" y="255" width="75" height="17" rx="3"/>
+<rect class="cfx-model-on" x="114" y="283" width="75" height="17" rx="3"/>
+<rect class="cfx-model-off" x="114" y="311" width="75" height="17" rx="3"/>
+<text class="cfx-check" x="125" y="297">✓</text></g>
 <text class="cfx-caption" x="48" y="404">Availability</text>
 <text class="cfx-date" x="272" y="146">May 2026</text>
 <text class="cfx-stage" x="272" y="178">Auto V2 / HyDRA</text>
-<polygon class="cfx-diamond" points="302,265 324,287 302,309 280,287"></polygon>
-<circle class="cfx-dot-green" cx="302" cy="287" r="6"></circle>
-<polygon class="cfx-arrow" points="334,282 358,282 358,279 368,286.5 358,294 358,291 334,291"></polygon>
-<rect class="cfx-model-on" x="384" y="270" width="49" height="33" rx="3"></rect>
-<rect class="cfx-line" x="288" y="324" width="18" height="4"></rect>
-<rect class="cfx-line" x="288" y="333" width="29" height="4"></rect>
-<rect class="cfx-line" x="288" y="341" width="12" height="4"></rect>
+<g aria-hidden="true"><rect class="cfx-board" x="272" y="241" width="165" height="102" rx="7"/>
+<circle class="cfx-dot" cx="288" cy="292" r="5"/>
+<path class="cfx-evo-wire" d="M296 292H303" marker-end="url(#cfx-evolution-arrow)"/>
+<polygon class="cfx-diamond" points="316,275 333,292 316,309 299,292"/>
+<path class="cfx-evo-wire" d="M333 292H343"/>
+<rect class="cfx-evo-track" x="347" y="269" width="32" height="5" rx="2"/>
+<rect class="cfx-evo-score" x="347" y="269" width="27" height="5" rx="2"/>
+<rect class="cfx-evo-track" x="347" y="281" width="32" height="5" rx="2"/>
+<rect class="cfx-evo-score" x="347" y="281" width="20" height="5" rx="2"/>
+<rect class="cfx-evo-track" x="347" y="293" width="32" height="5" rx="2"/>
+<rect class="cfx-evo-score" x="347" y="293" width="10" height="5" rx="2"/>
+<path class="cfx-evo-wire" d="M380 284H391" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-on" x="396" y="278" width="27" height="22" rx="3"/></g>
 <text class="cfx-caption" x="272" y="404">Task fitness</text>
 <polygon class="cfx-chevron" points="236,278 253,292 236,306"></polygon>
 <polygon class="cfx-chevron" points="478,276 495,290 478,304"></polygon>
 <polygon class="cfx-chevron" points="722,268 739,282 722,296"></polygon>
 <text class="cfx-date" x="527" y="146">Aug 2026</text>
 <text class="cfx-stage" x="527" y="178">HydraFusion</text>
-<rect class="cfx-board" x="532" y="241" width="165" height="102" rx="7"></rect>
-<polygon class="cfx-board-outline" points="561,270 576,286 561,302 546,286"></polygon>
-<circle class="cfx-dot-green" cx="553" cy="286" r="4"></circle>
-<polygon class="cfx-arrow" points="571,282 587,282 587,279 594,286 587,293 587,290 571,290"></polygon>
-<rect class="cfx-model-on" x="595" y="264" width="28" height="22" rx="3"></rect>
-<rect class="cfx-model-off-green" x="632" y="264" width="28" height="22" rx="3"></rect>
-<rect class="cfx-model-on" x="632" y="298" width="28" height="22" rx="3"></rect>
-<polygon class="cfx-arrow" points="620,271 628,271 628,269 632,274 628,279 628,277 620,277"></polygon>
-<polygon class="cfx-arrow" points="641,285 647,285 647,293 650,293 644,297 638,293 641,293"></polygon>
-<polygon class="cfx-arrow" points="631,304 603,304 603,302 597,307 603,312 603,310 631,310"></polygon>
+<g aria-hidden="true"><rect class="cfx-board" x="527" y="241" width="165" height="102" rx="7"/>
+<polygon class="cfx-diamond" points="553,280 565,292 553,304 541,292"/>
+<path class="cfx-evo-wire" d="M565 292H577M577 266V306"/>
+<path class="cfx-evo-wire" d="M577 266H590" marker-end="url(#cfx-evolution-arrow)"/>
+<path class="cfx-evo-wire" d="M577 286H590" marker-end="url(#cfx-evolution-arrow)"/>
+<path class="cfx-evo-wire" d="M577 306H590" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-on" x="594" y="258" width="23" height="16" rx="3"/>
+<rect class="cfx-model-on" x="594" y="278" width="23" height="16" rx="3"/>
+<rect class="cfx-model-on" x="594" y="298" width="23" height="16" rx="3"/>
+<path class="cfx-evo-wire" d="M617 266H632M617 286H632M617 306H632M632 266V306M632 286H645" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-off-green" x="650" y="277" width="25" height="18" rx="3"/>
+<circle class="cfx-dot" cx="662.5" cy="286" r="3"/></g>
 <text class="cfx-caption cfx-caption--narrow" x="527" y="404">
 <tspan x="527" dy="0">Task fitness and</tspan>
 <tspan x="527" dy="24">workflows</tspan>
 </text>
 <text class="cfx-date" x="772" y="145">Oct 2026</text>
 <text class="cfx-stage" x="772" y="177">Copilot Fusion</text>
-<rect class="cfx-board" x="773" y="241" width="165" height="102" rx="7"></rect>
-<polygon class="cfx-board-outline" points="802,270 817,286 802,302 787,286"></polygon>
-<circle class="cfx-dot-green" cx="794" cy="286" r="4"></circle>
-<polygon class="cfx-arrow" points="812,282 828,282 828,279 835,286 828,293 828,290 812,290"></polygon>
-<rect class="cfx-model-on" x="836" y="264" width="28" height="22" rx="3"></rect>
-<rect class="cfx-model-off-green" x="873" y="264" width="28" height="22" rx="3"></rect>
-<rect class="cfx-model-on" x="873" y="298" width="28" height="22" rx="3"></rect>
-<polygon class="cfx-arrow" points="861,271 869,271 869,269 873,274 869,279 869,277 861,277"></polygon>
-<polygon class="cfx-arrow" points="882,285 888,285 888,293 891,293 885,297 879,293 882,293"></polygon>
-<polygon class="cfx-arrow" points="871,304 843,304 843,302 837,307 843,312 843,310 871,310"></polygon>
+<g aria-hidden="true"><rect class="cfx-board" x="772" y="241" width="165" height="102" rx="7"/>
+<circle class="cfx-dot" cx="786" cy="292" r="5"/>
+<path class="cfx-evo-wire" d="M793 292H800" marker-end="url(#cfx-evolution-arrow)"/>
+<polygon class="cfx-diamond" points="811,279 824,292 811,305 798,292"/>
+<circle class="cfx-dot-green" cx="811" cy="292" r="4"/>
+<path class="cfx-evo-wire" d="M824 292H832M832 266V306"/>
+<path class="cfx-evo-wire" d="M832 266H844" marker-end="url(#cfx-evolution-arrow)"/>
+<path class="cfx-evo-wire" d="M832 286H844" marker-end="url(#cfx-evolution-arrow)"/>
+<path class="cfx-evo-wire" d="M832 306H844" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-off-green" x="848" y="258" width="29" height="16" rx="3"/>
+<rect class="cfx-model-on" x="848" y="278" width="29" height="16" rx="3"/>
+<rect class="cfx-model-off-green" x="848" y="298" width="29" height="16" rx="3"/>
+<path class="cfx-evo-wire" d="M877 286H896" marker-end="url(#cfx-evolution-arrow)"/>
+<rect class="cfx-model-off-green" x="901" y="277" width="24" height="18" rx="3"/>
+<circle class="cfx-dot" cx="913" cy="286" r="3"/></g>
 <text class="cfx-caption" x="769" y="404">Fine-tuning</text>
 </svg>
 </div>
@@ -136,101 +198,95 @@ related: ['github-copilot']
 ## Task fitness
 
 <div class="cfx-slide cfx-task" data-source-slide="8">
-<svg class="cfx-task__svg" viewBox="0 200 1671 584" role="img" aria-label="HYDRA scores the user prompt on four dimensions, then cost-aware selection picks gpt-5.4-mini">
-<rect class="cfx-hydra-bg" x="0" y="200" width="1671" height="584"/>
-<rect class="cfx-hydra-card" x="74" y="250" width="276" height="477" rx="10"/>
-<text class="cfx-hydra-title" x="212" y="313">User Prompt</text>
-<g class="cfx-hydra-quote" text-anchor="middle"><text x="212" y="382">"Write a python</text><text x="212" y="412">script to implement</text><text x="212" y="441">fibonacci series"</text></g>
-<text class="cfx-hydra-heading" x="627" y="241">HYDRA Scores</text>
-<g class="cfx-hydra-score"><rect class="cfx-hydra-card" x="451" y="263" width="352" height="94" rx="4"/><text class="cfx-hydra-icon" x="489" y="315">🧠</text><text class="cfx-hydra-label" x="533" y="314">Reasoning</text><text class="cfx-hydra-value" x="785" y="323" fill="#b48cf2" font-size="42">0.08</text><rect class="cfx-hydra-track" x="470" y="333" width="313" height="9"/><rect x="470" y="333" width="25" height="9" fill="#b48cf2"/></g>
-<g class="cfx-hydra-score"><rect class="cfx-hydra-card" x="451" y="376" width="352" height="94" rx="4"/><text class="cfx-hydra-icon" x="489" y="428">💻</text><text class="cfx-hydra-label" x="533" y="427">Code Gen</text><text class="cfx-hydra-value" x="785" y="436" fill="#58a6ff" font-size="36">0.72</text><rect class="cfx-hydra-track" x="470" y="446" width="313" height="9"/><rect x="470" y="446" width="225" height="9" fill="#58a6ff"/></g>
-<g class="cfx-hydra-score"><rect class="cfx-hydra-card" x="451" y="489" width="352" height="94" rx="4"/><text class="cfx-hydra-icon" x="489" y="541">🔍</text><text class="cfx-hydra-label" x="533" y="540">Debugging</text><text class="cfx-hydra-value" x="785" y="549" fill="#f0883e" font-size="36">0.05</text><rect class="cfx-hydra-track" x="470" y="559" width="313" height="9"/><rect x="470" y="559" width="16" height="9" fill="#f0883e"/></g>
-<g class="cfx-hydra-score"><rect class="cfx-hydra-card" x="451" y="602" width="352" height="94" rx="4"/><text class="cfx-hydra-icon" x="489" y="654">🔧</text><text class="cfx-hydra-label" x="533" y="653">Tool Use</text><text class="cfx-hydra-value" x="785" y="662" fill="#3fb950" font-size="36">0.03</text><rect class="cfx-hydra-track" x="470" y="672" width="313" height="9"/><rect x="470" y="672" width="9" height="9" fill="#3fb950"/></g>
-<rect class="cfx-hydra-card" x="903" y="250" width="351" height="477" rx="10"/>
-<g class="cfx-hydra-title"><text x="1078" y="313">Cost-Aware</text><text x="1078" y="350">Selection</text></g>
+<svg class="cfx-task__svg" viewBox="0 0 1671 584" role="img" aria-label="HYDRA scores a coding prompt across four dimensions and selects gpt-5.4-mini based on cost">
+<title>HYDRA task fitness and cost-aware model selection</title>
+<desc>A coding prompt receives scores of reasoning 0.08, code generation 0.72, debugging 0.05, and tool use 0.03. Cost-aware selection chooses gpt-5.4-mini.</desc>
+<defs><marker id="cfx-hydra-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="cfx-hydra-bg" x="0" y="0" width="1671" height="584"/>
+<rect class="cfx-hydra-card cfx-hydra-prompt" x="42" y="73" width="268" height="432" rx="4"/>
+<text class="cfx-hydra-title" x="176" y="129" text-anchor="middle">User Prompt</text>
+<text class="cfx-hydra-quote" x="176" y="214" text-anchor="middle"><tspan x="176">“Write a python</tspan><tspan x="176" dy="31">script to implement</tspan><tspan x="176" dy="31">fibonacci series”</tspan></text>
+<path class="cfx-hydra-arrow" d="M328 289H364" marker-end="url(#cfx-hydra-arrow)"/>
+<text class="cfx-hydra-heading" x="570" y="64" text-anchor="middle">HYDRA Scores</text>
+<g class="cfx-hydra-score cfx-score--reasoning"><rect class="cfx-hydra-card" x="384" y="83" width="372" height="84" rx="4"/>
+<g class="cfx-hydra-icon" transform="translate(405 108)"><path d="M13 1C6 1 2 6 2 12c0 5 3 8 7 9v5h9v-5c4-2 7-6 7-10C25 5 20 1 13 1Z"/><path d="M8 9c2-3 5-3 7 0m-7 6c2-3 5-3 8 0m1-8c2 2 2 5 0 7"/></g>
+<text class="cfx-hydra-label" x="444" y="128">Reasoning</text><text class="cfx-hydra-value" x="735" y="132" text-anchor="end">0.08</text>
+<rect class="cfx-hydra-track" x="405" y="147" width="330" height="7"/><rect class="cfx-hydra-bar" x="405" y="147" width="26" height="7"/></g>
+<g class="cfx-hydra-score cfx-score--code"><rect class="cfx-hydra-card" x="384" y="183" width="372" height="84" rx="4"/>
+<g class="cfx-hydra-icon" transform="translate(405 208)"><rect x="1" y="1" width="25" height="17" rx="1"/><path d="M7 23h13M13.5 18v5"/></g>
+<text class="cfx-hydra-label" x="444" y="228">Code Gen</text><text class="cfx-hydra-value" x="735" y="232" text-anchor="end">0.72</text>
+<rect class="cfx-hydra-track" x="405" y="247" width="330" height="7"/><rect class="cfx-hydra-bar" x="405" y="247" width="238" height="7"/></g>
+<g class="cfx-hydra-score cfx-score--debug"><rect class="cfx-hydra-card" x="384" y="283" width="372" height="84" rx="4"/>
+<g class="cfx-hydra-icon" transform="translate(405 308)"><circle cx="11" cy="10" r="8"/><path d="m17 16 8 8"/></g>
+<text class="cfx-hydra-label" x="444" y="328">Debugging</text><text class="cfx-hydra-value" x="735" y="332" text-anchor="end">0.05</text>
+<rect class="cfx-hydra-track" x="405" y="347" width="330" height="7"/><rect class="cfx-hydra-bar" x="405" y="347" width="17" height="7"/></g>
+<g class="cfx-hydra-score cfx-score--tools"><rect class="cfx-hydra-card" x="384" y="383" width="372" height="84" rx="4"/>
+<g class="cfx-hydra-icon" transform="translate(405 407)"><path d="M18 2a8 8 0 0 0-9 10L1 20l5 5 8-8a8 8 0 0 0 10-9l-5 5-5-1-1-5Z"/></g>
+<text class="cfx-hydra-label" x="444" y="428">Tool Use</text><text class="cfx-hydra-value" x="735" y="432" text-anchor="end">0.03</text>
+<rect class="cfx-hydra-track" x="405" y="447" width="330" height="7"/><rect class="cfx-hydra-bar" x="405" y="447" width="10" height="7"/></g>
+<path class="cfx-hydra-arrow" d="M775 289H815" marker-end="url(#cfx-hydra-arrow)"/>
+<rect class="cfx-hydra-card cfx-hydra-selection" x="833" y="73" width="372" height="432" rx="4"/>
+<text class="cfx-hydra-title" x="1019" y="129" text-anchor="middle"><tspan x="1019">Cost-Aware</tspan><tspan x="1019" dy="34">Selection</tspan></text>
 <g class="cfx-hydra-models">
-<circle class="cfx-hydra-radio" cx="966" cy="414.0" r="7"/><text x="987" y="421.0">gpt-5.4</text>
-<circle class="cfx-hydra-radio" cx="966" cy="461.8" r="7"/><text x="987" y="468.8">gpt-5.3-codex</text>
-<circle cx="964" cy="509.6" r="4.5" fill="#3fb950"/><text class="cfx-hydra-selected" x="981" y="516.6">gpt-5.4-mini</text>
-<circle class="cfx-hydra-radio" cx="966" cy="557.4" r="7"/><text x="987" y="564.4">claude-sonnet-4.6</text>
-<circle class="cfx-hydra-radio" cx="966" cy="605.2" r="7"/><text x="987" y="612.2">claude-haiku-4.5</text>
+<circle class="cfx-hydra-radio" cx="886" cy="227" r="8"/><text x="913" y="235">gpt-5.4</text>
+<circle class="cfx-hydra-radio" cx="886" cy="274" r="8"/><text x="913" y="282">gpt-5.3-codex</text>
+<circle class="cfx-hydra-selected-radio" cx="886" cy="321" r="8"/><text class="cfx-hydra-selected" x="913" y="329">gpt-5.4-mini</text>
+<circle class="cfx-hydra-radio" cx="886" cy="368" r="8"/><text x="913" y="376">claude-sonnet-4.6</text>
+<circle class="cfx-hydra-radio" cx="886" cy="415" r="8"/><text x="913" y="423">claude-haiku-4.5</text>
 </g>
-<rect class="cfx-hydra-card" x="1355" y="325" width="251" height="313" rx="10"/>
-<text class="cfx-hydra-pick" x="1480" y="415">gpt-5.4-mini</text>
-<g class="cfx-hydra-checks" text-anchor="middle"><text x="1480" y="481">✓ Fast</text><text x="1480" y="509">✓ Cheap</text><text x="1480" y="537">✓ Sufficient for task</text></g>
-<path class="cfx-hydra-arrow" d="M380 490H422M412 481L423 490L412 499"/>
-<path class="cfx-hydra-arrow" d="M832 490H874M864 481L875 490L864 499"/>
-<path class="cfx-hydra-arrow" d="M1284 490H1326M1316 481L1327 490L1316 499"/>
-</svg>
-</div>
-
-## Three workflow orchestration patterns <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
-
-<div class="cfx-slide cfx-workflows" data-source-slide="11">
-<svg class="cfx-workflow-diagram" viewBox="0 0 1120 470" role="img" aria-labelledby="cfx-en-11-title cfx-en-11-desc">
-<title id="cfx-en-11-title">Three workflow orchestration patterns</title>
-<desc id="cfx-en-11-desc">Single routes a request through a model to an answer. Cascade judges a first pass, then accepts it or escalates to a stronger model.</desc>
-<defs><marker id="cfx-en-11-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" class="cfx-arrowhead"/></marker></defs>
-<path class="cfx-lane-divider" d="M0 128H1120M0 334H1120"/>
-<text class="cfx-lane-name cfx-green" x="0" y="44">Single</text>
-<text class="cfx-lane-desc" x="0" y="80"><tspan x="0" dy="0">Most traffic</tspan></text>
-<text class="cfx-lane-name cfx-orange" x="0" y="182">Cascade</text>
-<text class="cfx-lane-desc" x="0" y="216"><tspan x="0" dy="0">Use when it</tspan><tspan x="0" dy="25">changes the outcome</tspan></text>
-<g class="cfx-node cfx-green"><rect x="253" y="38" width="164" height="58"/><text x="335" y="74">Request</text></g>
-<g class="cfx-node cfx-grey"><rect x="510" y="38" width="164" height="58"/><text x="592" y="74">Model</text></g>
-<g class="cfx-node cfx-green"><rect x="766" y="38" width="164" height="58"/><text x="848" y="74">Answer</text></g>
-<g class="cfx-wire" marker-end="url(#cfx-en-11-arrow)"><path d="M417 67H502"/><path d="M674 67H758"/></g>
-<g class="cfx-node cfx-orange"><rect x="251" y="196" width="166" height="58"/><text x="334" y="232">First pass</text></g>
-<path class="cfx-wire" d="M417 225H455" marker-end="url(#cfx-en-11-arrow)"/>
-<g class="cfx-node cfx-orange"><path d="M520 185L575 225L520 265L465 225Z"/><text class="cfx-small" x="520" y="231">Judge</text></g>
-<path class="cfx-wire cfx-green cfx-wire-strong" d="M568 211L652 175" marker-end="url(#cfx-en-11-arrow)"/>
-<text class="cfx-branch cfx-green" x="626" y="158" text-anchor="middle">Accept</text>
-<g class="cfx-node cfx-grey"><rect x="660" y="144" width="176" height="54"/><text x="748" y="178">Answer</text></g>
-<path class="cfx-wire cfx-orange cfx-wire-strong" d="M566 240L652 263" marker-end="url(#cfx-en-11-arrow)"/>
-<text class="cfx-branch cfx-orange" x="604" y="290" text-anchor="middle">Escalate</text>
-<g class="cfx-node cfx-grey"><rect x="660" y="238" width="176" height="58"/><text class="cfx-small" x="748" y="274">Stronger model</text></g>
-<path class="cfx-wire" d="M836 267H880" marker-end="url(#cfx-en-11-arrow)"/>
-<g class="cfx-node cfx-green"><rect x="888" y="238" width="150" height="58"/><text x="963" y="274">Answer</text></g>
-<text class="cfx-repair-note cfx-green" x="748" y="319">Repair from a fresh start</text>
+<path class="cfx-hydra-arrow" d="M1223 289H1303" marker-end="url(#cfx-hydra-arrow)"/>
+<rect class="cfx-hydra-card cfx-hydra-result" x="1321" y="143" width="306" height="292" rx="4"/>
+<text class="cfx-hydra-pick" x="1474" y="211" text-anchor="middle">gpt-5.4-mini</text>
+<g class="cfx-hydra-checks" text-anchor="middle"><text x="1474" y="278">✓ Fast</text><text x="1474" y="316">✓ Cheap</text><text x="1474" y="354">✓ Sufficient for task</text></g>
 </svg>
 </div>
 
 ## Three workflow orchestration patterns <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
 <div class="cfx-slide cfx-workflows" data-source-slide="12">
-<svg class="cfx-workflow-diagram" viewBox="0 0 1120 470" role="img" aria-labelledby="cfx-en-12-title cfx-en-12-desc">
+<svg class="cfx-workflow-diagram" viewBox="0 0 1120 500" role="img" aria-labelledby="cfx-en-12-title cfx-en-12-desc">
 <title id="cfx-en-12-title">Three workflow orchestration patterns</title>
-<desc id="cfx-en-12-desc">Single routes a request through a model to an answer. Cascade judges a first pass, then accepts it or escalates to a stronger model. In critique, the author writes a draft, the critic describes flaws only without editing, and the author makes repairs.</desc>
+<desc id="cfx-en-12-desc">Every workflow starts with a request and model routing. Single selects one model to solve the task. Cascade selects models, judges an efficient model's first pass, then accepts it or escalates to a stronger model. In critique, the selected main model drafts an answer. Several independent models review it without editing. Their feedback returns to the original main model, which reads it and writes the revised answer.</desc>
 <defs><marker id="cfx-en-12-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" class="cfx-arrowhead"/></marker></defs>
-<path class="cfx-lane-divider" d="M0 128H1120M0 334H1120"/>
+<path class="cfx-lane-divider" d="M0 112H1120M0 302H1120"/>
 <text class="cfx-lane-name cfx-green" x="0" y="44">Single</text>
 <text class="cfx-lane-desc" x="0" y="80"><tspan x="0" dy="0">Most traffic</tspan></text>
-<text class="cfx-lane-name cfx-orange" x="0" y="182">Cascade</text>
-<text class="cfx-lane-desc" x="0" y="216"><tspan x="0" dy="0">Use when it</tspan><tspan x="0" dy="25">changes the outcome</tspan></text>
-<g class="cfx-node cfx-green"><rect x="253" y="38" width="164" height="58"/><text x="335" y="74">Request</text></g>
-<g class="cfx-node cfx-grey"><rect x="510" y="38" width="164" height="58"/><text x="592" y="74">Model</text></g>
-<g class="cfx-node cfx-green"><rect x="766" y="38" width="164" height="58"/><text x="848" y="74">Answer</text></g>
-<g class="cfx-wire" marker-end="url(#cfx-en-12-arrow)"><path d="M417 67H502"/><path d="M674 67H758"/></g>
-<g class="cfx-node cfx-orange"><rect x="251" y="196" width="166" height="58"/><text x="334" y="232">First pass</text></g>
-<path class="cfx-wire" d="M417 225H455" marker-end="url(#cfx-en-12-arrow)"/>
-<g class="cfx-node cfx-orange"><path d="M520 185L575 225L520 265L465 225Z"/><text class="cfx-small" x="520" y="231">Judge</text></g>
-<path class="cfx-wire cfx-green cfx-wire-strong" d="M568 211L652 175" marker-end="url(#cfx-en-12-arrow)"/>
-<text class="cfx-branch cfx-green" x="626" y="158" text-anchor="middle">Accept</text>
-<g class="cfx-node cfx-grey"><rect x="660" y="144" width="176" height="54"/><text x="748" y="178">Answer</text></g>
-<path class="cfx-wire cfx-orange cfx-wire-strong" d="M566 240L652 263" marker-end="url(#cfx-en-12-arrow)"/>
-<text class="cfx-branch cfx-orange" x="604" y="290" text-anchor="middle">Escalate</text>
-<g class="cfx-node cfx-grey"><rect x="660" y="238" width="176" height="58"/><text class="cfx-small" x="748" y="274">Stronger model</text></g>
-<path class="cfx-wire" d="M836 267H880" marker-end="url(#cfx-en-12-arrow)"/>
-<g class="cfx-node cfx-green"><rect x="888" y="238" width="150" height="58"/><text x="963" y="274">Answer</text></g>
-<text class="cfx-repair-note cfx-green" x="748" y="319">Repair from a fresh start</text>
-<text class="cfx-lane-name cfx-purple" x="0" y="372">Critique</text>
-<text class="cfx-lane-desc" x="0" y="406"><tspan x="0" dy="0">Different blind spots</tspan></text>
-<g class="cfx-node cfx-purple"><rect x="253" y="350" width="164" height="68"/><text x="335" y="378">Author</text><text class="cfx-small" x="335" y="405">Writes a draft</text></g>
-<g class="cfx-node cfx-orange"><rect x="452" y="350" width="198" height="68"/><text x="551" y="378">Critic</text><text class="cfx-small" x="551" y="405">Describes flaws only</text></g>
-<g class="cfx-node cfx-grey"><rect x="686" y="350" width="164" height="68"/><text x="768" y="391">Answer</text></g>
-<g class="cfx-wire" marker-end="url(#cfx-en-12-arrow)"><path d="M417 384H444"/><path d="M650 384H678"/></g>
-<path class="cfx-wire cfx-purple cfx-return-wire" d="M548 436H346" marker-end="url(#cfx-en-12-arrow)"/>
-<text class="cfx-repair-note cfx-purple" x="447" y="461">The author makes repairs</text>
-<g class="cfx-no-edit"><rect x="892" y="340" width="222" height="88"/><text class="cfx-no-edit-head" x="1003" y="370">✕ Cannot edit</text><text class="cfx-small" x="1003" y="396"><tspan x="1003" dy="0">Critics never touch</tspan><tspan x="1003" dy="22">the draft</tspan></text></g>
+<g class="cfx-node cfx-grey"><rect x="180" y="28" width="112" height="64"/><text x="236" y="67">Request</text></g>
+<g class="cfx-node cfx-purple"><rect x="320" y="28" width="130" height="64"/><text x="385" y="54">Route</text><text class="cfx-small" x="385" y="79">Pick model</text></g>
+<g class="cfx-node cfx-grey"><rect x="480" y="28" width="170" height="64"/><text x="565" y="54">Solve task</text><text class="cfx-small" x="565" y="79">One model</text></g>
+<g class="cfx-node cfx-green"><rect x="890" y="28" width="210" height="64"/><text x="995" y="67">Answer</text></g>
+<g class="cfx-wire" marker-end="url(#cfx-en-12-arrow)"><path d="M292 60H312"/><path d="M450 60H472"/><path d="M650 60H882"/></g>
+<text class="cfx-lane-name cfx-orange" x="0" y="180">Cascade</text>
+<text class="cfx-lane-desc" x="0" y="214"><tspan x="0" dy="0">Check, then</tspan><tspan x="0" dy="25">escalate if needed</tspan></text>
+<g class="cfx-node cfx-grey"><rect x="180" y="178" width="112" height="64"/><text x="236" y="217">Request</text></g>
+<g class="cfx-node cfx-purple"><rect x="320" y="178" width="130" height="64"/><text x="385" y="204">Route</text><text class="cfx-small" x="385" y="229">Pick models</text></g>
+<g class="cfx-node cfx-orange"><rect x="480" y="178" width="170" height="64"/><text x="565" y="204">First pass</text><text class="cfx-small" x="565" y="229">Efficient model</text></g>
+<g class="cfx-node cfx-orange"><path d="M730 170L790 210L730 250L670 210Z"/><text class="cfx-small" x="730" y="216">Judge</text></g>
+<g class="cfx-wire" marker-end="url(#cfx-en-12-arrow)"><path d="M292 210H312"/><path d="M450 210H472"/><path d="M650 210H662"/></g>
+<path class="cfx-wire cfx-green cfx-wire-strong" d="M775 200L882 153" marker-end="url(#cfx-en-12-arrow)"/>
+<text class="cfx-branch cfx-green" x="828" y="157" text-anchor="middle">Accept</text>
+<g class="cfx-node cfx-green"><rect x="890" y="128" width="210" height="52"/><text x="995" y="161">Answer</text></g>
+<path class="cfx-wire cfx-orange cfx-wire-strong" d="M730 250V266H882" marker-end="url(#cfx-en-12-arrow)"/>
+<text class="cfx-branch cfx-orange" x="803" y="290" text-anchor="middle">Escalate</text>
+<g class="cfx-node cfx-grey"><rect x="890" y="204" width="210" height="84"/><text class="cfx-small" x="995" y="231">Stronger model</text><text x="995" y="271">Answer</text></g>
+<text class="cfx-lane-name cfx-purple" x="0" y="382">Critique</text>
+<text class="cfx-lane-desc" x="0" y="416"><tspan x="0" dy="0">Different</tspan><tspan x="0" dy="25">blind spots</tspan></text>
+<g class="cfx-node cfx-grey"><rect x="180" y="374" width="112" height="72"/><text x="236" y="418">Request</text></g>
+<g class="cfx-node cfx-purple"><rect x="320" y="374" width="130" height="72"/><text x="385" y="402">Route</text><text class="cfx-small" x="385" y="429">Pick models</text></g>
+<g class="cfx-node cfx-purple"><rect x="480" y="374" width="170" height="72"/><text x="565" y="402">Draft</text><text class="cfx-small" x="565" y="429">Main model</text></g>
+<g class="cfx-node cfx-orange"><rect x="690" y="374" width="190" height="72"/><text x="785" y="402">Review</text><text class="cfx-small" x="785" y="429">Several models</text></g>
+<g class="cfx-wire" marker-end="url(#cfx-en-12-arrow)"><path d="M292 410H312"/><path d="M450 410H472"/><path d="M650 410H682"/></g>
+<path class="cfx-wire cfx-orange cfx-return-wire" d="M785 446V468H565V454" marker-end="url(#cfx-en-12-arrow)"/>
+<text class="cfx-repair-note cfx-orange" x="675" y="494">Feedback only, no edits</text>
+<path class="cfx-wire cfx-purple cfx-wire-strong" d="M565 374V338H995V366" marker-end="url(#cfx-en-12-arrow)"/>
+<text class="cfx-branch cfx-purple" x="785" y="330" text-anchor="middle">Reads feedback, then revises</text>
+<g class="cfx-node cfx-purple"><rect x="910" y="374" width="190" height="72"/><text x="1005" y="402">Revised answer</text><text class="cfx-small" x="1005" y="429">Same main model</text></g>
 </svg>
+</div>
+
+## Copilot Fusion in action
+
+<div class="cfx-slide cfx-demo">
+<iframe src="/theomonfort/media/copilot-fusion.html?embed=1" title="Copilot Fusion interactive demo: Single, Cascade, and Critique" sandbox="allow-scripts" allow="fullscreen *" allowfullscreen loading="lazy"></iframe>
+<a class="retro-link cfx-demo-link" href="/theomonfort/media/copilot-fusion.html" target="_blank" rel="noopener noreferrer">Open demo ↗</a>
 </div>
