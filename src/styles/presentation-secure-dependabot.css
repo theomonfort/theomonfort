@@ -19,34 +19,30 @@ body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .dependency-
 
 body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .dependency-start pre code {font-size:18px;line-height:1.25}
 
-body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open]::before {
-  content: "";
-  position: fixed;
-  z-index: 19;
-  inset: 0;
-  background: rgb(0 0 0 / 0.8);
-  pointer-events: none;
+body.present-mode:not(.akq-toc-hidden) .playbook-detail[data-playbook-slug="dependabot"] {
+  --dependabot-overlay-toc: var(--present-toc-width, 0px);
 }
 
-body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open] .ctl-btn {
+body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open] {
+  --overlay-gutter: clamp(16px, 5vw, 64px);
   position: fixed;
   z-index: 20;
   top: 92px;
-  left: 5%;
-  width: 90%;
+  inset-inline: calc(var(--dependabot-overlay-toc, 0px) + var(--overlay-gutter)) var(--overlay-gutter);
+  max-height: calc(100dvh - 156px);
+  overflow: auto;
   background: var(--c-bg-base);
   border: 1px solid var(--c-neon-cyan);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.8);
 }
 
 body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open] .ctl-body {
-  position: fixed;
-  z-index: 20;
-  top: 150px;
-  left: 5%;
-  width: 90%;
+  margin: 0;
   padding: 18px 22px;
-  border: 1px solid var(--c-neon-cyan);
-  background: var(--c-bg-base);
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open] .ctl-btn:focus-visible {
+  outline-offset: -3px;
 }
 
 body.present-mode .playbook-detail[data-playbook-slug="dependabot"] .ctl-item[open] .ctl-body p {
