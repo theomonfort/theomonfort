@@ -154,12 +154,11 @@ flowchart LR
 ## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">12/7 レポート ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
 
 <div class="fusion-slide fusion-overview">
-<p class="fusion-lead"><strong>人が労力を選び、</strong>Fusion がモデルを選ぶ。</p>
 <div class="fusion-value-grid">
 <div class="fusion-features">
 <div class="fusion-feature"><span>01</span><div><strong>努力レベルを選ぶだけ</strong><p>モデル選びはシステムに任せる。高コストモデルの常用や、やり直し、手動切り替えのムダを減らす。</p></div></div>
 <div class="fusion-feature"><span>02</span><div><strong>リクエストごとに実行プラン</strong><p><b>推論、コード生成、デバッグ、ツール利用の 4 観点</b>で評価し、パターン、モデル、推論レベルを自動で決定。</p></div></div>
-<div class="fusion-feature"><span>03</span><div><strong>最終回答は 1 つ</strong><p>追加のレビューは、必要なタスクだけ。</p></div></div>
+<div class="fusion-feature"><span>03</span><div><strong>時間とコストを削減し、1 位に</strong><p>2026 年 12 月時点で、Fusion Max は掲載の 2 つのベンチマークで首位。</p></div></div>
 </div>
 <div class="fusion-metrics" aria-label="ベンチマーク結果">
 <div class="fusion-metric"><strong>#1 <small>（17 エージェント中）</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max：60（Artificial Analysis、2026-12-04）</span></div>
