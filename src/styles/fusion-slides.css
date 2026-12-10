@@ -552,3 +552,444 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
     justify-content: flex-start;
   }
 }
+
+/* Copilot Fusion entry (recreated deck slides), scoped to its own slug. */
+.playbook-detail[data-playbook-slug="copilot-fusion"] {
+  --cfx-green: var(--c-gb-green);
+  --cfx-orange: #f0883e;
+  --cfx-purple: #a78bfa;
+  --cfx-grey: rgb(var(--rgb-phosphor) / 0.7);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide {
+  width: 100%;
+  margin: 0 0 2rem;
+  color: var(--c-phosphor);
+  font-family: var(--font-prose), sans-serif;
+  line-height: 1.4;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide p {
+  margin: 0;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-green { color: var(--cfx-green); }
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-orange { color: var(--cfx-orange); }
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-purple { color: var(--cfx-purple); }
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-grey { color: var(--cfx-grey); }
+
+/* Slide 2: three rounded selection cards */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-selection {
+  display: grid;
+  align-items: center;
+  min-height: min(420px, 60vh);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-selection-card {
+  display: grid;
+  place-items: center;
+  min-height: clamp(200px, 31vh, 270px);
+  padding: 1rem;
+  text-align: center;
+  border: 2px solid rgb(var(--rgb-gb-green) / 0.55);
+  border-radius: 22px;
+  background: radial-gradient(120% 120% at 50% 0%, rgb(var(--rgb-gb-green) / 0.1), rgb(var(--rgb-gb-green) / 0.02) 70%);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-selection-card p {
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  line-height: 1.6;
+}
+
+/* Slide 3: original radar SVGs on light cards */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-radar-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide .cfx-radar-svg {
+  width: auto;
+  max-width: 46%;
+  height: min(470px, calc(100dvh - 300px));
+  min-height: 320px;
+  aspect-ratio: 520 / 600;
+}
+
+/* Slide 4: release chart */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-releases {
+  display: grid;
+  justify-items: center;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-panel {
+  width: min(100%, 800px, calc((100dvh - 290px) * 1.914));
+  margin: 0;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-claim {
+  fill: #f2f2f2;
+  font-family: var(--font-prose), sans-serif;
+  font-size: 30px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-grid path {
+  fill: none;
+  stroke: #232323;
+  stroke-width: 2;
+  stroke-dasharray: 10 10;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-baseline {
+  stroke: #3a3a3a;
+  stroke-width: 3;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-value text {
+  fill: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-year text {
+  fill: #9a9a9a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-year .cfx-ytd {
+  font-size: 14px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-source {
+  justify-self: end;
+  max-width: 260px;
+  margin-top: 0.8rem;
+  color: var(--c-fg-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Slide 7: evolution timeline */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-date {
+  fill: rgb(var(--rgb-phosphor) / 0.62);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-stage {
+  fill: var(--c-phosphor);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-caption {
+  fill: var(--cfx-green);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-caption--narrow {
+  font-size: 22px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-dot {
+  fill: #ffffff;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] :is(.cfx-dot-green, .cfx-arrow, .cfx-model-on) {
+  fill: var(--cfx-green);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-model-off {
+  fill: rgb(var(--rgb-phosphor) / 0.08);
+  stroke: rgb(var(--rgb-phosphor) / 0.42);
+  stroke-width: 1.8;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-model-off-green {
+  fill: rgb(var(--rgb-phosphor) / 0.08);
+  stroke: var(--cfx-green);
+  stroke-width: 1.6;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-check {
+  fill: #101411;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] :is(.cfx-diamond, .cfx-board-outline) {
+  fill: rgb(var(--rgb-phosphor) / 0.08);
+  stroke: var(--cfx-green);
+  stroke-width: 2;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-line {
+  fill: rgb(var(--rgb-phosphor) / 0.52);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-chevron {
+  fill: rgb(var(--rgb-phosphor) / 0.24);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-board {
+  fill: rgb(var(--rgb-deep-purple) / 0.5);
+  stroke: var(--cfx-green);
+  stroke-width: 2;
+}
+
+/* Slide 8: HYDRA diagram, redrawn in the source image's coordinates */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg {
+  max-height: calc(100dvh - 270px);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg text {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, var(--font-prose), sans-serif;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-bg { fill: #ffffff; }
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-card { fill: #1d222b; }
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-track { fill: #2d333d; }
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg :is(.cfx-hydra-title, .cfx-hydra-title text) {
+  fill: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-heading {
+  fill: #1f2d4d;
+  font-size: 27px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-quote text {
+  fill: #b5b9c2;
+  font-size: 23px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-icon {
+  font-size: 22px;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-label {
+  fill: #c9ced6;
+  font-size: 24px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-value {
+  font-weight: 700;
+  text-anchor: end;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-models text {
+  fill: #b5b9c2;
+  font-size: 20px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-models .cfx-hydra-selected {
+  fill: #3fb950;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-radio {
+  fill: none;
+  stroke: #b5b9c2;
+  stroke-width: 1.6;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-pick {
+  fill: #3fb950;
+  font-size: 32px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-checks text {
+  fill: #ffffff;
+  font-size: 22px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-arrow {
+  fill: none;
+  stroke: #3fb950;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Slides 11-12: workflow orchestration patterns */
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflows {
+  overflow-x: auto;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide .cfx-workflow-diagram {
+  min-width: 860px;
+  max-height: calc(100dvh - 250px);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram text {
+  fill: var(--c-phosphor);
+  font-family: var(--font-prose), sans-serif;
+  font-size: 23px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-small,
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-lane-desc {
+  font-size: 18px;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-lane-name {
+  fill: currentColor;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-node {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-node text {
+  stroke: none;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-wire {
+  fill: none;
+  stroke: rgb(var(--rgb-phosphor) / 0.6);
+  stroke-width: 2;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-wire:is(.cfx-green, .cfx-orange, .cfx-purple) {
+  stroke: currentColor;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-wire-strong {
+  stroke-width: 3;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-arrowhead {
+  fill: context-stroke;
+  stroke: none;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-lane-divider {
+  fill: none;
+  stroke: rgb(var(--rgb-phosphor) / 0.18);
+  stroke-width: 1;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-branch {
+  fill: currentColor;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-repair-note {
+  fill: currentColor;
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-return-wire {
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-no-edit rect {
+  fill: rgb(240 136 62 / 0.16);
+  stroke: var(--cfx-orange);
+  stroke-width: 1.8;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-no-edit text {
+  text-anchor: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflow-diagram .cfx-no-edit-head {
+  fill: var(--cfx-orange);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Presentation mode: deck slides have no generated title slide */
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] {
+  padding-top: 88px;
+  padding-bottom: 76px;
+  background-image: none !important;
+  background-color: var(--c-bg-slide);
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] > header {
+  display: none !important;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq > h2 {
+  margin: 0 0 24px;
+  font-size: clamp(29px, 2.85vw, 39px);
+  line-height: 1.3;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq > h2::before {
+  top: 0.45em;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide {
+  margin: 0;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-workflows {
+  overflow: visible;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide .cfx-workflow-diagram {
+  min-width: 0;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview {
+  font-size: 20px;
+}
+
+@media (max-width: 760px) {
+  .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-radar-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide .cfx-radar-svg {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .playbook-detail[data-playbook-slug="copilot-fusion"] :is(.cfx-evolution, .cfx-task) {
+    overflow-x: auto;
+  }
+
+  .playbook-detail[data-playbook-slug="copilot-fusion"] :is(.cfx-evolution__svg, .cfx-task__svg) {
+    min-width: 760px;
+  }
+}
