@@ -23,12 +23,13 @@ related: ['github-copilot']
 
 <div class="cfx-slide cfx-radars" data-source-slide="3">
 <div class="cfx-radar-grid">
-<svg class="cfx-radar-svg cfx-radar--claude" viewBox="0 0 560 610" role="img" aria-label="Claude Opus 5.5: 正確性 5 of 5, 文章表現 5 of 5, 視覚表現 3 of 5, データ可視化 5 of 5, 速度 3 of 5, コスト 3 of 5">
+<svg class="cfx-radar-svg cfx-radar--claude" viewBox="0 0 560 500" role="img" aria-label="Claude Opus 5.5: 正確性 5 of 5, 文章表現 5 of 5, 視覚表現 3 of 5, データ可視化 5 of 5, 速度 3 of 5, コスト 3 of 5">
 <title>Claude Opus 5.5 モデル評価レーダー</title>
 <desc>anthropic/claude-opus-5.5-20260921. 正確性: 5/5, 文章表現: 5/5, 視覚表現: 3/5, データ可視化: 5/5, 速度: 3/5, コスト: 3/5. Source: unicornds.org, data-viz benchmark 2026.</desc>
-<rect class="cfx-radar-frame" x="1" y="1" width="558" height="608" rx="4"/>
+<rect class="cfx-radar-frame" x="1" y="1" width="558" height="498" rx="4"/>
 <text class="cfx-radar-model" x="280" y="44" text-anchor="middle">Claude Opus 5.5</text>
 <text class="cfx-radar-id" x="280" y="72" text-anchor="middle">anthropic/claude-opus-5.5-20260921</text>
+<g transform="translate(0 -64)">
 <g aria-hidden="true"><path class="cfx-radar-ring" d="M280.0,310.0 303.4,323.5 303.4,350.5 280.0,364.0 256.6,350.5 256.6,323.5Z"/>
 <path class="cfx-radar-ring" d="M280.0,283.0 326.8,310.0 326.8,364.0 280.0,391.0 233.2,364.0 233.2,310.0Z"/>
 <path class="cfx-radar-ring" d="M280.0,256.0 350.1,296.5 350.1,377.5 280.0,418.0 209.9,377.5 209.9,296.5Z"/>
@@ -48,15 +49,17 @@ related: ['github-copilot']
 <circle class="cfx-radar-point" cx="280.0" cy="472.0" r="5"/>
 <circle class="cfx-radar-point" cx="209.9" cy="377.5" r="5"/>
 <circle class="cfx-radar-point" cx="209.9" cy="296.5" r="5"/></g>
-<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">正確性</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">文章表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">視覚表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="280" y="527" text-anchor="middle"><tspan x="280">データ可視化</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">速度</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">コスト</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text></g>
-<text class="cfx-radar-source" x="280" y="590" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
+<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">正確性</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">文章表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">視覚表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="280" y="506" text-anchor="middle"><tspan x="280">データ可視化</tspan><tspan class="cfx-radar-score" x="280" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">速度</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">コスト</tspan><tspan class="cfx-radar-score" x="138" dy="18">3/5</tspan></text></g>
+</g>
+<text class="cfx-radar-source" x="280" y="484" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
 </svg>
-<svg class="cfx-radar-svg cfx-radar--gemini" viewBox="0 0 560 610" role="img" aria-label="Gemini 3.7 Flash: 正確性 4 of 5, 文章表現 4 of 5, 視覚表現 5 of 5, データ可視化 2 of 5, 速度 5 of 5, コスト 4 of 5">
+<svg class="cfx-radar-svg cfx-radar--gemini" viewBox="0 0 560 500" role="img" aria-label="Gemini 3.7 Flash: 正確性 4 of 5, 文章表現 4 of 5, 視覚表現 5 of 5, データ可視化 2 of 5, 速度 5 of 5, コスト 4 of 5">
 <title>Gemini 3.7 Flash モデル評価レーダー</title>
 <desc>google/gemini-3.7-flash-20260813. 正確性: 4/5, 文章表現: 4/5, 視覚表現: 5/5, データ可視化: 2/5, 速度: 5/5, コスト: 4/5. Source: unicornds.org, data-viz benchmark 2026.</desc>
-<rect class="cfx-radar-frame" x="1" y="1" width="558" height="608" rx="4"/>
+<rect class="cfx-radar-frame" x="1" y="1" width="558" height="498" rx="4"/>
 <text class="cfx-radar-model" x="280" y="44" text-anchor="middle">Gemini 3.7 Flash</text>
 <text class="cfx-radar-id" x="280" y="72" text-anchor="middle">google/gemini-3.7-flash-20260813</text>
+<g transform="translate(0 -64)">
 <g aria-hidden="true"><path class="cfx-radar-ring" d="M280.0,310.0 303.4,323.5 303.4,350.5 280.0,364.0 256.6,350.5 256.6,323.5Z"/>
 <path class="cfx-radar-ring" d="M280.0,283.0 326.8,310.0 326.8,364.0 280.0,391.0 233.2,364.0 233.2,310.0Z"/>
 <path class="cfx-radar-ring" d="M280.0,256.0 350.1,296.5 350.1,377.5 280.0,418.0 209.9,377.5 209.9,296.5Z"/>
@@ -76,20 +79,21 @@ related: ['github-copilot']
 <circle class="cfx-radar-point" cx="280.0" cy="391.0" r="5"/>
 <circle class="cfx-radar-point" cx="163.1" cy="404.5" r="5"/>
 <circle class="cfx-radar-point" cx="186.5" cy="283.0" r="5"/></g>
-<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">正確性</tspan><tspan class="cfx-radar-score" x="280" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">文章表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">視覚表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="280" y="527" text-anchor="middle"><tspan x="280">データ可視化</tspan><tspan class="cfx-radar-score" x="280" dy="18">2/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">速度</tspan><tspan class="cfx-radar-score" x="138" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">コスト</tspan><tspan class="cfx-radar-score" x="138" dy="18">4/5</tspan></text></g>
-<text class="cfx-radar-source" x="280" y="590" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
+<g><text class="cfx-radar-label" x="280" y="169" text-anchor="middle"><tspan x="280">正確性</tspan><tspan class="cfx-radar-score" x="280" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="266"><tspan x="422">文章表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">4/5</tspan></text><text class="cfx-radar-label" x="422" y="435"><tspan x="422">視覚表現</tspan><tspan class="cfx-radar-score" x="422" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="280" y="506" text-anchor="middle"><tspan x="280">データ可視化</tspan><tspan class="cfx-radar-score" x="280" dy="18">2/5</tspan></text><text class="cfx-radar-label" x="138" y="435" text-anchor="end"><tspan x="138">速度</tspan><tspan class="cfx-radar-score" x="138" dy="18">5/5</tspan></text><text class="cfx-radar-label" x="138" y="266" text-anchor="end"><tspan x="138">コスト</tspan><tspan class="cfx-radar-score" x="138" dy="18">4/5</tspan></text></g>
+</g>
+<text class="cfx-radar-source" x="280" y="484" text-anchor="middle">unicornds.org · data-viz benchmark 2026</text>
 </svg>
 </div>
 </div>
 
-## 年ごとのモデル公開数
+## 年ごとのモデル公開数 <a class="h2-doc" href="https://aireleasetracker.com/" target="_blank" rel="noopener noreferrer">AI Release Tracker (2026-11-07) ↗</a>
 
 <div class="cfx-slide cfx-releases" data-source-slide="4">
-<svg class="cfx-release-chart" viewBox="0 0 1100 570" role="img" aria-label="Anthropic の年別モデル公開数: 2022年 0、2023年 4、2024年 6、2025年 7、2026年 年初来 16">
+<svg class="cfx-release-chart" viewBox="0 0 1100 520" role="img" aria-label="Anthropic の年別モデル公開数: 2022年 0、2023年 4、2024年 6、2025年 7、2026年 年初来 16">
 <title>年ごとのモデル公開数</title>
 <desc>Anthropic の年別モデル公開数: 2022年 0、2023年 4、2024年 6、2025年 7、2026年 年初来 16. 出典: aireleasetracker.com、2026年11月7日</desc>
 <text class="cfx-release-kicker" x="95" y="55">ANTHROPIC · RELEASES BY YEAR</text>
-<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">2023年以降、公開ペースは5倍超</text>
+<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">公開ペースは2023年の4.7倍（年換算）</text>
 <g><path class="cfx-release-gridline" d="M95 458H1035"/><text class="cfx-release-tick" x="75" y="463" text-anchor="end">0</text></g>
 <g><path class="cfx-release-gridline" d="M95 383H1035"/><text class="cfx-release-tick" x="75" y="388" text-anchor="end">5</text></g>
 <g><path class="cfx-release-gridline" d="M95 308H1035"/><text class="cfx-release-tick" x="75" y="313" text-anchor="end">10</text></g>
@@ -99,11 +103,10 @@ related: ['github-copilot']
 <circle class="cfx-release-zero" cx="155" cy="458" r="5"/><rect class="cfx-release-bar" x="312" y="398" width="96" height="60" rx="4"/><rect class="cfx-release-bar" x="517" y="368" width="96" height="90" rx="4"/><rect class="cfx-release-bar" x="722" y="353" width="96" height="105" rx="4"/><rect class="cfx-release-bar cfx-release-bar--current" x="927" y="218" width="96" height="240" rx="4"/>
 <text class="cfx-release-value" x="155" y="440" text-anchor="middle">0</text><text class="cfx-release-value" x="360" y="382" text-anchor="middle">4</text><text class="cfx-release-value" x="565" y="352" text-anchor="middle">6</text><text class="cfx-release-value" x="770" y="337" text-anchor="middle">7</text><text class="cfx-release-value" x="975" y="202" text-anchor="middle">16</text>
 <text class="cfx-release-year" x="155" y="494" text-anchor="middle">2022</text><text class="cfx-release-year" x="360" y="494" text-anchor="middle">2023</text><text class="cfx-release-year" x="565" y="494" text-anchor="middle">2024</text><text class="cfx-release-year" x="770" y="494" text-anchor="middle">2025</text><text class="cfx-release-year" x="975" y="494" text-anchor="middle">2026 <tspan class="cfx-release-ytd">YTD</tspan></text>
-<text class="cfx-release-source" x="1035" y="548" text-anchor="end">出典: aireleasetracker.com、2026年11月7日</text>
 </svg>
 </div>
 
-## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">12/7 レポート ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
+## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">12/7 レポート ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
 
 <div class="fusion-slide fusion-overview">
 <div class="fusion-value-grid">
@@ -114,12 +117,12 @@ related: ['github-copilot']
 </div>
 <div class="fusion-metrics" aria-label="ベンチマーク結果">
 <div class="fusion-metric"><strong>#1 <small>（17 エージェント中）</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max：60（Artificial Analysis、2026-12-04）</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%、2 位に 5.4pt 差。Opus 5.5 Max の半額未満（2026-12-10 時点）</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%、2 位に 5.4pt 差。Opus 5.5 Max の半額未満（2026-12-04 時点）</span></div>
 <div class="fusion-metric"><strong>55%</strong><span>タスクあたりの時間短縮（v2.1）</span><span class="fusion-micro">30 分 vs 66 分（Claude Code + Opus 5.5 Max）</span></div>
 <div class="fusion-metric"><strong>67%</strong><span>タスクあたりの API コスト削減（v2.1）</span><span class="fusion-micro">$4.13 vs $12.61（Claude Code + Opus 5.5 Max）</span></div>
 </div>
 </div>
-<p class="fusion-availability"><strong>2026-10-28 に GA。</strong> VS Code / Copilot CLI / Copilot App / JetBrains。</p>
+<p class="fusion-availability"><strong>一般提供：</strong> VS Code / Visual Studio / Copilot CLI / Copilot App / Cloud Agent / Copilot in the Cloud</p>
 </div>
 
 ## 選択からオーケストレーションへ <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>

@@ -556,8 +556,8 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
 /* Copilot Fusion entry (recreated deck slides), scoped to its own slug. */
 .playbook-detail[data-playbook-slug="copilot-fusion"] {
   --cfx-green: var(--c-gb-green);
-  --cfx-orange: #f0883e;
-  --cfx-purple: #a78bfa;
+  --cfx-orange: var(--c-crt-amber);
+  --cfx-purple: var(--c-neon-magenta);
   --cfx-grey: rgb(var(--rgb-phosphor) / 0.7);
 }
 
@@ -728,8 +728,7 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-tick,
-.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-year,
-.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-source {
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-release-year {
   fill: var(--c-fg-muted);
   font-family: var(--font-prose), sans-serif;
   font-size: 14px;
@@ -883,19 +882,19 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-title {
   fill: var(--c-phosphor);
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 700;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-heading {
   fill: var(--c-neon-cyan);
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 700;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-quote {
   fill: var(--c-fg-body);
-  font-size: 21px;
+  font-size: 23px;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-hydra-icon {
@@ -908,18 +907,18 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-label {
   fill: var(--c-phosphor);
-  font-size: 20px;
+  font-size: 23px;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-value {
   fill: currentColor;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-models text {
   fill: var(--c-fg-body);
-  font-size: 19px;
+  font-size: 22px;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-models .cfx-hydra-selected {
@@ -939,13 +938,13 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-pick {
   fill: var(--c-neon-cyan);
-  font-size: 27px;
+  font-size: 31px;
   font-weight: 700;
 }
 
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-task__svg .cfx-hydra-checks text {
   fill: var(--c-gb-green);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 600;
 }
 
@@ -1153,6 +1152,14 @@ body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .prose-a
   top: 0.45em;
 }
 
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq > h2:has(+ .cfx-radars) {
+  margin-bottom: 16px;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-radars .cfx-radar-svg {
+  max-width: 500px;
+}
+
 body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-slide {
   margin: 0;
 }
@@ -1167,6 +1174,29 @@ body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-sli
 
 body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview {
   font-size: 20px;
+}
+
+@media (min-width: 1200px) and (min-height: 720px) {
+  body.present-mode.akq-toc-hidden .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview {
+    --fusion-gap: clamp(18px, 2.6vh, 26px);
+  }
+
+  body.present-mode.akq-toc-hidden .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview .fusion-features {
+    row-gap: clamp(20px, 3vh, 28px);
+  }
+
+  body.present-mode.akq-toc-hidden .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview .fusion-metrics {
+    row-gap: 16px;
+  }
+
+  body.present-mode.akq-toc-hidden .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview .fusion-metric {
+    padding-block: clamp(14px, 2.1vh, 20px);
+    gap: 5px;
+  }
+
+  body.present-mode.akq-toc-hidden .playbook-detail[data-playbook-slug="copilot-fusion"] .fusion-overview .fusion-availability {
+    padding-block: 12px;
+  }
 }
 
 @media (max-width: 760px) {

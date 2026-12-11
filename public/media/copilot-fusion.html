@@ -31,14 +31,14 @@
       --green-soft: rgb(134 239 172 / .08);
       --amber: #fcd34d;
       --amber-soft: rgb(252 211 77 / .08);
-      --periwinkle: #a78bfa;
-      --periwinkle-soft: rgb(167 139 250 / .09);
+      --periwinkle: #93a8ff;
+      --periwinkle-soft: rgb(147 168 255 / .09);
       --flow-single: #86efac;
       --flow-single-soft: rgb(134 239 172 / .08);
-      --flow-cascade: #f0883e;
-      --flow-cascade-soft: rgb(240 136 62 / .09);
-      --flow-critique: #a78bfa;
-      --flow-critique-soft: rgb(167 139 250 / .09);
+      --flow-cascade: var(--amber);
+      --flow-cascade-soft: var(--amber-soft);
+      --flow-critique: var(--periwinkle);
+      --flow-critique-soft: var(--periwinkle-soft);
       --wire: rgb(236 247 251 / .68);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -270,7 +270,7 @@
     .execution-step[data-state="pending"] { opacity: .55; }
     .execution-step[data-state="active"] { color: var(--signal); border-color: var(--signal); background: var(--wash); box-shadow: inset 2px 0 var(--signal), 0 0 12px color-mix(in srgb, var(--signal) 8%, transparent); }
     .execution-step[data-state="done"] { color: var(--green); border-color: rgb(134 239 172 / .32); background: var(--green-soft); }
-    .execution-step[data-state="escalate"] { color: var(--flow-cascade); border-color: rgb(240 136 62 / .4); background: var(--flow-cascade-soft); }
+    .execution-step[data-state="escalate"] { color: var(--flow-cascade); border-color: color-mix(in srgb, var(--flow-cascade) 40%, transparent); background: var(--flow-cascade-soft); }
     .execution-step[data-state="done"]::before { background: var(--green); }
     .execution-step[data-state="active"]::before { background: var(--signal); }
     .execution-step[data-state="escalate"]::before { background: var(--flow-cascade); }
@@ -507,7 +507,7 @@
           <p class="bubble request" id="cascade-request" hidden>Make settings autosave reliable when edits happen at the same time.</p>
           <p class="bubble reply" id="cascade-done" hidden>
             <strong><svg aria-hidden="true"><use href="#spark"/></svg> Copilot</strong>
-            Fixed autosave for concurrent edits and added regression tests. All checks passed.
+            Fixed autosave for concurrent edits and added regression tests.
           </p>
           <p class="bubble request" id="review-request" hidden>Plan a migration from monthly to annual billing without interrupting renewals.</p>
           <p class="bubble reply" id="review-done" hidden>
@@ -596,7 +596,6 @@
               <li class="execution-step" data-cascade-step><div><strong>First pass</strong><small>MAI-Code-2</small></div></li>
               <li class="execution-step" data-cascade-step><div><strong>Quality check</strong><small id="cascade-quality">Judge inspects the draft</small></div></li>
               <li class="execution-step" data-cascade-step><div><strong>Escalate &amp; solve</strong><small id="cascade-model">Stronger model if needed</small></div></li>
-              <li class="execution-step" data-cascade-step><div><strong>Quality check</strong><small id="cascade-tests">Run regression tests</small></div></li>
             </ol>
             <ol class="execution-steps" id="critique-execution" aria-label="Critique execution steps" role="list" hidden>
               <li class="execution-step" data-critique-step><div><strong>Draft answer</strong><small>GPT-6.1 Sol</small></div></li>
@@ -686,10 +685,9 @@
       { start: 7, end: 11.5, status: 'Working on the first pass...' },
       { start: 11.5, end: 16, status: 'Checking solution quality...' },
       { start: 16, end: 18, status: 'Escalating to a stronger model...' },
-      { start: 18, end: 27, status: 'Stronger model solves the task...' },
-      { start: 27, end: 30, status: 'Checking solution quality...' },
+      { start: 18, end: cascadeTask.doneAt, status: 'Stronger model solves the task...' },
     ];
-    const cascadeSteps = [[7, 11.5], [11.5, 16], [16, 27], [27, 30]];
+    const cascadeSteps = [[7, 11.5], [11.5, 16], [16, cascadeTask.doneAt]];
     const critiqueTask = {
       sentAt: 3.3, selectedAt: 7, doneAt: 28, model: 'deep', levels: [3, 1, 2, 2],
     };
@@ -707,7 +705,7 @@
         'standard-option', 'high-option', 'max-option', 'standard-check', 'high-check', 'draft', 'setting',
         'chat-effort', 'trace', 'trace-effort', 'routing-arrow', 'fast', 'deep',
         'fast-chosen', 'deep-chosen', 'note', 'note-text', 'task-indicator', 'task-spinner', 'task-check', 'task-progress', 'routing',
-        'signal-heading', 'routing-grid', 'cascade-execution', 'cascade-quality', 'cascade-model', 'cascade-tests', 'cascade-request', 'cascade-done',
+        'signal-heading', 'routing-grid', 'cascade-execution', 'cascade-quality', 'cascade-model', 'cascade-request', 'cascade-done',
         'workflows', 'flow', 'flow-graphs', 'flow-title',
         'flow-name', 'flow-description', 'review-trace',
         'review-request', 'review-done', 'critique-execution', 'critique-renewals', 'critique-rollback', 'critique-feedback', 'critique-split', 'critique-merge',
@@ -975,7 +973,6 @@
       renderTaskStatus(t, text, running, cascadeTask.selectedAt, cascadeTask.doneAt);
       setText('cascade-quality', t >= 16 ? 'Concurrent edits not covered' : 'Judge inspects the draft');
       setText('cascade-model', t < 16 ? 'Stronger model if needed' : t < 18 ? 'Selecting a stronger model...' : 'GPT-6.1 Sol');
-      setText('cascade-tests', complete ? 'All checks passed' : 'Run regression tests');
       cascadeRows.forEach(({ row, ring, mark }, index) => {
         const [start, end] = cascadeSteps[index];
         renderExecutionStep({ row, ring, mark }, t, start, end, index === 1 ? 'escalate' : 'done');
