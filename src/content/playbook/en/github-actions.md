@@ -291,7 +291,7 @@ Push → **Actions logs + PR checks**. Lock dependencies or pin full SHAs.
 <ul class="info-list">
 <li><b>Cache:</b> <code>actions/cache</code>, or <code>setup-node</code> / <code>setup-python</code> with <code>cache:</code>. 10 GB per repository on every plan. Unused 7 days: evicted. At the limit, least recently used go first. Admins can raise the limit; usage above 10 GB costs $0.07/GB-month (hourly peak).</li>
 <li><b>Custom image:</b> a job with <code>snapshot:</code> runs on an image-generation runner; each successful run creates a new <a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">image version ↗</a>. Larger runners then boot from it. Also allowed in <code>copilot-setup-steps.yml</code>.</li>
-<li><b>Image storage:</b> Team 75 GB, Enterprise Cloud 150 GB, not on Free / Pro. Overage $0.07/GB-month on all retained versions, so set retention.</li>
+<li><b>Image storage:</b> Team 75 GB, Enterprise Cloud 150 GB, not on Free / Pro. Overage $0.07/GB-month, measured in GB-hours of every retained image version. Each run adds a version, so a retention policy that deletes old versions keeps the bill down.</li>
 </ul>
 </div>
 </div>

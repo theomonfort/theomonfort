@@ -291,7 +291,7 @@ push → **Actions のログと PR チェック**。lockfile または完全な 
 <ul class="info-list">
 <li><b>Cache:</b> <code>actions/cache</code>、または <code>cache:</code> を指定した <code>setup-node</code> / <code>setup-python</code>。全プランで repo ごとに 10 GB。7 日未使用で削除。上限に達すると最も古く使われたものから削除。管理者は上限を引き上げ可能で、10 GB 超過分は $0.07/GB-month（1 時間ごとのピーク）。</li>
 <li><b>カスタムイメージ:</b> <code>snapshot:</code> を書いたジョブをイメージ生成用 runner で実行し、成功するたびに新しい<a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">イメージバージョン ↗</a>を作成。Larger runners はそこから起動。<code>copilot-setup-steps.yml</code> でも使える。</li>
-<li><b>イメージのストレージ:</b> Team 75 GB、Enterprise Cloud 150 GB。Free / Pro は対象外。超過は保持中の全バージョンに $0.07/GB-month。保持ポリシーを設定する。</li>
+<li><b>イメージのストレージ:</b> Team 75 GB、Enterprise Cloud 150 GB。Free / Pro は対象外。超過は $0.07/GB-month で、保持中の全イメージバージョンの GB 時間で計測。実行のたびにバージョンが増えるため、古いバージョンを削除する保持ポリシーでコストを抑える。</li>
 </ul>
 </div>
 </div>
