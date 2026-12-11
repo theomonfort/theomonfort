@@ -12,7 +12,7 @@ accent:
   hex: "#5eead4"
 order: 2
 category: introduction
-related: ['github', 'copilot-chat', 'copilot-app', 'cloud-agent']
+related: ['github', 'copilot-fusion', 'copilot-chat', 'copilot-app', 'cloud-agent']
 links:
   - group: 📖 Official Documentation
     label: GitHub Copilot
@@ -26,15 +26,6 @@ links:
   - group: 📖 Official Documentation
     label: GitHub Copilot app
     url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app
-  - group: 📖 Official Documentation
-    label: Copilot Fusion, effort levels and billing
-    url: https://docs.github.com/en/copilot/concepts/models/copilot-fusion
-  - group: 📰 Recent Changelog
-    label: "Copilot Fusion generally available (2026-10-28)"
-    url: https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion
-  - group: 📊 Benchmarks
-    label: "GitHub report: Copilot Fusion Max on Coding Agent Index v2.1 (2026-12-07)"
-    url: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
   - group: 📰 Recent Changelog
     label: "GPT-5.5 is generally available for GitHub Copilot (2026-04-24)"
     url: https://github.blog/changelog/2026-04-24-gpt-5-5-is-generally-available-for-github-copilot
@@ -148,114 +139,6 @@ flowchart LR
   class CA,GH,GO cloud
 ```
 
-</div>
-
-
-## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/" target="_blank" rel="noopener noreferrer">Project HydraFusion ↗</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">Dec 7 report ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
-
-<div class="fusion-slide fusion-overview">
-<div class="fusion-value-grid">
-<div class="fusion-features">
-<div class="fusion-feature"><span>01</span><div><strong>Just choose the effort level</strong><p>Fusion picks models to reduce cost, rework and manual switching.</p></div></div>
-<div class="fusion-feature"><span>02</span><div><strong>A plan for every request</strong><p>Scores <b>reasoning, coding, debugging and tool use</b> to pick a workflow, models and reasoning effort.</p></div></div>
-<div class="fusion-feature"><span>03</span><div><strong>Better, faster, cheaper</strong><p>Fusion Max led both benchmarks shown here in December 2026.</p></div></div>
-</div>
-<div class="fusion-metrics" aria-label="Benchmark results">
-<div class="fusion-metric"><strong>#1 <small>of 17 agents</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max: 60 (Artificial Analysis, Dec 4, 2026).</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%, +5.4 pts vs #2; &lt;½ the cost of Opus 5.5 Max (Dec 10, 2026).</span></div>
-<div class="fusion-metric"><strong>55%</strong><span>Less time per task (v2.1)</span><span class="fusion-micro">30 vs 66 min (Claude Code + Opus 5.5 Max).</span></div>
-<div class="fusion-metric"><strong>67%</strong><span>Lower API cost per task (v2.1)</span><span class="fusion-micro">$4.13 vs $12.61 (Claude Code + Opus 5.5 Max).</span></div>
-</div>
-</div>
-<p class="fusion-availability"><strong>GA, 2026-10-28.</strong> VS Code / Copilot CLI / Copilot App / JetBrains.</p>
-</div>
-
-## <span class="fusion-title">Fusion: choose effort</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
-
-<div class="fusion-slide fusion-choices">
-<p class="fusion-lead">Choose the trade-off, <strong>not a fixed workflow.</strong></p>
-<div class="fusion-choice-grid">
-<section class="fusion-choice" aria-label="Effort levels">
-<p class="fusion-zone-label">YOU CHOOSE THE EFFORT</p>
-<div class="fusion-choice-row"><strong>Standard</strong><p>Everyday work, one model.<small>All Copilot plans</small></p></div>
-<div class="fusion-choice-row"><strong>High</strong><p>Complex bugs and multi-file changes.</p></div>
-<div class="fusion-choice-row"><strong>Max</strong><p>Deepest reasoning and thorough analysis.</p></div>
-<p class="fusion-micro"><b>High / Max:</b> Pro+, Max, Business, Enterprise.</p>
-</section>
-<section class="fusion-choice" aria-label="Execution patterns">
-<p class="fusion-zone-label">FUSION CHOOSES THE PATTERN</p>
-<div class="fusion-choice-row"><strong>Single</strong><p>One model solves the task directly.</p></div>
-<div class="fusion-choice-row"><strong>Cascade</strong><p>Efficient draft → judge → accept or escalate.</p></div>
-<div class="fusion-choice-row"><strong>Critique</strong><p>Draft → parallel critiques → combine → revise.</p></div>
-<p class="fusion-micro">The next prompt can use a different pattern.</p>
-</section>
-</div>
-<p class="fusion-availability"><strong>Effort level ≠ per-model reasoning.</strong> Model policies still apply; disabling required models can make Max unavailable.</p>
-</div>
-
-## <span class="fusion-title">Inside Fusion</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-fusion-runtime" class="demo-toggle" /><label class="h2-demo h2-info" for="info-fusion-runtime">&#9432; INFO</label>
-
-<div class="demo-panel is-info fusion-help">
-<label class="demo-scrim" for="info-fusion-runtime" aria-label="Close Fusion details"></label>
-<div class="demo-window" role="group" aria-label="Public Fusion routing details">
-<div class="demo-head"><span class="demo-tag">INFO</span><span class="demo-name">Public routing concepts</span><label class="demo-close" for="info-fusion-runtime" aria-label="Close">&#10005;</label></div>
-<div class="info-body">
-<p><b>Policy-aware model pool:</b> Plan, administrator, data-residency and FedRAMP restrictions still apply. The model pool can change.</p>
-<p><b>Adaptive routing:</b> Fusion considers system health and availability. Routing follows natural cache boundaries and large changes in conversation complexity.</p>
-<p><b>Per-step execution:</b> Each step has its own model, reasoning effort and model context limit. You can follow step/model progress; only the final response is shown.</p>
-<p><b>Workspace safety:</b> Fusion does not start subagents. Discarding a draft does not undo its file edits. Review changes before committing.</p>
-</div>
-</div>
-</div>
-
-<div class="fusion-slide fusion-system">
-<div class="fusion-system-top">
-<section class="fusion-zone fusion-input">
-<p class="fusion-zone-label">01 / YOUR WORKSPACE</p>
-<p><strong>Prompt + effort</strong></p>
-<p class="fusion-micro">Standard / High / Max</p>
-<div class="fusion-constraint">Plan + model policies</div>
-</section>
-<span class="fusion-connector" aria-hidden="true"></span>
-<section class="fusion-zone fusion-plan">
-<p class="fusion-zone-label">02 / FUSION PLANNING</p>
-<div class="fusion-signals"><span>Reasoning</span><span>Coding</span><span>Debugging</span><span>Tools</span></div>
-<p><strong>Choose pattern, models &amp; reasoning per step.</strong></p>
-<p class="fusion-micro">Respect policies, health and availability.</p>
-</section>
-</div>
-<p class="fusion-wire">↓ Execution plan</p>
-<section class="fusion-zone fusion-execution">
-<div class="fusion-zone-head"><p class="fusion-zone-label">03 / EXECUTION + REVIEW</p><span class="fusion-micro">One selected path per prompt</span></div>
-<div class="fusion-paths">
-<div class="fusion-path"><h3>Single</h3><div class="fusion-flow"><span>Model</span><b aria-hidden="true">→</b><span>Answer</span></div><p>Direct solution, no extra review calls.</p></div>
-<div class="fusion-path"><h3>Cascade</h3><div class="fusion-flow"><span>Draft</span><b aria-hidden="true">→</b><span>Judge</span></div><p><b>Accept</b> the draft, or <b>escalate</b> to a stronger model.</p></div>
-<div class="fusion-path"><h3>Critique</h3><div class="fusion-flow"><span>Draft</span><b aria-hidden="true">→</b><span>Parallel critiques</span></div><p>Combine feedback → original model revises.</p></div>
-</div>
-</section>
-<div class="fusion-output"><span>04</span><strong>One final response</strong><span>Intermediate drafts may be revised or discarded.</span></div>
-<p class="fusion-safety">No subagents launched. Discarded drafts do not undo file edits.</p>
-</div>
-
-## <span class="fusion-title">Fusion: pricing</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion#billing-for-copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
-
-<div class="fusion-slide fusion-billing">
-<div class="fusion-value-grid fusion-offer-grid">
-<div class="fusion-metric">
-<p class="fusion-zone-label">LAUNCH OFFER</p>
-<strong>30%</strong><span>off model costs</span><span class="fusion-micro">Copilot Fusion usage only</span>
-</div>
-<section class="fusion-zone" aria-label="Offer conditions">
-<p class="fusion-zone-label">ELIGIBILITY + TIMING</p>
-<div class="fusion-choice-row"><strong>Plans</strong><p>Users on <b>paid Copilot plans</b>.</p></div>
-<div class="fusion-choice-row"><strong>Ends</strong><p><strong><time datetime="2026-12-31">2026-12-31</time></strong><small>Published end date</small></p></div>
-</section>
-</div>
-<p class="fusion-availability"><strong>Model costs only.</strong> Not a discount on the subscription price.</p>
-<div class="fusion-value-grid fusion-billing-notes">
-<div class="fusion-feature"><span>01</span><div><strong>Normal billing</strong><p>Each model's standard rates, with no separate Fusion charge.</p></div></div>
-<div class="fusion-feature"><span>02</span><div><strong>Effort affects cost</strong><p>High / Max can use more models and AI credits than Standard.</p></div></div>
-</div>
 </div>
 
 ## Why Enterprises Choose Copilot

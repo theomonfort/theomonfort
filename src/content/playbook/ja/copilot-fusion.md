@@ -287,6 +287,34 @@ related: ['github-copilot']
 </svg>
 </div>
 
+## Copilot Fusion のオプション <a class="h2-doc" href="https://docs.github.com/ja/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<table class="cfx-options" aria-label="労力レベルごとに利用できるワークフロー">
+<thead>
+<tr><th scope="col">労力レベル</th><th scope="col">シングル</th><th scope="col">カスケード</th><th scope="col">批評</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Standard</th>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+<td><span class="sr-only">利用不可</span></td>
+<td><span class="sr-only">利用不可</span></td>
+</tr>
+<tr>
+<th scope="row">High</th>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+</tr>
+<tr>
+<th scope="row">Max</th>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="利用可">✓</span></td>
+</tr>
+</tbody>
+</table>
+
 ## Copilot Fusion のデモ
 
 <div class="cfx-slide cfx-demo">

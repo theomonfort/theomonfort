@@ -852,7 +852,7 @@
         group.append(path, packet);
         return { path, packet, start, span };
       });
-      scene.labels = scene.nodes.map(([x, y, width, height, start, label, detail = '', kind = '']) => {
+      scene.labels = scene.nodes.map(([x, y, width, height, start, label, detail = '', kind = ''], index) => {
         const item = svg('g', { class: `${kind} ${id}-node-${index}`.trim(), 'data-node': '' });
         item.append(
           svg('rect', { width, height, rx: 8 }),

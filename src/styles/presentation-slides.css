@@ -22,11 +22,6 @@ body.present-mode:not(.slide-cover) .playbook-detail[data-playbook-slug="hands-o
   margin-bottom: 0.4em;
 }
 
-body.present-mode .playbook-detail[data-playbook-slug="github-copilot"] .prose-akq > h2:has(.fusion-title) {
-  font-size: 2.3rem;
-  line-height: 1.42;
-}
-
 body.present-mode .playbook-detail:is([data-playbook-slug="github-copilot"], [data-playbook-slug="hands-on"]) .prose-akq > p,
 body.present-mode .playbook-detail[data-playbook-slug="github-copilot"] .prose-akq > ul,
 body.present-mode .playbook-detail[data-playbook-slug="github-copilot"] .prose-akq > table {
@@ -57,23 +52,6 @@ body.present-mode [data-playbook-slug="github-copilot"] .copilot-flow-small {
 body.present-mode [data-playbook-slug="github-copilot"] .copilot-flow-small .mermaid-wrap svg {
   min-height: 0;
   max-height: 40vh;
-}
-
-body.present-mode [data-playbook-slug="github-copilot"] .prose-akq .fusion-slide {
-  font-size: clamp(22px, 1.7vw, 24px);
-}
-
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-feature p,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-micro,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-availability,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-safety,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-metric > span,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-choice-row small,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-zone-label,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-signals > span,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-wire,
-body.present-mode [data-playbook-slug="github-copilot"] .fusion-slide .fusion-output > span:last-child {
-  font-size: 18px;
 }
 
 body.present-mode [data-playbook-slug="hands-on"] .prose-akq > .build-preview {
