@@ -287,6 +287,34 @@ related: ['github-copilot']
 </svg>
 </div>
 
+## Copilot Fusion options <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<table class="cfx-options" aria-label="Available workflows by effort level">
+<thead>
+<tr><th scope="col">Effort level</th><th scope="col">Single</th><th scope="col">Cascade</th><th scope="col">Critique</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Standard</th>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+<td><span class="sr-only">Not available</span></td>
+<td><span class="sr-only">Not available</span></td>
+</tr>
+<tr>
+<th scope="row">High</th>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+</tr>
+<tr>
+<th scope="row">Max</th>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+<td><span class="cfx-option-check" role="img" aria-label="Available">✓</span></td>
+</tr>
+</tbody>
+</table>
+
 ## Copilot Fusion in action
 
 <div class="cfx-slide cfx-demo">

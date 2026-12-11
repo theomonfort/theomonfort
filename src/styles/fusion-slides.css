@@ -978,6 +978,60 @@ body.present-mode .prose-akq > h2:has(.fusion-title)::before {
   overflow-x: auto;
 }
 
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 0.5em;
+  margin: 0 0 2rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--rgb-neon-cyan) / 0.25);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: clamp(0.875rem, 2.4vw, 1.2rem);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options thead {
+  border: 0;
+  background: transparent;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options :is(th, td) {
+  padding: 0.75em clamp(0.25rem, 1.25vw, 1rem);
+  border: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options th:first-child {
+  width: 28%;
+  text-align: left;
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options th[scope="col"] {
+  color: var(--c-fg-muted);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options tbody :is(th, td) {
+  background: var(--c-bg-table-head);
+  color: var(--c-fg-strong);
+}
+
+.playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-option-check {
+  color: var(--cfx-green);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.present-mode .playbook-detail[data-playbook-slug="copilot-fusion"] .prose-akq .cfx-options {
+  margin-bottom: 0;
+  font-size: clamp(1rem, 2.2vw, 1.55rem);
+}
+
 .playbook-detail[data-playbook-slug="copilot-fusion"] .cfx-demo {
   container-type: inline-size;
 }
