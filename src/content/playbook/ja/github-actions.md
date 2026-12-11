@@ -26,6 +26,12 @@ links:
   - group: 📖 公式ドキュメント
     label: Actions runner pricing
     url: https://docs.github.com/en/billing/reference/actions-runner-pricing
+  - group: 📖 公式ドキュメント
+    label: Dependency caching reference
+    url: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+  - group: 📖 公式ドキュメント
+    label: Using custom images
+    url: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images
   - group: 💰 課金
     label: Set up budgets and alerts
     url: https://docs.github.com/en/billing/how-tos/set-up-budgets
@@ -47,6 +53,9 @@ links:
   - group: 📰 Recent Changelog
     label: "Actions workflows are limited to 50 reruns (2026-04-10)"
     url: https://github.blog/changelog/2026-04-10-actions-workflows-are-limited-to-50-reruns
+  - group: 📰 Recent Changelog
+    label: "Custom images for GitHub-hosted runners are generally available (2026-03-26)"
+    url: https://github.blog/changelog/2026-03-26-custom-images-for-github-hosted-runners-are-now-generally-available/
   - group: 📰 Recent Changelog
     label: "Actions OIDC tokens now support repository custom properties (2026-03-12)"
     url: https://github.blog/changelog/2026-03-12-actions-oidc-tokens-now-support-repository-custom-properties
@@ -195,7 +204,7 @@ push → **Actions のログと PR チェック**。lockfile または完全な 
 <li><b>標準単価:</b> Linux x64 2-core は $0.006/分、Windows x64 2-core は $0.010/分、macOS 3/4-core は $0.062/分。<a class="retro-link" href="https://docs.github.com/en/billing/reference/actions-runner-pricing" target="_blank" rel="noopener noreferrer">全サイズと料金 ↗</a>。</li>
 <li><b>Larger runners:</b> public repo でも有料。Team / Enterprise Cloud では対象の利用分を無料の実行枠から差し引ける。</li>
 <li><b>Artifact:</b> Free 500 MB、Pro 1 GB、Team 2 GB、Enterprise Cloud 50 GB。Packages と共有。超過は $0.25/GB-month。</li>
-<li><b>Cache:</b> repo ごとに別枠で 10 GB。追加容量を設定した場合、超過は $0.07/GB-month。カスタムイメージも別枠で、超過単価は同じ。</li>
+<li><b>Cache:</b> repo ごとに別枠で 10 GB。追加容量を設定した場合、超過は $0.07/GB-month。カスタムイメージも別枠（Team 75 GB、Enterprise Cloud 150 GB）で、超過単価は同じ。</li>
 <li><b>請求:</b> リポジトリ所有者が支払う。ストレージは時間単位で累積し、削除しても過去の利用料金は消えない。</li>
 </ul>
 </div>
@@ -270,3 +279,33 @@ push → **Actions のログと PR チェック**。lockfile または完全な 
 
 - **更新をレビュー:** Dependabot が <a class="retro-link" href="https://github.com/theomonfort/theomonfort/blob/main/.github/dependabot.yml" target="_blank" rel="noopener noreferrer">action の更新 ↗</a>と lockfile の変更を、同じプルリクエストで提案する。
 - **導入を必須化:** 管理者は、選択した workflow が lockfile を使うまで<a class="retro-link" href="https://github.com/organizations/theomonfort-org/settings/actions/rules" target="_blank" rel="noopener noreferrer">実行をブロック ↗</a>できる。
+
+## Cache か Snapshot か <a class="h2-doc" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
+
+<div class="demo-panel is-info">
+<label class="demo-scrim" for="info-actions-cache-snapshot" aria-label="Cache と Snapshot の詳細を閉じる"></label>
+<div class="demo-window" role="group" aria-label="Cache とカスタムイメージのストレージ">
+<div class="demo-head"><span class="demo-tag">INFO</span><span class="demo-name">Cache とカスタムイメージのストレージ</span><label class="demo-close" for="info-actions-cache-snapshot" aria-label="閉じる">&#10005;</label></div>
+<div class="info-body">
+<p>USD、2026-12-11 時点。どちらも Artifact や Packages とは別枠。</p>
+<ul class="info-list">
+<li><b>Cache:</b> <code>actions/cache</code>、または <code>cache:</code> を指定した <code>setup-node</code> / <code>setup-python</code>。全プランで repo ごとに 10 GB。7 日未使用で削除。上限に達すると最も古く使われたものから削除。管理者は上限を引き上げ可能で、10 GB 超過分は $0.07/GB-month（1 時間ごとのピーク）。</li>
+<li><b>カスタムイメージ:</b> <code>snapshot:</code> を書いたジョブをイメージ生成用 runner で実行し、成功するたびに新しい<a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">イメージバージョン ↗</a>を作成。Larger runners はそこから起動。<code>copilot-setup-steps.yml</code> でも使える。</li>
+<li><b>イメージのストレージ:</b> Team 75 GB、Enterprise Cloud 150 GB。Free / Pro は対象外。超過は保持中の全バージョンに $0.07/GB-month。保持ポリシーを設定する。</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="actions-compact-lead"><strong>どちらもセットアップ時間と課金される実行時間を減らす。</strong></p>
+
+<table class="compact-table">
+<thead><tr><th></th><th>Cache</th><th>Snapshot（カスタムイメージ）</th></tr></thead>
+<tbody>
+<tr><td>仕組み</td><td>起動後にファイルを復元</td><td>runner イメージごと用意、すぐ開始</td></tr>
+<tr><td>対象</td><td>全プラン、repo ごとに 10 GB</td><td>Larger runners、Team / Enterprise</td></tr>
+<tr><td>用途</td><td>頻繁に変わる依存関係</td><td>遅くて安定したセットアップ：SDK、ブラウザ</td></tr>
+</tbody>
+</table>
+
+<p class="actions-pricing-note"><strong>組み合わせ可能:</strong> 安定した土台は Snapshot、変わる依存関係は Cache。</p>
