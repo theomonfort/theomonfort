@@ -26,6 +26,15 @@ links:
   - group: 📖 Official Documentation
     label: Actions runner pricing
     url: https://docs.github.com/en/billing/reference/actions-runner-pricing
+  - group: 📖 Official Documentation
+    label: Dependency caching reference
+    url: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+  - group: 📖 Official Documentation
+    label: Using custom images
+    url: https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images
+  - group: 📖 Official Documentation
+    label: Actions storage pricing (cache and custom images)
+    url: https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing
   - group: 💰 Billing
     label: Set up budgets and alerts
     url: https://docs.github.com/en/billing/how-tos/set-up-budgets
@@ -47,6 +56,9 @@ links:
   - group: 📰 Recent Changelog
     label: "Actions workflows are limited to 50 reruns (2026-04-10)"
     url: https://github.blog/changelog/2026-04-10-actions-workflows-are-limited-to-50-reruns
+  - group: 📰 Recent Changelog
+    label: "Custom images for GitHub-hosted runners are generally available (2026-03-26)"
+    url: https://github.blog/changelog/2026-03-26-custom-images-for-github-hosted-runners-are-now-generally-available/
   - group: 📰 Recent Changelog
     label: "Actions OIDC tokens now support repository custom properties (2026-03-12)"
     url: https://github.blog/changelog/2026-03-12-actions-oidc-tokens-now-support-repository-custom-properties
@@ -195,7 +207,7 @@ Push → **Actions logs + PR checks**. Lock dependencies or pin full SHAs.
 <li><b>Standard rates:</b> Linux x64 2-core $0.006/min, Windows x64 2-core $0.010/min, macOS 3/4-core $0.062/min. See <a class="retro-link" href="https://docs.github.com/en/billing/reference/actions-runner-pricing" target="_blank" rel="noopener noreferrer">all runner sizes and rates ↗</a>.</li>
 <li><b>Larger runners:</b> paid even for public repositories. Eligible usage can draw from Team / Enterprise Cloud included compute.</li>
 <li><b>Artifact storage:</b> Free 500 MB, Pro 1 GB, Team 2 GB, Enterprise Cloud 50 GB, shared with Packages. Overage: $0.25/GB-month.</li>
-<li><b>Cache storage:</b> separate 10 GB per repository; configured extra capacity costs $0.07/GB-month. Custom image storage has a separate allowance and the same overage rate.</li>
+<li><b>Cache storage:</b> separate 10 GB per repository; configured extra capacity costs $0.07/GB-month. Custom image storage is separate too: Team 75 GB, Enterprise Cloud 150 GB, same overage rate.</li>
 <li><b>Billing:</b> the repository owner pays. Storage accrues hourly; deleting an artifact stops future charges, not past usage.</li>
 </ul>
 </div>
@@ -270,3 +282,33 @@ Push → **Actions logs + PR checks**. Lock dependencies or pin full SHAs.
 
 - **Review updates:** Dependabot proposes <a class="retro-link" href="https://github.com/theomonfort/theomonfort/blob/main/.github/dependabot.yml" target="_blank" rel="noopener noreferrer">action updates ↗</a> and the matching lockfile changes together in a pull request.
 - **Require adoption:** administrators can <a class="retro-link" href="https://github.com/organizations/theomonfort-org/settings/actions/rules" target="_blank" rel="noopener noreferrer">block selected workflows ↗</a> until they use a lockfile.
+
+## Cache or snapshot? <a class="h2-doc" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
+
+<div class="demo-panel is-info">
+<label class="demo-scrim" for="info-actions-cache-snapshot" aria-label="Close cache and snapshot details"></label>
+<div class="demo-window" role="group" aria-label="Cache and custom image storage">
+<div class="demo-head"><span class="demo-tag">INFO</span><span class="demo-name">Cache and custom image storage</span><label class="demo-close" for="info-actions-cache-snapshot" aria-label="Close">&#10005;</label></div>
+<div class="info-body">
+<p>USD, as of 2026-12-11. Both storages are separate from artifacts and Packages.</p>
+<ul class="info-list">
+<li><b>Cache:</b> <a class="retro-link" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer"><code>actions/cache</code> ↗</a>, or <code>setup-node</code> / <code>setup-python</code> with <code>cache:</code>. 10 GB per repository on every plan. Unused 7 days: evicted. At the limit, least recently used go first. Admins can raise the limit; usage above 10 GB costs <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a> (hourly peak).</li>
+<li><b>Custom image:</b> a job with <code>snapshot:</code> runs on an image-generation runner; each successful run creates a new <a class="retro-link" href="https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">image version ↗</a>. Larger runners then boot from it. Also allowed in <code>copilot-setup-steps.yml</code>.</li>
+<li><b>Image storage:</b> Team 75 GB, Enterprise Cloud 150 GB, not on Free / Pro. Overage <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#custom-image-storage" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a>, measured in GB-hours of every retained image version. Each run adds a version, so a retention policy that deletes old versions keeps the bill down.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="actions-compact-lead"><strong>Both cut setup time and billed minutes.</strong></p>
+
+<table class="compact-table">
+<thead><tr><th></th><th>Cache</th><th>Snapshot (custom image)</th></tr></thead>
+<tbody>
+<tr><td>What</td><td>Restores files after boot</td><td>Whole runner image, ready at start</td></tr>
+<tr><td>Where</td><td>Every plan, 10 GB per repo</td><td>Larger runners, Team / Enterprise</td></tr>
+<tr><td>Use for</td><td>Dependencies that change often</td><td>Slow, stable setup: SDKs, browsers</td></tr>
+</tbody>
+</table>
+
+<p class="actions-pricing-note"><strong>Combine them:</strong> snapshot for the stable base, cache for the changing dependencies.</p>
