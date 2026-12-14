@@ -31,7 +31,10 @@ links:
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
   - group: 📖 Official Documentation
     label: Using custom images
-    url: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images
+    url: https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images
+  - group: 📖 Official Documentation
+    label: Actions storage pricing (cache and custom images)
+    url: https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing
   - group: 💰 Billing
     label: Set up budgets and alerts
     url: https://docs.github.com/en/billing/how-tos/set-up-budgets
@@ -280,7 +283,7 @@ Push → **Actions logs + PR checks**. Lock dependencies or pin full SHAs.
 - **Review updates:** Dependabot proposes <a class="retro-link" href="https://github.com/theomonfort/theomonfort/blob/main/.github/dependabot.yml" target="_blank" rel="noopener noreferrer">action updates ↗</a> and the matching lockfile changes together in a pull request.
 - **Require adoption:** administrators can <a class="retro-link" href="https://github.com/organizations/theomonfort-org/settings/actions/rules" target="_blank" rel="noopener noreferrer">block selected workflows ↗</a> until they use a lockfile.
 
-## Cache or snapshot? <a class="h2-doc" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
+## Cache or snapshot? <a class="h2-doc" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
 
 <div class="demo-panel is-info">
 <label class="demo-scrim" for="info-actions-cache-snapshot" aria-label="Close cache and snapshot details"></label>
@@ -289,9 +292,9 @@ Push → **Actions logs + PR checks**. Lock dependencies or pin full SHAs.
 <div class="info-body">
 <p>USD, as of 2026-12-11. Both storages are separate from artifacts and Packages.</p>
 <ul class="info-list">
-<li><b>Cache:</b> <code>actions/cache</code>, or <code>setup-node</code> / <code>setup-python</code> with <code>cache:</code>. 10 GB per repository on every plan. Unused 7 days: evicted. At the limit, least recently used go first. Admins can raise the limit; usage above 10 GB costs $0.07/GB-month (hourly peak).</li>
-<li><b>Custom image:</b> a job with <code>snapshot:</code> runs on an image-generation runner; each successful run creates a new <a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">image version ↗</a>. Larger runners then boot from it. Also allowed in <code>copilot-setup-steps.yml</code>.</li>
-<li><b>Image storage:</b> Team 75 GB, Enterprise Cloud 150 GB, not on Free / Pro. Overage $0.07/GB-month, measured in GB-hours of every retained image version. Each run adds a version, so a retention policy that deletes old versions keeps the bill down.</li>
+<li><b>Cache:</b> <a class="retro-link" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer"><code>actions/cache</code> ↗</a>, or <code>setup-node</code> / <code>setup-python</code> with <code>cache:</code>. 10 GB per repository on every plan. Unused 7 days: evicted. At the limit, least recently used go first. Admins can raise the limit; usage above 10 GB costs <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a> (hourly peak).</li>
+<li><b>Custom image:</b> a job with <code>snapshot:</code> runs on an image-generation runner; each successful run creates a new <a class="retro-link" href="https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">image version ↗</a>. Larger runners then boot from it. Also allowed in <code>copilot-setup-steps.yml</code>.</li>
+<li><b>Image storage:</b> Team 75 GB, Enterprise Cloud 150 GB, not on Free / Pro. Overage <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#custom-image-storage" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a>, measured in GB-hours of every retained image version. Each run adds a version, so a retention policy that deletes old versions keeps the bill down.</li>
 </ul>
 </div>
 </div>

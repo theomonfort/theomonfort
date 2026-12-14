@@ -31,7 +31,10 @@ links:
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
   - group: 📖 公式ドキュメント
     label: Using custom images
-    url: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images
+    url: https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images
+  - group: 📖 公式ドキュメント
+    label: Actions storage pricing (cache and custom images)
+    url: https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing
   - group: 💰 課金
     label: Set up budgets and alerts
     url: https://docs.github.com/en/billing/how-tos/set-up-budgets
@@ -280,7 +283,7 @@ push → **Actions のログと PR チェック**。lockfile または完全な 
 - **更新をレビュー:** Dependabot が <a class="retro-link" href="https://github.com/theomonfort/theomonfort/blob/main/.github/dependabot.yml" target="_blank" rel="noopener noreferrer">action の更新 ↗</a>と lockfile の変更を、同じプルリクエストで提案する。
 - **導入を必須化:** 管理者は、選択した workflow が lockfile を使うまで<a class="retro-link" href="https://github.com/organizations/theomonfort-org/settings/actions/rules" target="_blank" rel="noopener noreferrer">実行をブロック ↗</a>できる。
 
-## Cache か Snapshot か <a class="h2-doc" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
+## Cache か Snapshot か <a class="h2-doc" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-actions-cache-snapshot" class="demo-toggle" /><label class="h2-demo h2-info" for="info-actions-cache-snapshot">&#9432; INFO</label>
 
 <div class="demo-panel is-info">
 <label class="demo-scrim" for="info-actions-cache-snapshot" aria-label="Cache と Snapshot の詳細を閉じる"></label>
@@ -289,9 +292,9 @@ push → **Actions のログと PR チェック**。lockfile または完全な 
 <div class="info-body">
 <p>USD、2026-12-11 時点。どちらも Artifact や Packages とは別枠。</p>
 <ul class="info-list">
-<li><b>Cache:</b> <code>actions/cache</code>、または <code>cache:</code> を指定した <code>setup-node</code> / <code>setup-python</code>。全プランで repo ごとに 10 GB。7 日未使用で削除。上限に達すると最も古く使われたものから削除。管理者は上限を引き上げ可能で、10 GB 超過分は $0.07/GB-month（1 時間ごとのピーク）。</li>
-<li><b>カスタムイメージ:</b> <code>snapshot:</code> を書いたジョブをイメージ生成用 runner で実行し、成功するたびに新しい<a class="retro-link" href="https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">イメージバージョン ↗</a>を作成。Larger runners はそこから起動。<code>copilot-setup-steps.yml</code> でも使える。</li>
-<li><b>イメージのストレージ:</b> Team 75 GB、Enterprise Cloud 150 GB。Free / Pro は対象外。超過は $0.07/GB-month で、保持中の全イメージバージョンの GB 時間で計測。実行のたびにバージョンが増えるため、古いバージョンを削除する保持ポリシーでコストを抑える。</li>
+<li><b>Cache:</b> <a class="retro-link" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank" rel="noopener noreferrer"><code>actions/cache</code> ↗</a>、または <code>cache:</code> を指定した <code>setup-node</code> / <code>setup-python</code>。全プランで repo ごとに 10 GB。7 日未使用で削除。上限に達すると最も古く使われたものから削除。管理者は上限を引き上げ可能で、10 GB 超過分は <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#storage-pricing" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a>（1 時間ごとのピーク）。</li>
+<li><b>カスタムイメージ:</b> <code>snapshot:</code> を書いたジョブをイメージ生成用 runner で実行し、成功するたびに新しい<a class="retro-link" href="https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images" target="_blank" rel="noopener noreferrer">イメージバージョン ↗</a>を作成。Larger runners はそこから起動。<code>copilot-setup-steps.yml</code> でも使える。</li>
+<li><b>イメージのストレージ:</b> Team 75 GB、Enterprise Cloud 150 GB。Free / Pro は対象外。超過は <a class="retro-link" href="https://docs.github.com/en/billing/concepts/product-billing/github-actions#custom-image-storage" target="_blank" rel="noopener noreferrer">$0.07/GB-month ↗</a> で、保持中の全イメージバージョンの GB 時間で計測。実行のたびにバージョンが増えるため、古いバージョンを削除する保持ポリシーでコストを抑える。</li>
 </ul>
 </div>
 </div>
