@@ -117,7 +117,7 @@ related: ['github-copilot']
 </div>
 <div class="fusion-metrics" aria-label="ベンチマーク結果">
 <div class="fusion-metric"><strong>#1 <small>（17 エージェント中）</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max：60（Artificial Analysis、2026-12-04）</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%、2 位に 5.4pt 差。Opus 5.5 Max の半額未満（2026-12-04 時点）</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%、Opus 5.5 Max を 5.4 ポイント上回る（2026-12-04 時点）</span></div>
 <div class="fusion-metric"><strong>55%</strong><span>タスクあたりの時間短縮（v2.1）</span><span class="fusion-micro">30 分 vs 66 分（Claude Code + Opus 5.5 Max）</span></div>
 <div class="fusion-metric"><strong>67%</strong><span>タスクあたりの API コスト削減（v2.1）</span><span class="fusion-micro">$4.13 vs $12.61（Claude Code + Opus 5.5 Max）</span></div>
 </div>
