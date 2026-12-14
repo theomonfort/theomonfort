@@ -11,7 +11,6 @@ const copy = locale === 'ja'
   ? {
       title: 'Changelog | AI 駆動開発 QUEST',
       description: '気になった GitHub の更新をピックアップ。押さえておきたいポイントと、現場で役立つ補足を日本語で。',
-      eyebrow: '気になる更新、覚えておきたいこと。',
       order: '新しい順',
       count: '件のピックアップ',
       allCategories: 'すべて',
@@ -36,7 +35,6 @@ const copy = locale === 'ja'
   : {
       title: 'Changelog | AI-Driven Development Quest',
       description: 'A handpicked shortlist of GitHub updates, with key takeaways and practical context.',
-      eyebrow: 'Not every update. Just the ones worth remembering.',
       order: 'Newest first',
       count: 'curated updates',
       allCategories: 'All',
@@ -84,7 +82,6 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
           <span class="telemetry-dot" aria-hidden="true"></span>
           <span>TELEMETRY // CHANGELOG</span>
         </span>
-        <p class="eyebrow-copy">{copy.eyebrow}</p>
       </div>
       <h1 class="changelog-title font-display">CHANGELOG</h1>
       <p class="intro">{copy.description}</p>
@@ -473,12 +470,6 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     border-radius: 999px;
     background: var(--c-gb-green);
     box-shadow: 0 0 8px rgb(var(--rgb-gb-green) / 0.65);
-  }
-  .eyebrow-copy {
-    margin: 0;
-    color: var(--c-crt-amber);
-    font-size: 0.875rem;
-    font-weight: 500;
   }
   .changelog-title {
     margin: 0;
@@ -1020,9 +1011,6 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
   }
   :global(html[data-theme='retro']) .telemetry-dot {
     border-radius: 0;
-  }
-  :global(html[data-theme='retro']) .eyebrow-copy {
-    font-family: 'DotGothic16', monospace;
   }
   :global(html[data-theme='retro']) .changelog-title {
     font-family: 'Press Start 2P', monospace;
