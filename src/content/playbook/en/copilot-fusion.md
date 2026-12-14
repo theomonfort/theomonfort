@@ -117,7 +117,7 @@ related: ['github-copilot']
 </div>
 <div class="fusion-metrics" aria-label="Benchmark results">
 <div class="fusion-metric"><strong>#1 <small>of 17 agents</small></strong><span>Coding Agent Index v2.1</span><span class="fusion-micro">Fusion Max: 60 (Artificial Analysis, Dec 4, 2026).</span></div>
-<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%, +5.4 pts vs #2; &lt;½ the cost of Opus 5.5 Max (Dec 4, 2026).</span></div>
+<div class="fusion-metric"><strong>#1</strong><span>Terminal-Bench 4.1</span><span class="fusion-micro">71.2%, +5.4 pts vs Opus 5.5 Max (Dec 4, 2026).</span></div>
 <div class="fusion-metric"><strong>55%</strong><span>Less time per task (v2.1)</span><span class="fusion-micro">30 vs 66 min (Claude Code + Opus 5.5 Max).</span></div>
 <div class="fusion-metric"><strong>67%</strong><span>Lower API cost per task (v2.1)</span><span class="fusion-micro">$4.13 vs $12.61 (Claude Code + Opus 5.5 Max).</span></div>
 </div>
