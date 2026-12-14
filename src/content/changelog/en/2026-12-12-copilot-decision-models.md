@@ -14,7 +14,7 @@ demo:
 
 ### What does it do?
 
-It is not a chat model like Sol or Astra. You give it context and **questions with fixed answers** (yes/no, pick one, score), and it returns **only the answer and its probabilities**. No prose, no tool calls, so it is fast and light.
+Dedicated decision models, **`gpt-6-luna-decisions`** (the default on our account) and **`microsoft-decision-1-1`**, answer **questions with fixed answers** (yes/no, pick one, score) about a given context. They return **only the answer and its probabilities**, in a single fast pass.
 
 ### Use cases
 
