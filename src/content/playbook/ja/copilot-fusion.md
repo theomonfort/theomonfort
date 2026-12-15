@@ -13,7 +13,7 @@ related: ['github-copilot']
 
 <div class="cfx-slide cfx-selection" data-source-slide="2">
 <div class="cfx-selection-grid" role="list" aria-label="モデル選択の3つの観点">
-<div class="cfx-selection-card" role="listitem"><p>直感または<br />スタンダードモデル</p></div>
+<div class="cfx-selection-card" role="listitem"><p>直感または<br />デフォルトモデル</p></div>
 <div class="cfx-selection-card" role="listitem"><p>評価</p></div>
 <div class="cfx-selection-card" role="listitem"><p>モデルプロバイダーカード</p></div>
 </div>

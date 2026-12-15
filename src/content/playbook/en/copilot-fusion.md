@@ -13,7 +13,7 @@ related: ['github-copilot']
 
 <div class="cfx-slide cfx-selection" data-source-slide="2">
 <div class="cfx-selection-grid" role="list" aria-label="Three model selection lenses">
-<div class="cfx-selection-card" role="listitem"><p>Intuition or<br />Standard Model</p></div>
+<div class="cfx-selection-card" role="listitem"><p>Intuition or<br />Default Model</p></div>
 <div class="cfx-selection-card" role="listitem"><p>Evaluation</p></div>
 <div class="cfx-selection-card" role="listitem"><p>Model Provider Card</p></div>
 </div>
