@@ -27,3 +27,5 @@ Dedicated decision models, **`gpt-6-luna-decisions`** (the default on our accoun
 - **Public preview** on all Copilot plans. Built for scripts and workflows through Copilot CLI (`copilot -p --decision`) and the Copilot SDK. It **does not appear in model pickers**.
 - The CLI needs the feature flag `COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API`.
 - No dedicated pricing is published as of 2026-12-14.
+
+[Microsoft Decision 1 model in Foundry](https://commandline.microsoft.com/microsoft-decision-1-model-foundry/)
