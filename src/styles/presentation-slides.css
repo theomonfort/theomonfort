@@ -98,6 +98,45 @@ body.present-mode .playbook-detail:is([data-playbook-slug="collaboration-tools"]
   line-height: 1.35;
 }
 
+.harness-previews .harness-preview {
+  display: none;
+}
+
+.prose-akq h2:has(#preview-harness-map:checked) + .harness-previews .harness-activity,
+.prose-akq h2:has(#preview-harness-workflows:checked) + .harness-previews .harness-workflows,
+.prose-akq h2:has(#demo-harness-prompt:checked) + .harness-previews .harness-prompt {
+  display: block;
+}
+
+.prose-akq h2:has(.demo-toggle:checked):has(+ .harness-previews) .demo-toggle:not(:checked),
+.prose-akq h2:has(.demo-toggle:checked):has(+ .harness-previews) .demo-toggle:not(:checked) + .h2-demo {
+  visibility: hidden;
+}
+
+.prose-akq .demo-panel .harness-screenshot .demo-window {
+  width: min(94vw, 105svh, 1374px);
+}
+
+.prose-akq .harness-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.harness-prompt textarea {
+  display: block;
+  width: 100%;
+  max-height: 56svh;
+  padding: 0.75rem;
+  resize: none;
+  user-select: text;
+  color: var(--c-fg-body);
+  background: var(--c-shadow-ink);
+  border: 1px solid rgb(var(--rgb-neon-cyan) / 0.45);
+  border-radius: 3px;
+  font: 400 1rem / 1.5 var(--font-prose);
+}
+
 body.present-mode [data-playbook-slug="harness-engineering"] .prose-akq > table {
   table-layout: fixed;
 }

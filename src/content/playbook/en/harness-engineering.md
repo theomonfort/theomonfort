@@ -292,7 +292,44 @@ Some formats are shared across tools. Path-specific rules and custom agents have
   </svg>
 </div>
 
-## Harness Map: study your harness <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+## Harness Map: study your harness <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="preview-harness-map" class="demo-toggle" /><label class="h2-demo h2-info" for="preview-harness-map">Activity screenshot</label> <input type="checkbox" id="preview-harness-workflows" class="demo-toggle" /><label class="h2-demo h2-info" for="preview-harness-workflows">Workflows screenshot</label> <input type="checkbox" id="demo-harness-prompt" class="demo-toggle" /><label class="h2-demo" for="demo-harness-prompt">&#9658; DEMO</label>
+
+<div class="demo-panel is-info harness-previews">
+<div class="harness-preview harness-screenshot harness-activity">
+<label class="demo-scrim" for="preview-harness-map" aria-label="Close screenshot"></label>
+<div class="demo-window" role="group" aria-label="Harness Map screenshot">
+<div class="demo-head"><span class="demo-tag">HARNESS MAP / ACTIVITY</span><label class="demo-close" for="preview-harness-map" aria-label="Close screenshot">&#10005;</label></div>
+<img src="/theomonfort/playbook/img/harness-map-activity.png" width="1372" height="987" loading="lazy" alt="Harness Map Activity tab showing the agents, instructions, skills, MCP servers, and extensions used in a live Copilot session." />
+</div>
+</div>
+<div class="harness-preview harness-screenshot harness-workflows">
+<label class="demo-scrim" for="preview-harness-workflows" aria-label="Close screenshot"></label>
+<div class="demo-window" role="group" aria-label="Agentic Workflows screenshot">
+<div class="demo-head"><span class="demo-tag">HARNESS MAP / AGENTIC WORKFLOWS</span><label class="demo-close" for="preview-harness-workflows" aria-label="Close screenshot">&#10005;</label></div>
+<img src="/theomonfort/playbook/img/harness-map-workflows.png" width="1317" height="925" loading="lazy" alt="Agentic Workflows tab for github/gh-aw, showing each workflow's latest run status and attributed merged pull requests." />
+</div>
+</div>
+<div class="harness-preview harness-prompt">
+<label class="demo-scrim" for="demo-harness-prompt" aria-label="Close demo prompt"></label>
+<div class="demo-window" role="group" aria-label="Harness Map demo prompt">
+<div class="demo-head"><span class="demo-tag">DEMO / HARNESS MAP</span><label class="demo-close" for="demo-harness-prompt" aria-label="Close demo prompt">&#10005;</label></div>
+<div class="info-body">
+<p>Open Harness Map’s Activity view, then copy this prompt into a Copilot session in a worktree of <a class="retro-link" href="https://github.com/theomonfort/theomonfort" target="_blank" rel="noopener noreferrer">theomonfort/theomonfort ↗</a>.</p>
+<textarea readonly rows="12" lang="en" aria-label="Demo prompt" spellcheck="false">Harness Map demo: I want to see the Activity tab come to life with multiple agents, skills, and MCP servers. Work in this worktree. Do not commit, push, or create a PR or issue.&#10;&#10;Goal: Create a playbook entry introducing Harness Map as slides in Japanese and English (src/content/playbook/ja/harness-map.md and src/content/playbook/en/harness-map.md).&#10;&#10;0. Before doing anything else, call the skill tool with md-slides-creator. Write the slides yourself in the main session; do not delegate that part.
+1. Launch three agents in parallel:
+   - Have an explore agent read src/content/playbook/ja/harness-engineering.md (including the Harness Map slide) and agent-skills.md, and summarize how their slides are structured.
+   - Have an explore agent list the skills (.github/skills) and instructions (.github/instructions) in this repository.
+   - Have a research agent read the README of &lt;copilot-ref kind="repo" target-id="https://github.com/theomonfort/harness-map" label="theomonfort/harness-map" /&gt; and summarize what each tab shows (Harness, Activity, Agentic Workflows).
+2. Outline the deck in no more than six slides, covering the title, problem, three tabs, demo, and links. Ask a rubber-duck agent to critique the outline.
+3. Write both files following the md-slides-creator skill exactly (frontmatter, one slide per H2, retro visual blocks). Add a link to the new entry in harness-engineering.md.
+4. Ask a general-purpose agent to load the frontend-design skill, review the visual blocks, and suggest up to three improvements. Apply the straightforward ones.
+5. Run `pnpm dev`. Using the Playwright MCP server (not browser-use), open /theomonfort/playbook/harness-map and /theomonfort/en/playbook/harness-map on the reported port. Enter presentation mode, capture two slides, and check for console errors.
+6. Ask a code-review agent to review the diff. Fix only significant issues.
+7. Stop the dev server, close the Playwright browser, and finish with a summary of no more than five lines with the screenshots.</textarea>
+</div>
+</div>
+</div>
+</div>
 
 <strong>Harness Map</strong> is a Copilot app canvas extension that maps a repository's harness: what is configured, and what Copilot actually used. <a class="retro-link" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">theomonfort/harness-map ↗</a>
 
@@ -307,5 +344,3 @@ Some formats are shared across tools. Path-specific rules and custom agents have
 git clone https://github.com/theomonfort/harness-map.git \
   ~/.copilot/extensions/harness-map
 ```
-
-Reload extensions, then ask Copilot to "Open Harness Map."
