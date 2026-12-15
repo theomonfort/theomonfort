@@ -292,7 +292,44 @@ while True:
   </svg>
 </div>
 
-## Harness Map：自分のハーネスを調べる <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+## Harness Map：自分のハーネスを調べる <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="preview-harness-map" class="demo-toggle" /><label class="h2-demo h2-info" for="preview-harness-map">Activity の画像</label> <input type="checkbox" id="preview-harness-workflows" class="demo-toggle" /><label class="h2-demo h2-info" for="preview-harness-workflows">Workflows の画像</label> <input type="checkbox" id="demo-harness-prompt" class="demo-toggle" /><label class="h2-demo" for="demo-harness-prompt">&#9658; DEMO</label>
+
+<div class="demo-panel is-info harness-previews">
+<div class="harness-preview harness-screenshot harness-activity">
+<label class="demo-scrim" for="preview-harness-map" aria-label="画像を閉じる"></label>
+<div class="demo-window" role="group" aria-label="Harness Map のスクリーンショット">
+<div class="demo-head"><span class="demo-tag">HARNESS MAP / ACTIVITY</span><label class="demo-close" for="preview-harness-map" aria-label="画像を閉じる">&#10005;</label></div>
+<img src="/theomonfort/playbook/img/harness-map-activity.png" width="1372" height="987" loading="lazy" alt="Harness Map の Activity タブ。Copilot のライブセッションで使われたエージェント、指示、スキル、MCP サーバー、拡張機能を表示。" />
+</div>
+</div>
+<div class="harness-preview harness-screenshot harness-workflows">
+<label class="demo-scrim" for="preview-harness-workflows" aria-label="画像を閉じる"></label>
+<div class="demo-window" role="group" aria-label="Agentic Workflows のスクリーンショット">
+<div class="demo-head"><span class="demo-tag">HARNESS MAP / AGENTIC WORKFLOWS</span><label class="demo-close" for="preview-harness-workflows" aria-label="画像を閉じる">&#10005;</label></div>
+<img src="/theomonfort/playbook/img/harness-map-workflows.png" width="1317" height="925" loading="lazy" alt="github/gh-aw の Agentic Workflows タブ。各ワークフローの最新実行結果と、そのワークフローに紐づくマージ済み PR 数を表示。" />
+</div>
+</div>
+<div class="harness-preview harness-prompt">
+<label class="demo-scrim" for="demo-harness-prompt" aria-label="デモ用プロンプトを閉じる"></label>
+<div class="demo-window" role="group" aria-label="Harness Map のデモ用プロンプト">
+<div class="demo-head"><span class="demo-tag">DEMO / HARNESS MAP</span><label class="demo-close" for="demo-harness-prompt" aria-label="デモ用プロンプトを閉じる">&#10005;</label></div>
+<div class="info-body">
+<p>Harness Map の Activity を開き、<a class="retro-link" href="https://github.com/theomonfort/theomonfort" target="_blank" rel="noopener noreferrer">theomonfort/theomonfort ↗</a> のワークツリーで、このプロンプトを Copilot セッションに貼り付けます。</p>
+<textarea readonly rows="12" lang="ja" aria-label="デモ用プロンプト" spellcheck="false">Harness Map のデモ：複数のエージェント、スキル、MCP サーバーが動いている様子を Activity タブで見たいです。このワークツリーで作業してください。コミット、プッシュ、PR や Issue の作成はしないでください。&#10;&#10;目的：Harness Map を紹介するプレイブックのスライドを日本語と英語で作成してください（src/content/playbook/ja/harness-map.md と src/content/playbook/en/harness-map.md）。&#10;&#10;0. まず skill ツールで md-slides-creator を読み込んでください。スライドはメインセッションで自分で執筆し、他のエージェントには委任しないでください。
+1. 3 つのエージェントを並行して起動してください。
+   - explore エージェントに src/content/playbook/ja/harness-engineering.md（Harness Map のスライドを含む）と agent-skills.md を読ませ、スライドの構成をまとめさせてください。
+   - 別の explore エージェントに、このリポジトリのスキル（.github/skills）と指示（.github/instructions）を一覧にさせてください。
+   - research エージェントに &lt;copilot-ref kind="repo" target-id="https://github.com/theomonfort/harness-map" label="theomonfort/harness-map" /&gt; の README を読ませ、各タブ（Harness、Activity、Agentic Workflows）に何が表示されるかをまとめさせてください。
+2. 表紙、課題、3 つのタブ、デモ、リンクを最大 6 枚にまとめる構成案を作り、rubber-duck エージェントにレビューを依頼してください。
+3. md-slides-creator の指示どおりに 2 つのファイルを書いてください（フロントマター、H2 ごとに 1 枚、レトロ調のビジュアルブロック）。harness-engineering.md に新しいエントリへのリンクを追加してください。
+4. general-purpose エージェントに frontend-design スキルを読み込ませ、ビジュアルブロックをレビューして改善案を最大 3 つ出してもらってください。簡単に反映できるものを適用してください。
+5. `pnpm dev` を実行してください。Playwright MCP サーバー（browser-use ではなく）を使い、表示されたポートで /theomonfort/playbook/harness-map と /theomonfort/en/playbook/harness-map を開いてください。プレゼンモードに切り替え、スライド 2 枚のスクリーンショットを撮り、コンソールにエラーがないことを確認してください。
+6. code-review エージェントに差分のレビューを依頼してください。重要な問題だけを修正してください。
+7. 開発サーバーを停止し、Playwright のブラウザーを閉じてください。最後に、スクリーンショットを添えて 5 行以内で結果をまとめてください。</textarea>
+</div>
+</div>
+</div>
+</div>
 
 <strong>Harness Map</strong> は、リポジトリのハーネスを可視化する Copilot app の canvas 拡張。何が置かれていて、Copilot が実際に何を使ったかが一目でわかる。<a class="retro-link" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">theomonfort/harness-map ↗</a>
 
@@ -307,5 +344,3 @@ while True:
 git clone https://github.com/theomonfort/harness-map.git \
   ~/.copilot/extensions/harness-map
 ```
-
-拡張を再読み込みし、Copilot に「Open Harness Map」と頼むだけ。
