@@ -11,7 +11,7 @@ source: "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-e
 
 - **Adaptive effort (public preview)**: Copilot selects Lite, Balanced, or Max based on the PR's complexity and risk, and reports the level used. Select Adaptive for a PR or as a default in personal, repository, organization, or enterprise settings. Balanced remains the default, and Adaptive cannot exceed the configured maximum effort level.
 - **Cross-repository context (public preview)**: when reviewing public repositories, Copilot can read related public repositories to find dependent code, documentation, custom instructions, and skills.
-- **Secret detection (public preview)**: reviews can flag exposed credentials using both known-format detectors and AI/ML detection. Enable it under repository or organization Settings → Copilot → Code review.
+- **Secret detection (public preview)**: reviews can flag exposed credentials using both known-format detectors and AI/ML detection. Enable it under repository or organization Settings → Copilot → Code review. [Example repository settings](https://github.com/irl-odyssey/webapp/settings/copilot/code_review) (requires access to the repository settings).
 - **Repository insights**: see how Copilot review feedback is addressed in a repository under Insights → Repository insights.
 - **Azure Repos (generally available)**: request Copilot reviews manually or through branch policies, use custom instructions and skills, and track usage billed in GitHub AI credits to the linked Azure subscription.
 

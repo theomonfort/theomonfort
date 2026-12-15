@@ -11,7 +11,7 @@ source: "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-e
 
 - **Adaptive（パブリックプレビュー）**：PR の複雑さとリスクに応じて Lite、Balanced、Max を選択し、使用したレビューの深さを表示します。PR ごと、または個人、リポジトリ、Organization、Enterprise の既定値として選択できます。既定は引き続き Balanced で、Adaptive は設定された最大の深さを超えません。
 - **リポジトリをまたぐコンテキスト（パブリックプレビュー）**：公開リポジトリのレビュー時に、関連する公開リポジトリを読み取り、依存するコード、ドキュメント、カスタム指示、スキルを参照できます。
-- **シークレット検出（パブリックプレビュー）**：既知の形式の検出と AI / ML により、漏えいした認証情報をレビューで指摘します。リポジトリまたは Organization の Settings → Copilot → Code review で有効にします。
+- **シークレット検出（パブリックプレビュー）**：既知の形式の検出と AI / ML により、漏えいした認証情報をレビューで指摘します。リポジトリまたは Organization の Settings → Copilot → Code review で有効にします。[リポジトリ設定の例](https://github.com/irl-odyssey/webapp/settings/copilot/code_review)（リポジトリ設定へのアクセス権が必要です）。
 - **Repository insights**：リポジトリの Insights → Repository insights で、Copilot のレビュー指摘がどのように対応されたかを確認できます。
 - **Azure Repos（一般提供）**：手動またはブランチポリシーで Copilot のレビューを依頼し、カスタム指示やスキルを使えます。利用量は、連携した Azure サブスクリプションに GitHub AI クレジットで請求されます。
 
