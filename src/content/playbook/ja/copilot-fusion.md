@@ -9,11 +9,29 @@ category: introduction
 related: ['github-copilot']
 ---
 
+## 一言で <a class="h2-doc" href="https://docs.github.com/ja/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="notes-fusion-intro" class="demo-toggle" /><label class="h2-demo h2-info" for="notes-fusion-intro">&#9432; NOTES</label>
+
+<div class="demo-panel is-info">
+<label class="demo-scrim" for="notes-fusion-intro" aria-label="発表者ノートを閉じる"></label>
+<div class="demo-window" role="group" aria-label="発表者ノート">
+<div class="demo-head"><span class="demo-tag">NOTES</span><span class="demo-name">発表者ノート</span><label class="demo-close" for="notes-fusion-intro" aria-label="閉じる">&#10005;</label></div>
+<div class="info-body">
+<p>GitHub Copilot Fusion について、すでに耳にしたことがある方や、試したことがある方もいるかもしれません。</p>
+<p>今日は、Copilot Fusion とは何か、裏側で何が動いていて、どう機能するのかをお話しします。</p>
+<p>GitHub Copilot Fusion は、モデルピッカーやベンチマークでは他のモデルと並んで表示されますが、実は単一の LLM ではなく、複数のモデルを組み合わせて動かす仕組みです。タスクに応じて、さまざまなプロバイダーのモデルから適したものを選び、必要に応じて下書き、レビュー、修正などの工程を組み合わせたワークフローを実行時に組み立てます。</p>
+</div>
+</div>
+</div>
+
+<div class="hero-quote">
+<p><strong>Copilot Fusion</strong> は単一のモデルではなく、タスクに合ったモデルを選び、必要に応じて組み合わせる仕組みです。</p>
+</div>
+
 ## 適切なモデルの選び方
 
 <div class="cfx-slide cfx-selection" data-source-slide="2">
 <div class="cfx-selection-grid" role="list" aria-label="モデル選択の3つの観点">
-<div class="cfx-selection-card" role="listitem"><p>直感または<br />スタンダードモデル</p></div>
+<div class="cfx-selection-card" role="listitem"><p>直感または<br />デフォルトモデル</p></div>
 <div class="cfx-selection-card" role="listitem"><p>評価</p></div>
 <div class="cfx-selection-card" role="listitem"><p>モデルプロバイダーカード</p></div>
 </div>

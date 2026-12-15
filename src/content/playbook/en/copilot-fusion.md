@@ -9,11 +9,29 @@ category: introduction
 related: ['github-copilot']
 ---
 
+## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="notes-fusion-intro" class="demo-toggle" /><label class="h2-demo h2-info" for="notes-fusion-intro">&#9432; NOTES</label>
+
+<div class="demo-panel is-info">
+<label class="demo-scrim" for="notes-fusion-intro" aria-label="Close speaker notes"></label>
+<div class="demo-window" role="group" aria-label="Speaker notes">
+<div class="demo-head"><span class="demo-tag">NOTES</span><span class="demo-name">Speaker notes</span><label class="demo-close" for="notes-fusion-intro" aria-label="Close">&#10005;</label></div>
+<div class="info-body">
+<p>Some of you may have already heard about GitHub Copilot Fusion or tried it yourselves.</p>
+<p>Today, I'll talk about what Copilot Fusion is, what's running behind the scenes, and how it works.</p>
+<p>GitHub Copilot Fusion appears alongside other models in the model picker and on benchmarks, but it isn't a single LLM. It's a system that orchestrates multiple models. It picks models from different providers based on the task and builds a workflow at runtime, combining steps like drafting, reviewing, and revising as needed.</p>
+</div>
+</div>
+</div>
+
+<div class="hero-quote">
+<p><strong>Copilot Fusion</strong> isn't a single model. It selects the right models for the task and combines them when needed.</p>
+</div>
+
 ## How to choose the right model
 
 <div class="cfx-slide cfx-selection" data-source-slide="2">
 <div class="cfx-selection-grid" role="list" aria-label="Three model selection lenses">
-<div class="cfx-selection-card" role="listitem"><p>Intuition or<br />Standard Model</p></div>
+<div class="cfx-selection-card" role="listitem"><p>Intuition or<br />Default Model</p></div>
 <div class="cfx-selection-card" role="listitem"><p>Evaluation</p></div>
 <div class="cfx-selection-card" role="listitem"><p>Model Provider Card</p></div>
 </div>
