@@ -29,6 +29,9 @@ links:
   - group: 🛡️ Harness examples
     label: Copilot Panorama — complete Copilot architecture
     url: https://gh.io/copilot-panorama
+  - group: 🛡️ Harness examples
+    label: Harness Map — study your harness
+    url: https://github.com/theomonfort/harness-map
   - group: 🧩 Spec-driven
     label: GitHub Spec Kit — spec-driven development
     url: https://github.com/github/spec-kit
@@ -288,3 +291,21 @@ Some formats are shared across tools. Path-specific rules and custom agents have
     <text x="920" y="529" text-anchor="end" font-family="'IBM Plex Mono', 'IBM Plex Sans JP', monospace" font-size="11.5" letter-spacing="1" fill="var(--c-gb-green)">LOCAL</text>
   </svg>
 </div>
+
+## Harness Map: study your harness <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<strong>Harness Map</strong> is a Copilot app canvas extension that maps a repository's harness: what is configured, and what Copilot actually used. <a class="retro-link" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">theomonfort/harness-map ↗</a>
+
+| Tab | What you learn |
+| --- | --- |
+| 🗺️ Harness map | Agents, instructions, skills, MCP, hooks. Also covers Claude Code, Codex, Cursor, and more |
+| 📊 Usage | Which instructions, skills, and MCP servers this session actually used |
+| 🔀 Copilot Fusion | Model routing decisions and live progress |
+| ⚙️ Agentic Workflows | Latest run of each workflow and how many merged PRs it produced |
+
+```sh
+git clone https://github.com/theomonfort/harness-map.git \
+  ~/.copilot/extensions/harness-map
+```
+
+Reload extensions, then ask Copilot to "Open Harness Map."
