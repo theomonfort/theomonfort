@@ -29,6 +29,9 @@ links:
   - group: 🛡️ Harness examples
     label: Copilot Panorama — complete Copilot architecture
     url: https://gh.io/copilot-panorama
+  - group: 🛡️ Harness examples
+    label: Harness Map — study your harness
+    url: https://github.com/theomonfort/harness-map
   - group: 🧩 Spec-driven
     label: GitHub Spec Kit — spec-driven development
     url: https://github.com/github/spec-kit
@@ -288,3 +291,21 @@ while True:
     <text x="920" y="529" text-anchor="end" font-family="'IBM Plex Mono', 'IBM Plex Sans JP', monospace" font-size="11.5" letter-spacing="1" fill="var(--c-gb-green)">LOCAL</text>
   </svg>
 </div>
+
+## Harness Map：自分のハーネスを調べる <a class="h2-doc" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<strong>Harness Map</strong> は、リポジトリのハーネスを可視化する Copilot app の canvas 拡張。何が置かれていて、Copilot が実際に何を使ったかが一目でわかる。<a class="retro-link" href="https://github.com/theomonfort/harness-map" target="_blank" rel="noopener noreferrer">theomonfort/harness-map ↗</a>
+
+| タブ | わかること |
+| --- | --- |
+| 🗺️ Harness map | agents、instructions、skills、MCP、hooks を一覧。Copilot / Claude Code / Codex / Cursor なども対象 |
+| 📊 Usage | セッション中に実際に読まれた instructions や呼ばれた skills、MCP |
+| 🔀 Copilot Fusion | モデルのルーティング判断と進捗 |
+| ⚙️ Agentic Workflows | 各 workflow の最新 run と、マージされた PR の数 |
+
+```sh
+git clone https://github.com/theomonfort/harness-map.git \
+  ~/.copilot/extensions/harness-map
+```
+
+拡張を再読み込みし、Copilot に「Open Harness Map」と頼むだけ。
