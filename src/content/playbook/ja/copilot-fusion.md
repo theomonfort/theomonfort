@@ -249,17 +249,17 @@ related: ['github-copilot']
 <div class="cfx-slide cfx-workflows" data-source-slide="12">
 <svg class="cfx-workflow-diagram" viewBox="0 0 1120 500" role="img" aria-labelledby="cfx-ja-12-title cfx-ja-12-desc">
 <title id="cfx-ja-12-title">3つのワークフローオーケストレーションパターン</title>
-<desc id="cfx-ja-12-desc">すべてのワークフローでリクエストを受けてモデルを選択する。シングルは1つのモデルが回答する。カスケードは効率的なモデルの初回回答を判定し、承認するか、より強力なモデルに引き継ぐ。批評ではメインモデルが下書きを作成し、複数の独立したモデルが編集せずにレビューする。そのフィードバックを元のメインモデルが読み、修正版の回答を作成する。</desc>
+<desc id="cfx-ja-12-desc">すべてのワークフローでリクエストを受けてモデルを選択する。Single は1つのモデルが回答する。Cascade は効率的なモデルの初回回答を判定し、承認するか、より強力なモデルに引き継ぐ。Critique ではメインモデルが下書きを作成し、複数の独立したモデルが編集せずにレビューする。そのフィードバックを元のメインモデルが読み、修正版の回答を作成する。</desc>
 <defs><marker id="cfx-ja-12-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" class="cfx-arrowhead"/></marker></defs>
 <path class="cfx-lane-divider" d="M0 112H1120M0 302H1120"/>
-<text class="cfx-lane-name cfx-green" x="0" y="44">シングル</text>
+<text class="cfx-lane-name cfx-green" x="0" y="44">Single</text>
 <text class="cfx-lane-desc" x="0" y="80"><tspan x="0" dy="0">多くのリクエスト</tspan></text>
 <g class="cfx-node cfx-grey"><rect x="180" y="28" width="112" height="64"/><text x="236" y="67">依頼</text></g>
 <g class="cfx-node cfx-purple"><rect x="320" y="28" width="130" height="64"/><text x="385" y="54">振り分け</text><text class="cfx-small" x="385" y="79">モデルを選択</text></g>
 <g class="cfx-node cfx-grey"><rect x="480" y="28" width="170" height="64"/><text x="565" y="54">タスクを解く</text><text class="cfx-small" x="565" y="79">1つのモデル</text></g>
 <g class="cfx-node cfx-green"><rect x="890" y="28" width="210" height="64"/><text x="995" y="67">回答</text></g>
 <g class="cfx-wire" marker-end="url(#cfx-ja-12-arrow)"><path d="M292 60H312"/><path d="M450 60H472"/><path d="M650 60H882"/></g>
-<text class="cfx-lane-name cfx-orange" x="0" y="180">カスケード</text>
+<text class="cfx-lane-name cfx-orange" x="0" y="180">Cascade</text>
 <text class="cfx-lane-desc" x="0" y="214"><tspan x="0" dy="0">品質を判定し、</tspan><tspan x="0" dy="25">必要なら引き継ぐ</tspan></text>
 <g class="cfx-node cfx-grey"><rect x="180" y="178" width="112" height="64"/><text x="236" y="217">依頼</text></g>
 <g class="cfx-node cfx-purple"><rect x="320" y="178" width="130" height="64"/><text x="385" y="204">振り分け</text><text class="cfx-small" x="385" y="229">複数モデル</text></g>
@@ -272,7 +272,7 @@ related: ['github-copilot']
 <path class="cfx-wire cfx-orange cfx-wire-strong" d="M730 250V266H882" marker-end="url(#cfx-ja-12-arrow)"/>
 <text class="cfx-branch cfx-orange" x="803" y="290" text-anchor="middle">エスカレート</text>
 <g class="cfx-node cfx-grey"><rect x="890" y="204" width="210" height="84"/><text class="cfx-small" x="995" y="231">より強力なモデル</text><text x="995" y="271">回答</text></g>
-<text class="cfx-lane-name cfx-purple" x="0" y="382">批評</text>
+<text class="cfx-lane-name cfx-purple" x="0" y="382">Critique</text>
 <text class="cfx-lane-desc" x="0" y="416"><tspan x="0" dy="0">異なる視点で</tspan><tspan x="0" dy="25">盲点を見つける</tspan></text>
 <g class="cfx-node cfx-grey"><rect x="180" y="374" width="112" height="72"/><text x="236" y="418">依頼</text></g>
 <g class="cfx-node cfx-purple"><rect x="320" y="374" width="130" height="72"/><text x="385" y="402">振り分け</text><text class="cfx-small" x="385" y="429">複数モデル</text></g>
@@ -291,7 +291,7 @@ related: ['github-copilot']
 
 <table class="cfx-options" aria-label="労力レベルごとに利用できるワークフロー">
 <thead>
-<tr><th scope="col">労力レベル</th><th scope="col">シングル</th><th scope="col">カスケード</th><th scope="col">批評</th></tr>
+<tr><th scope="col">労力レベル</th><th scope="col">Single</th><th scope="col">Cascade</th><th scope="col">Critique</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -318,6 +318,6 @@ related: ['github-copilot']
 ## Copilot Fusion のデモ
 
 <div class="cfx-slide cfx-demo">
-<iframe src="/theomonfort/media/copilot-fusion-ja.html?embed=1" title="Copilot Fusion のインタラクティブデモ（シングル、カスケード、クリティーク。日本語）" lang="ja" sandbox="allow-scripts" allow="fullscreen *" allowfullscreen loading="lazy"></iframe>
+<iframe src="/theomonfort/media/copilot-fusion-ja.html?embed=1" title="Copilot Fusion のインタラクティブデモ（Single、Cascade、Critique。日本語）" lang="ja" sandbox="allow-scripts" allow="fullscreen *" allowfullscreen loading="lazy"></iframe>
 <a class="retro-link cfx-demo-link" href="/theomonfort/media/copilot-fusion-ja.html" target="_blank" rel="noopener noreferrer">デモを開く ↗</a>
 </div>

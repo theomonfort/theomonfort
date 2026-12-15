@@ -520,17 +520,17 @@
             <p class="eyebrow">Fusion の作業強度</p>
             <div class="option" id="standard-option">
               <span class="bars" aria-hidden="true"><i></i><i data-off></i><i data-off></i></span>
-              <span><strong>標準</strong><small>日常的なタスク向け</small></span>
+              <span><strong>Standard</strong><small>日常的なタスク向け</small></span>
               <span id="standard-check" hidden aria-label="選択済み">&#10003;</span>
             </div>
             <div class="option" id="high-option">
               <span class="bars" aria-hidden="true"><i></i><i></i><i data-off></i></span>
-              <span><strong>高</strong><small>難しいタスク向け</small></span>
+              <span><strong>High</strong><small>難しいタスク向け</small></span>
               <span id="high-check" hidden aria-label="選択済み">&#10003;</span>
             </div>
             <div class="option" id="max-option">
               <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span><strong>最大</strong><small>複雑なタスク向け</small></span>
+              <span><strong>Max</strong><small>複雑なタスク向け</small></span>
             </div>
           </div>
           <div class="draft" id="draft"></div>
@@ -551,7 +551,7 @@
           <div role="group" aria-label="現在の実行ワークフロー">
             <p class="eyebrow">ワークフロー</p>
             <div class="workflow-picker">
-              <span data-routing-workflow="single" aria-current="true">シングル</span><span data-routing-workflow="cascade">カスケード</span><span data-routing-workflow="critique">クリティーク</span>
+              <span data-routing-workflow="single" aria-current="true">Single</span><span data-routing-workflow="cascade">Cascade</span><span data-routing-workflow="critique">Critique</span>
             </div>
           </div>
           <div class="routing-content">
@@ -592,12 +592,12 @@
                 </div>
               </div>
             </div>
-            <ol class="execution-steps" id="cascade-execution" aria-label="カスケードの実行手順" role="list" hidden>
+            <ol class="execution-steps" id="cascade-execution" aria-label="Cascade の実行手順" role="list" hidden>
               <li class="execution-step" data-cascade-step><div><strong>初回生成</strong><small>MAI-Code-2</small></div></li>
               <li class="execution-step" data-cascade-step><div><strong>品質チェック</strong><small id="cascade-quality">判定モデルが草案を確認</small></div></li>
               <li class="execution-step" data-cascade-step><div><strong>上位モデルに移行</strong><small id="cascade-model">必要に応じて上位モデルを選択</small></div></li>
             </ol>
-            <ol class="execution-steps" id="critique-execution" aria-label="クリティークの実行手順" role="list" hidden>
+            <ol class="execution-steps" id="critique-execution" aria-label="Critique の実行手順" role="list" hidden>
               <li class="execution-step" data-critique-step><div><strong>回答を作成</strong><small>GPT-6.1 Sol</small></div></li>
               <li class="critique-parallel">
                 <svg class="critique-connector split" id="critique-split" viewBox="0 0 100 7" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
@@ -627,9 +627,9 @@
         <div class="trace-view workflows" id="workflows">
           <p class="eyebrow">ワークフロー</p>
           <div class="workflow-picker" role="group" aria-label="ワークフローの章">
-            <button type="button" data-workflow="single" aria-pressed="false">シングル</button>
-            <button type="button" data-workflow="cascade" aria-pressed="false">カスケード</button>
-            <button type="button" data-workflow="critique" aria-pressed="false">クリティーク</button>
+            <button type="button" data-workflow="single" aria-pressed="false">Single</button>
+            <button type="button" data-workflow="cascade" aria-pressed="false">Cascade</button>
+            <button type="button" data-workflow="critique" aria-pressed="false">Critique</button>
           </div>
           <div class="flow" id="flow">
             <svg viewBox="0 0 360 190" role="img" aria-labelledby="flow-title" focusable="false">
@@ -725,7 +725,7 @@
       track: row.querySelector('.signal-track'), label: row.querySelector('.signal-level'),
     }));
     const levelNames = ['', '低', '中', '高'];
-    const effortNames = { standard: '標準', high: '高' };
+    const effortNames = { standard: 'Standard', high: 'High' };
     const chat = document.querySelector('.chat');
     let layout;
     const critiqueMessages = [['review-request', critiqueTask.sentAt], ['review-done', critiqueTask.doneAt]];
@@ -786,7 +786,7 @@
         feedback: [211, 172, 3.76, 'メインモデルへのフィードバック'],
       },
     };
-    const sceneNames = { single: 'シングル', cascade: 'カスケード', critique: 'クリティーク' };
+    const sceneNames = { single: 'Single', cascade: 'Cascade', critique: 'Critique' };
     const wideLayouts = {
       single: {
         nodes: [[16, 85, 120, 70], [196, 80, 160, 80], [446, 80, 260, 80], [906, 85, 190, 70]],
@@ -971,7 +971,7 @@
       const phase = cascadePhases.find(item => t >= item.start && t < item.end);
       const text = complete ? 'タスクが完了しました' : phase ? phase.status :
         sent ? '品質を満たすモデルを選び、コストと応答速度を比較します。' :
-        'タスクを送信して、カスケードの動作を確認します。';
+        'タスクを送信して、Cascade の動作を確認します。';
       renderTaskStatus(t, text, running, cascadeTask.selectedAt, cascadeTask.doneAt);
       setText('cascade-quality', t >= 16 ? '同時編集は対象外' : '判定モデルが草案を確認');
       setText('cascade-model', t < 16 ? '必要に応じて上位モデルへ' : t < 18 ? '上位モデルを選択中...' : 'GPT-6.1 Sol');
@@ -1008,7 +1008,7 @@
         t >= review ? '複数モデルが並行してレビュー中...' :
         running ? '回答の草案を作成中...' :
         sent ? '品質を満たすモデルを選び、コストと応答速度を比較します。' :
-        'タスクを送信して、クリティークの動作を確認します。';
+        'タスクを送信して、Critique の動作を確認します。';
       renderTaskStatus(t, text, running, selectedAt, doneAt);
       setText('critique-renewals', t >= renewalsDone ? 'ドライランを追加' : '更新を確認');
       setText('critique-rollback', t >= merge ? 'ロールバック手順を追加' : 'ロールバックを確認');
@@ -1128,7 +1128,7 @@
       elements['routing-grid'].hidden = executingCascade || executingCritique;
       elements['cascade-execution'].hidden = !executingCascade;
       elements['critique-execution'].hidden = !executingCritique;
-      setText('signal-heading', executingCascade ? 'カスケードの実行状況' : executingCritique ? 'クリティークの実行状況' : 'HyDRA のタスク評価');
+      setText('signal-heading', executingCascade ? 'Cascade の実行状況' : executingCritique ? 'Critique の実行状況' : 'HyDRA のタスク評価');
       const liveWorkflow = cascading ? 'cascade' : critiquing ? 'critique' : 'single';
       elements.trace.dataset.workflow = liveWorkflow;
       for (const item of routingWorkflows) {
@@ -1174,8 +1174,8 @@
         const log = elements['chat-log'];
         log.scrollTop = log.scrollHeight;
       }
-      const sceneName = standard ? '標準の振り分け、シングル' : cascading ? '高い強度、カスケードの例' :
-        critiquing ? '高い強度、クリティークの例' : diagram ? sceneNames[diagram] : '作業強度を高に設定';
+      const sceneName = standard ? 'Standard の振り分け、Single' : cascading ? 'High、Cascade の例' :
+        critiquing ? 'High、Critique の例' : diagram ? sceneNames[diagram] : '作業強度を High に設定';
       elements.seek.value = t;
       elements.seek.setAttribute('aria-valuetext', `${sceneName}、${timecode(t)} / ${timecode(duration)}`);
       setText('time', `${timecode(t)} / ${timecode(duration)}`);
