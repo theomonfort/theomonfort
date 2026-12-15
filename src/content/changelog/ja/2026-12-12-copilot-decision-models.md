@@ -27,3 +27,5 @@ demo:
 - すべての Copilot プランで**パブリックプレビュー**。Copilot CLI（`copilot -p --decision`）と Copilot SDK から使う、スクリプトやワークフロー向けの機能で、**モデルピッカーには表示されません**。
 - CLI では機能フラグ `COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API` が必要です。
 - 2026-12-14 時点で専用の料金は公開されていません。
+
+[Microsoft Decision 1 モデル（Foundry）](https://commandline.microsoft.com/microsoft-decision-1-model-foundry/)
