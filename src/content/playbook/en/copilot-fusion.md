@@ -99,7 +99,7 @@ related: ['github-copilot']
 <title>Model releases by year</title>
 <desc>Anthropic model releases by year: 2022 0, 2023 4, 2024 6, 2025 7, 2026 year to date 16. Source: aireleasetracker.com, November 7, 2026</desc>
 <text class="cfx-release-kicker" x="95" y="55">ANTHROPIC · RELEASES BY YEAR</text>
-<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">4.7× the 2023 release pace (annualized)</text>
+<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">4× the 2023 release count</text>
 <g><path class="cfx-release-gridline" d="M95 458H1035"/><text class="cfx-release-tick" x="75" y="463" text-anchor="end">0</text></g>
 <g><path class="cfx-release-gridline" d="M95 383H1035"/><text class="cfx-release-tick" x="75" y="388" text-anchor="end">5</text></g>
 <g><path class="cfx-release-gridline" d="M95 308H1035"/><text class="cfx-release-tick" x="75" y="313" text-anchor="end">10</text></g>
