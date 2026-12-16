@@ -327,3 +327,22 @@ related: ['github-copilot']
 <iframe src="/theomonfort/media/copilot-fusion.html?embed=1" title="Copilot Fusion interactive demo: Single, Cascade, and Critique" sandbox="allow-scripts" allow="fullscreen *" allowfullscreen loading="lazy"></iframe>
 <a class="retro-link cfx-demo-link" href="/theomonfort/media/copilot-fusion.html" target="_blank" rel="noopener noreferrer">Open demo ↗</a>
 </div>
+
+## Now’s a great time to try Copilot Fusion <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<div class="cfx-promo">
+<div class="cfx-promo-ticket">
+<div class="cfx-promo-stamp">
+<span class="cfx-promo-label">LIMITED-TIME SALE</span>
+<strong class="cfx-promo-rate">30% <span>OFF</span></strong>
+</div>
+<div class="cfx-promo-copy">
+<p><strong>Through December 31, 2026</strong></p>
+<p>Applies to Fusion model costs on paid plans.</p>
+</div>
+</div>
+<div class="cfx-promo-harness">
+<a class="retro-link" href="https://github.com/theomonfort/harness-map#what-it-does" target="_blank" rel="noopener noreferrer">Harness Map Canvas ↗</a>
+<p>In your Copilot app session, open the Copilot Fusion tab in Harness Map to see which execution pattern Fusion used (Single, Cascade, or Critique) when the runtime reports it.</p>
+</div>
+</div>

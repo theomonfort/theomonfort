@@ -327,3 +327,22 @@ related: ['github-copilot']
 <iframe src="/theomonfort/media/copilot-fusion-ja.html?embed=1" title="Copilot Fusion のインタラクティブデモ（Single、Cascade、Critique。日本語）" lang="ja" sandbox="allow-scripts" allow="fullscreen *" allowfullscreen loading="lazy"></iframe>
 <a class="retro-link cfx-demo-link" href="/theomonfort/media/copilot-fusion-ja.html" target="_blank" rel="noopener noreferrer">デモを開く ↗</a>
 </div>
+
+## 今こそ Copilot Fusion を試すチャンス <a class="h2-doc" href="https://docs.github.com/ja/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+<div class="cfx-promo">
+<div class="cfx-promo-ticket">
+<div class="cfx-promo-stamp" lang="en">
+<span class="cfx-promo-label">LIMITED-TIME SALE</span>
+<strong class="cfx-promo-rate">30% <span>OFF</span></strong>
+</div>
+<div class="cfx-promo-copy">
+<p><strong>2026 年 12 月 31 日まで</strong></p>
+<p>有料プランの Fusion モデル利用料が対象。</p>
+</div>
+</div>
+<div class="cfx-promo-harness">
+<a class="retro-link" href="https://github.com/theomonfort/harness-map#what-it-does" target="_blank" rel="noopener noreferrer">Harness Map Canvas ↗</a>
+<p>Copilot app のセッションで Harness Map の Copilot Fusion タブを開くと、ランタイムが報告した実行パターン（Single、Cascade、Critique）を確認できます。</p>
+</div>
+</div>
