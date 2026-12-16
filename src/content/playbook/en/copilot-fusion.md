@@ -9,7 +9,7 @@ category: introduction
 related: ['github-copilot']
 ---
 
-## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <a class="h2-doc" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra ↗</a>
 
 <div class="hero-quote">
 <p><strong>Copilot Fusion</strong> isn't a single model. It selects the right models for the task and combines them when needed.</p>
@@ -128,7 +128,7 @@ related: ['github-copilot']
 <div class="fusion-metric"><strong>67%</strong><span>Lower API cost per task (v2.1)</span><span class="fusion-micro">$4.13 vs $12.61 (Claude Code + Opus 5.5 Max).</span></div>
 </div>
 </div>
-<p class="fusion-availability"><strong>GA surfaces:</strong> VS Code / Visual Studio / Copilot CLI / Copilot App / Cloud Agent / Copilot in the Cloud</p>
+<p class="fusion-availability"><strong>GA surfaces:</strong> VS Code / Visual Studio / Copilot CLI / Copilot App / Cloud Agent / Copilot in the Cloud / GitHub Mobile / JetBrains IDEs</p>
 </div>
 
 ## From selection to orchestration <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
