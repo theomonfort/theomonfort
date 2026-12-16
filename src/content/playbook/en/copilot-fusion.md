@@ -11,7 +11,7 @@ related: ['github-copilot']
 
 ## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <a class="h2-doc" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra ↗</a>
 
-<div class="hero-quote">
+<div class="hero-quote hero-quote-mona">
 <p><strong>Copilot Fusion</strong> isn't a single model. It selects the right models for the task and combines them when needed.</p>
 </div>
 
