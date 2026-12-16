@@ -11,7 +11,7 @@ related: ['github-copilot']
 
 ## 一言で <a class="h2-doc" href="https://docs.github.com/ja/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <a class="h2-doc" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra ↗</a>
 
-<div class="hero-quote">
+<div class="hero-quote hero-quote-mona">
 <p><strong>Copilot Fusion</strong> は単一のモデルではなく、タスクに合ったモデルを選び、必要に応じて組み合わせる仕組みです。</p>
 </div>
 
