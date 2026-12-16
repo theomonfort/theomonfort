@@ -99,7 +99,7 @@ related: ['github-copilot']
 <title>年ごとのモデル公開数</title>
 <desc>Anthropic の年別モデル公開数: 2022年 0、2023年 4、2024年 6、2025年 7、2026年 年初来 16. 出典: aireleasetracker.com、2026年11月7日</desc>
 <text class="cfx-release-kicker" x="95" y="55">ANTHROPIC · RELEASES BY YEAR</text>
-<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">公開ペースは2023年の4.7倍（年換算）</text>
+<text class="cfx-release-claim" x="1035" y="55" text-anchor="end">2023年の4倍</text>
 <g><path class="cfx-release-gridline" d="M95 458H1035"/><text class="cfx-release-tick" x="75" y="463" text-anchor="end">0</text></g>
 <g><path class="cfx-release-gridline" d="M95 383H1035"/><text class="cfx-release-tick" x="75" y="388" text-anchor="end">5</text></g>
 <g><path class="cfx-release-gridline" d="M95 308H1035"/><text class="cfx-release-tick" x="75" y="313" text-anchor="end">10</text></g>
