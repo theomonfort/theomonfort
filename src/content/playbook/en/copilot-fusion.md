@@ -9,7 +9,7 @@ category: introduction
 related: ['github-copilot']
 ---
 
-## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a> <a class="h2-doc" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra ↗</a>
+## In a nutshell <a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a>
 
 <div class="hero-quote hero-quote-mona">
 <p><strong>Copilot Fusion</strong> isn't a single model. It selects the right models for the task and combines them when needed.</p>
@@ -112,7 +112,7 @@ related: ['github-copilot']
 </svg>
 </div>
 
-## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">Dec 7 report ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
+## <span class="fusion-title">Copilot Fusion</span> <span class="fusion-links"><a class="h2-doc" href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">📖 Docs</a><a class="h2-doc" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers" target="_blank" rel="noopener noreferrer">Dec 7 report ↗</a><a class="h2-doc" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a class="h2-doc" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra ↗</a><a class="h2-doc" href="https://benchmarks.github.com/?utm_source=benchmark-changelog-benchmark-site-2&amp;utm_medium=changelog&amp;utm_campaign=ignite-nov-2026" target="_blank" rel="noopener noreferrer">GitHub Benchmarks ↗</a></span>
 
 <div class="fusion-slide fusion-overview">
 <div class="fusion-value-grid">
@@ -277,7 +277,7 @@ related: ['github-copilot']
 <g class="cfx-node cfx-green"><rect x="890" y="128" width="210" height="52"/><text x="995" y="161">Answer</text></g>
 <path class="cfx-wire cfx-orange cfx-wire-strong" d="M730 250V266H882" marker-end="url(#cfx-en-12-arrow)"/>
 <text class="cfx-branch cfx-orange" x="803" y="290" text-anchor="middle">Escalate</text>
-<g class="cfx-node cfx-grey"><rect x="890" y="204" width="210" height="84"/><text class="cfx-small" x="995" y="231">Stronger model</text><text x="995" y="271">Answer</text></g>
+<g class="cfx-node cfx-grey"><rect x="890" y="204" width="210" height="84"/><text class="cfx-small" x="995" y="231">Stronger model</text><text x="995" y="271">Revised answer</text></g>
 <text class="cfx-lane-name cfx-purple" x="0" y="382">Critique</text>
 <text class="cfx-lane-desc" x="0" y="416"><tspan x="0" dy="0">Different</tspan><tspan x="0" dy="25">blind spots</tspan></text>
 <g class="cfx-node cfx-grey"><rect x="180" y="374" width="112" height="72"/><text x="236" y="418">Request</text></g>
