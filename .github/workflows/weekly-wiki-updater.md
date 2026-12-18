@@ -541,7 +541,7 @@ Maintain these flat Markdown files (GitHub Wiki uses flat filenames where hyphen
 1. Read `/tmp/gh-aw/wiki-context/status.md` and `/tmp/gh-aw/wiki-context/inventory.md`.
 2. Check **Resolved mode** and **Optional focus**:
    - If **Resolved mode** is `incremental`, **Optional focus** is `(none)`, and **Commits on repo** is `0` (or the only commits since the last wiki sync are automated status/workflow commits that do not change code, workflows, or content counts): call `noop` explaining that the wiki is already up to date, and stop.
-   - If **Resolved mode** is `full` (or the wiki is not yet initialized): inspect the key repository files (`README.md`, `package.json`, `astro.config.mjs`, `src/content.config.ts`, `.github/copilot-instructions.md`, representative `src/pages/` and `.github/workflows/` files) and generate all 9 canonical files in `/tmp/gh-aw/wiki-out/`.
+   - If **Resolved mode** is `full` (or the wiki is not yet initialized): inspect the key repository files (`README.md`, `package.json`, `astro.config.mjs`, `src/content.config.ts`, `AGENTS.md`, representative `src/pages/` and `.github/workflows/` files) and generate all 9 canonical files in `/tmp/gh-aw/wiki-out/`.
    - If **Resolved mode** is `incremental` with relevant changes (or an explicit `focus` was requested): read the affected existing pages in `/tmp/gh-aw/wiki-current/`, inspect the changed source files, and write only the updated pages (plus `Home.md` and `_Footer.md` if counts or sync metadata changed) into `/tmp/gh-aw/wiki-out/`.
 
 ### Step 2: Author High-Quality Wiki Markdown
