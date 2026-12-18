@@ -24,6 +24,7 @@ export const NEW_PLAYBOOK_SLUGS = new Set([
   'agentic-workflow',
   'copilot-app',
   'partner-agent',
+  'copilot-access',
 ]);
 
 export function isNewPlaybookEntry(slug: string): boolean {
