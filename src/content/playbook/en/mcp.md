@@ -235,7 +235,7 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 </div>
 </div>
 
-## MCP Apps <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-mcp-apps" class="demo-toggle" /><label class="h2-demo" for="demo-mcp-apps">&#9658; DEMO</label>
+## MCP Apps <span class="mcp-apps-status">Public preview</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-mcp-apps" class="demo-toggle" /><label class="h2-demo" for="demo-mcp-apps">&#9658; DEMO</label>
 
 <div class="demo-panel">
 <label class="demo-scrim" for="demo-mcp-apps" aria-label="Close demo steps"></label>
@@ -260,7 +260,7 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 .prose-akq .mcp-apps-after{border:2px solid var(--c-gb-green);box-shadow:0 0 8px rgb(var(--rgb-gb-green) / 0.35)}
 .prose-akq .mcp-apps .mcp-apps-tag{font-weight:600;color:var(--c-fg-muted)}
 .prose-akq .mcp-apps-after .mcp-apps-tag{color:var(--c-gb-green)}
-.prose-akq .mcp-apps .mcp-apps-json{margin:0;padding:8px 10px;flex:1;background:var(--c-code-bg);border:1px solid var(--c-code-border);color:var(--c-code-fg);font:15px/1.45 'IBM Plex Mono',monospace;white-space:pre;overflow:hidden}
+.prose-akq .mcp-apps .mcp-apps-json{margin:0;padding:8px 10px;flex:1;background:var(--c-code-bg);border:1px solid var(--c-code-border);color:var(--c-code-fg);font:14px/1.45 'IBM Plex Mono',monospace;white-space:pre;overflow:hidden}
 .prose-akq .mcp-apps-ui{flex:1;display:flex;flex-direction:column;border:1px solid rgb(var(--rgb-gb-green) / 0.5);background:var(--c-bg-base)}
 .prose-akq .mcp-apps-ui-bar{display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid rgb(var(--rgb-gb-green) / 0.4);font-size:13px;color:var(--c-gb-green)}
 .prose-akq .mcp-apps-ui svg{display:block;width:100%;height:auto;flex:1}
@@ -271,7 +271,7 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 .prose-akq .mcp-apps-examples dt{margin-bottom:2px;font-weight:600}
 .prose-akq .mcp-apps-examples dd{margin:0;color:var(--c-fg-body)}
 .prose-akq .mcp-apps .mcp-apps-note{margin-top:10px;font-size:.9em;color:var(--c-fg-body)}
-.prose-akq .mcp-apps .mcp-apps-status{padding:2px 6px;margin-right:6px;border:1px solid var(--c-crt-amber);color:var(--c-crt-amber);font-size:14px}
+.prose-akq h2 .mcp-apps-status{display:inline-block;margin-left:.35em;padding:.15em .45em;border:1px solid var(--c-crt-amber);color:var(--c-crt-amber);font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0;vertical-align:middle;white-space:nowrap}
 body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:88px;padding-bottom:72px}
 @media(max-width:640px){.prose-akq .mcp-apps-compare,.prose-akq .mcp-apps-examples{grid-template-columns:1fr}.prose-akq .mcp-apps-arrow{transform:rotate(90deg);justify-self:center}}
 </style>
@@ -279,28 +279,36 @@ body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:8
 <div class="mcp-apps-compare">
 <div class="mcp-apps-panel">
 <p class="mcp-apps-tag">Before: text / JSON</p>
-<pre class="mcp-apps-json">{ "service": "checkout",
-  "p95_ms": [212, 230, 880, 245],
-  "alert": "latency_high" }</pre>
-<p class="mcp-apps-cap">Copilot summarizes it in prose. You check it in another tab.</p>
+<pre class="mcp-apps-json">{ "metric": "p95_ms",
+  "data": [
+    { "day": "Mon", "value": 210 },
+    { "day": "Tue", "value": 230 },
+    { "day": "Wed", "value": 880 },
+    { "day": "Thu", "value": 245 },
+    { "day": "Fri", "value": 220 } ] }</pre>
+<p class="mcp-apps-cap">Copilot summarizes it in prose. The spike is easy to miss.</p>
 </div>
 <div class="mcp-apps-arrow" aria-hidden="true">➜</div>
 <div class="mcp-apps-panel mcp-apps-after">
 <p class="mcp-apps-tag">MCP Apps: UI in the conversation</p>
-<div class="mcp-apps-ui" role="img" aria-label="Example of an interactive architecture diagram shown in the conversation">
-<div class="mcp-apps-ui-bar"><span>excalidraw ▸ diagram</span><span>⤢ side panel</span></div>
-<svg viewBox="0 0 360 70" aria-hidden="true">
-<defs><marker id="mcp-apps-arr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9bbc0f"/></marker></defs>
-<g font-family="IBM Plex Sans JP, sans-serif" font-size="13" fill="#e8f4ff" text-anchor="middle">
-<rect x="6" y="20" width="64" height="30" fill="none" stroke="#00f0ff"/><text x="38" y="40">Dev</text>
-<rect x="100" y="20" width="64" height="30" fill="none" stroke="#00f0ff"/><text x="132" y="40">PR</text>
-<rect x="194" y="20" width="64" height="30" fill="none" stroke="#ffb000"/><text x="226" y="40">Actions</text>
-<rect x="288" y="20" width="66" height="30" fill="none" stroke="#9bbc0f"/><text x="321" y="40">Deploy</text>
+<div class="mcp-apps-ui" role="img" aria-label="Bar chart of p95 latency by day. Wednesday spikes to 880 ms.">
+<div class="mcp-apps-ui-bar"><span>chart ▸ p95 latency (ms)</span><span>⤢ side panel</span></div>
+<svg viewBox="0 0 360 146" aria-hidden="true">
+<g font-family="IBM Plex Sans JP, sans-serif" font-size="13" fill="#e8f4ff">
+<g stroke="#e8f4ff" stroke-opacity="0.18" stroke-dasharray="3 3"><line x1="48" y1="67" x2="352" y2="67"/><line x1="48" y1="14" x2="352" y2="14"/></g>
+<g text-anchor="end" fill-opacity="0.75"><text x="42" y="124">0</text><text x="42" y="71">500</text><text x="42" y="18">1000</text></g>
+<rect x="62.4" y="97.7" width="32" height="22.3" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="123.2" y="95.6" width="32" height="24.4" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="184" y="26.7" width="32" height="93.3" fill="#ffb000"/>
+<rect x="244.8" y="94" width="32" height="26" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="305.6" y="96.7" width="32" height="23.3" fill="#00f0ff" fill-opacity="0.75"/>
+<text x="200" y="21" text-anchor="middle" fill="#ffb000" font-weight="600">880</text>
+<g stroke="#9bbc0f" stroke-width="1.5"><line x1="48" y1="120" x2="352" y2="120"/><line x1="48" y1="10" x2="48" y2="120"/></g>
+<g text-anchor="middle"><text x="78.4" y="138">Mon</text><text x="139.2" y="138">Tue</text><text x="200" y="138">Wed</text><text x="260.8" y="138">Thu</text><text x="321.6" y="138">Fri</text></g>
 </g>
-<g stroke="#9bbc0f" stroke-width="2" marker-end="url(#mcp-apps-arr)"><line x1="72" y1="35" x2="98" y2="35"/><line x1="166" y1="35" x2="192" y2="35"/><line x1="260" y1="35" x2="286" y2="35"/></g>
 </svg>
 </div>
-<p class="mcp-apps-cap">Zoom, edit, filter. Pin it with <b>Open in side panel</b>.</p>
+<p class="mcp-apps-cap">Hover, zoom, filter. Pin it with <b>Open in side panel</b>.</p>
 </div>
 </div>
 <dl class="mcp-apps-examples">
@@ -308,5 +316,5 @@ body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:8
 <div><dt>✏️ Excalidraw</dt><dd>Draw and edit architecture diagrams in the chat</dd></div>
 <div><dt>🐶 Datadog</dt><dd>Explore latency charts and monitors</dd></div>
 </dl>
-<p class="mcp-apps-note"><span class="mcp-apps-status">Public preview</span>Copilot app. No extra setup: the view appears when a server returns an MCP App. Tools without one work as before.</p>
+<p class="mcp-apps-note">Copilot app. No extra setup: the view appears when a server returns an MCP App. Tools without one work as before.</p>
 </div>
