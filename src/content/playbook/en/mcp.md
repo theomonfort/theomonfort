@@ -39,6 +39,18 @@ links:
   - group: 🔌 Explore connectors
     label: Copilot customization page
     url: https://github.com/copilot/customize
+  - group: 📖 Official Documentation
+    label: Using MCP Apps in the Copilot app
+    url: https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps
+  - group: 📖 Official Documentation
+    label: MCP Apps specification (modelcontextprotocol.io)
+    url: https://modelcontextprotocol.io/extensions/apps/overview
+  - group: 🧪 Demo
+    label: Excalidraw MCP server
+    url: https://github.com/excalidraw/excalidraw-mcp#remote-recommended
+  - group: 📰 Recent Changelog
+    label: "MCP Apps in the GitHub Copilot app (public preview, 2026-12-16)"
+    url: https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/
   - group: 📰 Recent Changelog
     label: "Copilot connectors in VS Code (public preview, 2026-10-28)"
     url: https://github.blog/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases#connect-services-with-copilot-connectors
@@ -221,4 +233,80 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 <div><dt>VS Code</dt><dd>Agents window → Customizations</dd></div>
 </dl>
 </div>
+</div>
+
+## MCP Apps <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-mcp-apps" class="demo-toggle" /><label class="h2-demo" for="demo-mcp-apps">&#9658; DEMO</label>
+
+<div class="demo-panel">
+<label class="demo-scrim" for="demo-mcp-apps" aria-label="Close demo steps"></label>
+<div class="demo-window" role="group" aria-label="Demo steps">
+<div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Draw a diagram with Excalidraw</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-mcp-apps" aria-label="Close">&#10005;</label></div>
+<ol class="demo-steps">
+<li><p class="demo-step-title">CONNECT EXCALIDRAW</p><p>In the Copilot app, open <b>Customize → MCP</b> and add a custom server: <code class="demo-path">https://mcp.excalidraw.com/mcp</code> (HTTP, no account needed). <a class="retro-link" href="https://github.com/excalidraw/excalidraw-mcp#remote-recommended" target="_blank" rel="noopener noreferrer">README ↗</a></p></li>
+<li><p class="demo-step-title">CHECK THE SETTING</p><p>Confirm <b>Settings → Experimental → Sessions → MCP Apps</b> is ON, then open a <b>new session</b>.</p></li>
+<li><p class="demo-step-title">ASK</p><p><code class="demo-path">Use Excalidraw to draw the architecture of a GitHub flow: developer → PR → GitHub Actions (tests + Code Scanning) → Copilot review → merge → deployment.</code></p></li>
+<li><p class="demo-step-title">INTERACT</p><p>The diagram draws live in the conversation. Pin it with <b>Open in side panel</b> and move a node by hand. Then ask: <code class="demo-path">Add Secret Scanning with push protection before the PR.</code></p><p class="demo-out">The same diagram updates in place. You move between chat and UI.</p></li>
+</ol>
+</div>
+</div>
+
+<div class="mcp-apps">
+<style>
+.prose-akq .mcp-apps{font:clamp(16px,1.3vw,20px)/1.4 var(--font-prose),sans-serif;color:var(--c-phosphor)}
+.prose-akq .mcp-apps p{margin:0}
+.prose-akq .mcp-apps .mcp-apps-lead{margin-bottom:12px;font-size:1.1em}
+.prose-akq .mcp-apps-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.prose-akq .mcp-apps-panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px dashed rgb(var(--rgb-phosphor) / 0.3);background:var(--c-bg-elevated)}
+.prose-akq .mcp-apps-after{border:2px solid var(--c-gb-green);box-shadow:0 0 8px rgb(var(--rgb-gb-green) / 0.35)}
+.prose-akq .mcp-apps .mcp-apps-tag{font-weight:600;color:var(--c-fg-muted)}
+.prose-akq .mcp-apps-after .mcp-apps-tag{color:var(--c-gb-green)}
+.prose-akq .mcp-apps .mcp-apps-json{margin:0;padding:8px 10px;flex:1;background:var(--c-code-bg);border:1px solid var(--c-code-border);color:var(--c-code-fg);font:15px/1.45 'IBM Plex Mono',monospace;white-space:pre;overflow:hidden}
+.prose-akq .mcp-apps-ui{flex:1;display:flex;flex-direction:column;border:1px solid rgb(var(--rgb-gb-green) / 0.5);background:var(--c-bg-base)}
+.prose-akq .mcp-apps-ui-bar{display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid rgb(var(--rgb-gb-green) / 0.4);font-size:13px;color:var(--c-gb-green)}
+.prose-akq .mcp-apps-ui svg{display:block;width:100%;height:auto;flex:1}
+.prose-akq .mcp-apps .mcp-apps-cap{font-size:.9em;color:var(--c-fg-body)}
+.prose-akq .mcp-apps-arrow{align-self:center;font-size:28px;color:var(--c-gb-green)}
+.prose-akq .mcp-apps-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.prose-akq .mcp-apps-examples > div{padding-top:6px;border-top:1px solid rgb(var(--rgb-phosphor) / 0.13)}
+.prose-akq .mcp-apps-examples dt{margin-bottom:2px;font-weight:600}
+.prose-akq .mcp-apps-examples dd{margin:0;color:var(--c-fg-body)}
+.prose-akq .mcp-apps .mcp-apps-note{margin-top:10px;font-size:.9em;color:var(--c-fg-body)}
+.prose-akq .mcp-apps .mcp-apps-status{padding:2px 6px;margin-right:6px;border:1px solid var(--c-crt-amber);color:var(--c-crt-amber);font-size:14px}
+body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:88px;padding-bottom:72px}
+@media(max-width:640px){.prose-akq .mcp-apps-compare,.prose-akq .mcp-apps-examples{grid-template-columns:1fr}.prose-akq .mcp-apps-arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+<p class="mcp-apps-lead"><b>Tool results come back as a UI you can use, not just text.</b> Charts, dashboards, and forms work right in the conversation.</p>
+<div class="mcp-apps-compare">
+<div class="mcp-apps-panel">
+<p class="mcp-apps-tag">Before: text / JSON</p>
+<pre class="mcp-apps-json">{ "service": "checkout",
+  "p95_ms": [212, 230, 880, 245],
+  "alert": "latency_high" }</pre>
+<p class="mcp-apps-cap">Copilot summarizes it in prose. You check it in another tab.</p>
+</div>
+<div class="mcp-apps-arrow" aria-hidden="true">➜</div>
+<div class="mcp-apps-panel mcp-apps-after">
+<p class="mcp-apps-tag">MCP Apps: UI in the conversation</p>
+<div class="mcp-apps-ui" role="img" aria-label="Example of an interactive architecture diagram shown in the conversation">
+<div class="mcp-apps-ui-bar"><span>excalidraw ▸ diagram</span><span>⤢ side panel</span></div>
+<svg viewBox="0 0 360 70" aria-hidden="true">
+<defs><marker id="mcp-apps-arr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9bbc0f"/></marker></defs>
+<g font-family="IBM Plex Sans JP, sans-serif" font-size="13" fill="#e8f4ff" text-anchor="middle">
+<rect x="6" y="20" width="64" height="30" fill="none" stroke="#00f0ff"/><text x="38" y="40">Dev</text>
+<rect x="100" y="20" width="64" height="30" fill="none" stroke="#00f0ff"/><text x="132" y="40">PR</text>
+<rect x="194" y="20" width="64" height="30" fill="none" stroke="#ffb000"/><text x="226" y="40">Actions</text>
+<rect x="288" y="20" width="66" height="30" fill="none" stroke="#9bbc0f"/><text x="321" y="40">Deploy</text>
+</g>
+<g stroke="#9bbc0f" stroke-width="2" marker-end="url(#mcp-apps-arr)"><line x1="72" y1="35" x2="98" y2="35"/><line x1="166" y1="35" x2="192" y2="35"/><line x1="260" y1="35" x2="286" y2="35"/></g>
+</svg>
+</div>
+<p class="mcp-apps-cap">Zoom, edit, filter. Pin it with <b>Open in side panel</b>.</p>
+</div>
+</div>
+<dl class="mcp-apps-examples">
+<div><dt>🐙 GitHub MCP server</dt><dd>An editable PR view when creating a PR (title, branches, reviewers)</dd></div>
+<div><dt>✏️ Excalidraw</dt><dd>Draw and edit architecture diagrams in the chat</dd></div>
+<div><dt>🐶 Datadog</dt><dd>Explore latency charts and monitors</dd></div>
+</dl>
+<p class="mcp-apps-note"><span class="mcp-apps-status">Public preview</span>Copilot app. No extra setup: the view appears when a server returns an MCP App. Tools without one work as before.</p>
 </div>
