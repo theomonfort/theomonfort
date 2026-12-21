@@ -235,9 +235,25 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 </div>
 </div>
 
-## MCP Apps <span class="mcp-apps-status">Public preview</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="demo-mcp-apps" class="demo-toggle" /><label class="h2-demo" for="demo-mcp-apps">&#9658; DEMO</label>
+## MCP Apps <span class="mcp-apps-status">Public preview</span> <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps" target="_blank" rel="noopener noreferrer">📖 Docs</a> <input type="checkbox" id="info-mcp-apps" class="demo-toggle" /><label class="h2-demo h2-info" for="info-mcp-apps">&#9432; NOTE</label> <input type="checkbox" id="demo-mcp-apps" class="demo-toggle" /><label class="h2-demo" for="demo-mcp-apps">&#9658; DEMO</label>
 
-<div class="demo-panel">
+<div class="demo-panel mcp-apps-overlays">
+<div class="mcp-apps-overlay mcp-apps-note-overlay">
+<label class="demo-scrim" for="info-mcp-apps" aria-label="Close note"></label>
+<div class="demo-window" role="group" aria-label="How to spot an MCP App">
+<div class="demo-head"><span class="demo-tag">NOTE</span><span class="demo-name">How to spot an MCP App</span><label class="demo-close" for="info-mcp-apps" aria-label="Close">&#10005;</label></div>
+<div class="info-body">
+<p class="info-lead">The Copilot app <b>Installed</b> list does not distinguish them: they look like any MCP server. The only difference is <b>what the server declares</b>.</p>
+<ol class="info-list">
+<li><b>A <code>ui://</code> resource:</b> HTML with MIME type <code>text/html;profile=mcp-app</code>, rendered by the app in a sandbox.</li>
+<li><b>Tools with <code>_meta.ui.resourceUri</code>:</b> calling them shows the UI (for example, Excalidraw <code>create_view</code>).</li>
+<li><b>Tools with <code>_meta.ui.visibility: ["app"]</code>:</b> called only by the UI, hidden from the model.</li>
+</ol>
+<p class="info-sum">How to check: read the server README, or run a tool and see if a UI appears. Technically, look for <code>_meta.ui</code> in <code>tools/list</code>.</p>
+</div>
+</div>
+</div>
+<div class="mcp-apps-overlay mcp-apps-demo-overlay">
 <label class="demo-scrim" for="demo-mcp-apps" aria-label="Close demo steps"></label>
 <div class="demo-window" role="group" aria-label="Demo steps">
 <div class="demo-head"><span class="demo-tag">DEMO</span><span class="demo-name">Draw a diagram with Excalidraw</span><span class="demo-note">FOR PRESENTER ONLY</span><label class="demo-close" for="demo-mcp-apps" aria-label="Close">&#10005;</label></div>
@@ -249,6 +265,7 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 </ol>
 </div>
 </div>
+</div>
 
 <div class="mcp-apps">
 <style>
@@ -256,11 +273,11 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 .prose-akq .mcp-apps p{margin:0}
 .prose-akq .mcp-apps .mcp-apps-lead{margin-bottom:12px;font-size:1.1em}
 .prose-akq .mcp-apps-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
-.prose-akq .mcp-apps-panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px dashed rgb(var(--rgb-phosphor) / 0.3);background:var(--c-bg-elevated)}
+.prose-akq .mcp-apps-panel{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px dashed rgb(var(--rgb-phosphor) / 0.3);background:var(--c-bg-elevated)}
 .prose-akq .mcp-apps-after{border:2px solid var(--c-gb-green);box-shadow:0 0 8px rgb(var(--rgb-gb-green) / 0.35)}
 .prose-akq .mcp-apps .mcp-apps-tag{font-weight:600;color:var(--c-fg-muted)}
 .prose-akq .mcp-apps-after .mcp-apps-tag{color:var(--c-gb-green)}
-.prose-akq .mcp-apps .mcp-apps-json{margin:0;padding:8px 10px;flex:1;background:var(--c-code-bg);border:1px solid var(--c-code-border);color:var(--c-code-fg);font:14px/1.45 'IBM Plex Mono',monospace;white-space:pre;overflow:hidden}
+.prose-akq .mcp-apps .mcp-apps-json{margin:0;padding:8px 10px;flex:1;background:var(--c-code-bg);border:1px solid var(--c-code-border);color:var(--c-code-fg);font:16px/1.5 'IBM Plex Mono',monospace;white-space:pre;overflow:hidden;display:flex;align-items:center}
 .prose-akq .mcp-apps-ui{flex:1;display:flex;flex-direction:column;border:1px solid rgb(var(--rgb-gb-green) / 0.5);background:var(--c-bg-base)}
 .prose-akq .mcp-apps-ui-bar{display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid rgb(var(--rgb-gb-green) / 0.4);font-size:13px;color:var(--c-gb-green)}
 .prose-akq .mcp-apps-ui svg{display:block;width:100%;height:auto;flex:1}
@@ -270,7 +287,6 @@ body.present-mode .prose-akq > h2:has(.mcp-connectors-title)::before{top:.35em}
 .prose-akq .mcp-apps-examples > div{padding-top:6px;border-top:1px solid rgb(var(--rgb-phosphor) / 0.13)}
 .prose-akq .mcp-apps-examples dt{margin-bottom:2px;font-weight:600}
 .prose-akq .mcp-apps-examples dd{margin:0;color:var(--c-fg-body)}
-.prose-akq .mcp-apps .mcp-apps-note{margin-top:10px;font-size:.9em;color:var(--c-fg-body)}
 .prose-akq h2 .mcp-apps-status{display:inline-block;margin-left:.35em;padding:.15em .45em;border:1px solid var(--c-crt-amber);color:var(--c-crt-amber);font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0;vertical-align:middle;white-space:nowrap}
 body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:88px;padding-bottom:72px}
 @media(max-width:640px){.prose-akq .mcp-apps-compare,.prose-akq .mcp-apps-examples{grid-template-columns:1fr}.prose-akq .mcp-apps-arrow{transform:rotate(90deg);justify-self:center}}
@@ -278,33 +294,30 @@ body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:8
 <p class="mcp-apps-lead"><b>Tool results come back as a UI you can use, not just text.</b> Charts, dashboards, and forms work right in the conversation.</p>
 <div class="mcp-apps-compare">
 <div class="mcp-apps-panel">
-<p class="mcp-apps-tag">Before: text / JSON</p>
+<p class="mcp-apps-tag">Before: text / JSON only</p>
 <pre class="mcp-apps-json">{ "metric": "p95_ms",
-  "data": [
-    { "day": "Mon", "value": 210 },
-    { "day": "Tue", "value": 230 },
-    { "day": "Wed", "value": 880 },
-    { "day": "Thu", "value": 245 },
-    { "day": "Fri", "value": 220 } ] }</pre>
+  "Mon": 210, "Tue": 230,
+  "Wed": 880, "Thu": 245,
+  "Fri": 220 }</pre>
 <p class="mcp-apps-cap">Copilot summarizes it in prose. The spike is easy to miss.</p>
 </div>
 <div class="mcp-apps-arrow" aria-hidden="true">➜</div>
 <div class="mcp-apps-panel mcp-apps-after">
-<p class="mcp-apps-tag">MCP Apps: UI in the conversation</p>
+<p class="mcp-apps-tag">MCP Apps: text / JSON + interactive UI</p>
 <div class="mcp-apps-ui" role="img" aria-label="Bar chart of p95 latency by day. Wednesday spikes to 880 ms.">
 <div class="mcp-apps-ui-bar"><span>chart ▸ p95 latency (ms)</span><span>⤢ side panel</span></div>
-<svg viewBox="0 0 360 146" aria-hidden="true">
+<svg viewBox="0 0 400 112" aria-hidden="true">
 <g font-family="IBM Plex Sans JP, sans-serif" font-size="13" fill="#e8f4ff">
-<g stroke="#e8f4ff" stroke-opacity="0.18" stroke-dasharray="3 3"><line x1="48" y1="67" x2="352" y2="67"/><line x1="48" y1="14" x2="352" y2="14"/></g>
-<g text-anchor="end" fill-opacity="0.75"><text x="42" y="124">0</text><text x="42" y="71">500</text><text x="42" y="18">1000</text></g>
-<rect x="62.4" y="97.7" width="32" height="22.3" fill="#00f0ff" fill-opacity="0.75"/>
-<rect x="123.2" y="95.6" width="32" height="24.4" fill="#00f0ff" fill-opacity="0.75"/>
-<rect x="184" y="26.7" width="32" height="93.3" fill="#ffb000"/>
-<rect x="244.8" y="94" width="32" height="26" fill="#00f0ff" fill-opacity="0.75"/>
-<rect x="305.6" y="96.7" width="32" height="23.3" fill="#00f0ff" fill-opacity="0.75"/>
-<text x="200" y="21" text-anchor="middle" fill="#ffb000" font-weight="600">880</text>
-<g stroke="#9bbc0f" stroke-width="1.5"><line x1="48" y1="120" x2="352" y2="120"/><line x1="48" y1="10" x2="48" y2="120"/></g>
-<g text-anchor="middle"><text x="78.4" y="138">Mon</text><text x="139.2" y="138">Tue</text><text x="200" y="138">Wed</text><text x="260.8" y="138">Thu</text><text x="321.6" y="138">Fri</text></g>
+<g stroke="#e8f4ff" stroke-opacity="0.18" stroke-dasharray="3 3"><line x1="48" y1="51" x2="392" y2="51"/><line x1="48" y1="14" x2="392" y2="14"/></g>
+<g text-anchor="end" fill-opacity="0.75"><text x="42" y="92">0</text><text x="42" y="55">500</text><text x="42" y="18">1000</text></g>
+<rect x="65.4" y="72.5" width="34" height="15.5" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="134.2" y="71" width="34" height="17" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="203" y="22.9" width="34" height="65.1" fill="#ffb000"/>
+<rect x="271.8" y="69.9" width="34" height="18.1" fill="#00f0ff" fill-opacity="0.75"/>
+<rect x="340.6" y="71.7" width="34" height="16.3" fill="#00f0ff" fill-opacity="0.75"/>
+<text x="220" y="19" text-anchor="middle" fill="#ffb000" font-weight="600">880</text>
+<g stroke="#9bbc0f" stroke-width="1.5"><line x1="48" y1="88" x2="392" y2="88"/><line x1="48" y1="8" x2="48" y2="88"/></g>
+<g text-anchor="middle"><text x="82.4" y="106">Mon</text><text x="151.2" y="106">Tue</text><text x="220" y="106">Wed</text><text x="288.8" y="106">Thu</text><text x="357.6" y="106">Fri</text></g>
 </g>
 </svg>
 </div>
@@ -316,5 +329,4 @@ body.present-mode .playbook-detail:has(.mcp-apps.akq-slide-active){padding-top:8
 <div><dt>✏️ Excalidraw</dt><dd>Draw and edit architecture diagrams in the chat</dd></div>
 <div><dt>🐶 Datadog</dt><dd>Explore latency charts and monitors</dd></div>
 </dl>
-<p class="mcp-apps-note">Copilot app. No extra setup: the view appears when a server returns an MCP App. Tools without one work as before.</p>
 </div>

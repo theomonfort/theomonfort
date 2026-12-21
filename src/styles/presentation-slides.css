@@ -824,3 +824,36 @@ body.present-mode .playbook-detail:where([data-category="develop"], [data-catego
 body.present-mode .playbook-detail:where([data-category="develop"], [data-category="operate"]):not([data-playbook-slug="vscode-agents-window"]) .prose-akq > blockquote {
   padding: 0.3em 0.7em;
 }
+
+.mcp-apps-overlays .mcp-apps-overlay {
+  display: none;
+}
+
+.prose-akq h2:has(#info-mcp-apps:checked) + .mcp-apps-overlays .mcp-apps-note-overlay,
+.prose-akq h2:has(#demo-mcp-apps:checked) + .mcp-apps-overlays .mcp-apps-demo-overlay {
+  display: block;
+}
+
+.prose-akq h2:has(.demo-toggle:checked):has(+ .mcp-apps-overlays) .demo-toggle:not(:checked) + .h2-demo {
+  visibility: hidden;
+}
+
+.prose-akq .mcp-apps-note-overlay .demo-window {
+  border-color: rgb(var(--rgb-neon-cyan) / 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 24px rgb(var(--rgb-neon-cyan) / 0.16);
+}
+
+.prose-akq .mcp-apps-note-overlay .demo-head {
+  background: var(--c-neon-cyan);
+  color: var(--c-ink-on-bright);
+  text-shadow: none;
+}
+
+.prose-akq .mcp-apps-note-overlay .demo-close:hover {
+  color: var(--c-neon-cyan);
+}
+
+html[data-theme='retro'] .prose-akq .mcp-apps-note-overlay .demo-window {
+  border: 2px solid var(--c-neon-cyan);
+  box-shadow: 6px 6px 0 var(--c-shadow-ink), 0 0 28px rgb(var(--rgb-neon-cyan) / 0.28);
+}
