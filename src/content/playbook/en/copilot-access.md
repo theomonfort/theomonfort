@@ -124,7 +124,7 @@ Before the transition date, check three settings that affect charges or connecti
 
 | Check | What to do |
 | --- | --- |
-| 💰 **Budgets and alerts** | Budget for **all AI usage**, not just overages, using your estimate as a baseline. Account for growth in users or usage |
+| 💰 **Raise budgets** | No more included AI credit pool: budgets sized for overages only will be **too low**. Raise them to cover **all AI usage**, from your estimate. Otherwise Chat, code review, and cloud stop when the budget runs out |
 | 🤖 **AI credits paid usage** | Policy in the enterprise's **AI Controls**. Enabled by default. **If disabled, credit-consuming features stop working** |
 | 🌐 **Network allowlist** | If you only allow `*.business.githubcopilot.com`, add `*.enterprise.githubcopilot.com` before the transition |
 
@@ -181,7 +181,7 @@ Transitioning is **voluntary**. Enterprises on Business / Enterprise do not swit
 | --- | --- |
 | 🤝 Who can use it? | GHEC customers with a GitHub or Microsoft account team (since 2026-10-28). Self-serve opens in stages |
 | 🚫 Not eligible? | Orgs on GitHub Free / Team, and self-service GHEC trials |
-| 🔘 No button? | Self-scheduling is not available yet. Ask your account team to confirm eligibility and coordinate |
+| 🔘 No button? | Self-scheduling isn't enabled for your enterprise. Ask your account team to confirm eligibility and coordinate |
 | 🗓️ Change the date? | You can **reschedule or cancel** before the transition date |
 | 🧾 Business / Enterprise? | **Still available** for new and existing enterprises. You don't have to move |
 
