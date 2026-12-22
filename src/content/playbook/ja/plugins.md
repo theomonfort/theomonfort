@@ -120,3 +120,13 @@ CLI での手動導入は**リポジトリ単位ではなくユーザー単位**
 | 対応クライアント | プロジェクトをまたいで同じ必須構成を読み込む |
 
 デモは**非公開の社内ポリシーとマーケットプレイス**を使用（アクセス権が必要）。ローカル導入だけでは全社の必須構成にはならない。
+
+## チームの既定プラグインを設定 <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+**プラグインを必須にせず、チームで同じ初期設定を共有できる。**
+
+- **設定:** チームのメンテナーまたは Organization オーナーが **Teams → 対象チーム → Customize Copilot** でプラグインを個別に選ぶ。マーケットプレイスの追加だけでは有効にならない。
+- **対象:** Organization チームの直接のメンバーのみ。子チームには継承されない。Copilot Business / Enterprise の VS Code、Copilot CLI、Copilot アプリで利用可能。
+- **ポリシーが優先:** メンバーはチームの既定プラグインを無効にできる。ただし、必須 / ブロック対象のプラグインと許可するマーケットプレイスは、Organization / Enterprise のポリシーが決める。
+
+<a class="retro-link" href="https://github.com/orgs/octodemo/teams/theo-team/copilot" target="_blank" rel="noopener noreferrer">デモを開く: octodemo → theo-team → Customize Copilot ↗</a>
