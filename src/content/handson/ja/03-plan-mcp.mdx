@@ -84,3 +84,13 @@ Context7 MCP のツールを使って Astro の content collections の最新ド
 以後「Astro の最新の API は？」「Tailwind v4 の新しい記法は？」と聞くだけで、Copilot が Context7 経由で公式ドキュメントを引っ張ってきます。学習データのカットオフを気にする必要がなくなります。
 
 </Aside>
+
+### 3.3 ボーナス: Excalidraw でハーネスを図にする
+
+3.2 と同じ手順で **Workspace** に HTTP サーバーを追加します。URL は `https://mcp.excalidraw.com/mcp`、**Server ID** は `excalidraw` です。ルートの `.mcp.json` に保存します。認証は不要です。
+
+ハンズオンでハーネスの設定が一通り終わったら、Copilot Chat に次のプロンプトを送ってみましょう：
+
+```
+このリポジトリに設定されているカスタム指示、パス別の指示、スキル、MCP サーバー、エージェント、フックを確認してください。実際に設定されているものだけを使い、それぞれが Copilot とどうつながるかを Excalidraw MCP で編集可能な図にしてください。ファイルは変更せず、機密情報は図に含めないでください。
+```

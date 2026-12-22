@@ -84,3 +84,13 @@ Expand the tool call and confirm it belongs to `context7` and returned documenta
 From now on, just ask "What's the latest Astro API?" or "What's the new syntax in Tailwind v4?" and Copilot will pull the official docs via Context7. You no longer need to worry about training data cut-offs.
 
 </Aside>
+
+### 3.3 Bonus: Draw your harness with Excalidraw
+
+Follow the same **Workspace** HTTP setup as in 3.2. Use `https://mcp.excalidraw.com/mcp` as the URL and `excalidraw` as the **Server ID**, and save it to the root `.mcp.json`. No authentication is required.
+
+Once you've finished configuring your harness in the workshop, send this prompt in Copilot Chat:
+
+```
+Inspect this repository for custom instructions, path-specific instructions, skills, MCP servers, agents, and hooks. Use Excalidraw MCP to draw an editable diagram showing how the pieces that are actually configured connect to Copilot. Do not change files or include sensitive information in the diagram.
+```
