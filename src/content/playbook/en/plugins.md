@@ -120,3 +120,13 @@ Manual CLI installs are **user-level, not per-repo**, in `~/.copilot/installed-p
 | Supported clients | Load the same required baseline across projects |
 
 The demo opens a **private company policy and marketplace** (access required). Local plugin installation alone does not enforce a company baseline.
+
+## Set plugin defaults for a team <a class="h2-doc" href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams" target="_blank" rel="noopener noreferrer">📖 Docs</a>
+
+**Give your team a shared setup without making plugins mandatory.**
+
+- **Set up:** A team maintainer or organization owner opens **Teams → team → Customize Copilot** and selects individual plugins. Adding a marketplace only makes its plugins available to browse.
+- **Who gets them:** Direct members of the organization team only, not members of child teams. Available with Copilot Business and Enterprise in VS Code, Copilot CLI, and the Copilot app.
+- **Policy wins:** Members can turn off team defaults. Organization and enterprise policies still control required or blocked plugins and allowed marketplaces.
+
+<a class="retro-link" href="https://github.com/orgs/octodemo/teams/theo-team/copilot" target="_blank" rel="noopener noreferrer">Open demo: octodemo → theo-team → Customize Copilot ↗</a>
