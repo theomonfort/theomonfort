@@ -233,6 +233,8 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
 </Layout>
 
 <script>
+  import { getCurrentSiteTheme, SITE_THEME_EVENT } from '../../lib/theme';
+
   const SELECTION_KEY = 'akq:changelog:selection:v1';
   let selected = new Set<string>();
   let selectedOnly = false;
@@ -358,6 +360,10 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
         }
       }
       refresh();
+      if (linked) {
+        const disclosure = linked.row.querySelector<HTMLDetailsElement>('.entry-disclosure');
+        if (disclosure) disclosure.open = true;
+      }
     };
 
     selectionEvents = new AbortController();
@@ -394,6 +400,103 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
 
   initChangelogSelection();
   document.addEventListener('astro:page-load', initChangelogSelection);
+
+  const mermaidFence = 'pre[data-language="mermaid"], pre:has(> code.language-mermaid)';
+  let diagramId = 0;
+  let diagramEvents: AbortController | undefined;
+  let diagramQueue = Promise.resolve();
+  const renderedDiagrams = new WeakMap<HTMLElement, { theme: ReturnType<typeof getCurrentSiteTheme>; panel: HTMLDivElement }>();
+
+  function initChangelogDiagrams() {
+    diagramEvents?.abort();
+    const root = document.querySelector('.changelog');
+    if (!root?.querySelector(mermaidFence)) return;
+
+    diagramEvents = new AbortController();
+    const { signal } = diagramEvents;
+
+    const renderOpenDiagrams = () => {
+      diagramQueue = diagramQueue.then(async () => {
+        if (signal.aborted) return;
+        const theme = getCurrentSiteTheme();
+        const sources = Array.from(root.querySelectorAll<HTMLElement>('.entry-disclosure[open] .entry-body pre'))
+          .filter((source) => source.matches(mermaidFence) && renderedDiagrams.get(source)?.theme !== theme);
+        if (!sources.length) return;
+
+        const { default: mermaid } = await import('mermaid');
+        await document.fonts.ready;
+        const styles = getComputedStyle(document.documentElement);
+        const token = (name: string) => styles.getPropertyValue(name).trim();
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          suppressErrorRendering: true,
+          theme: 'base',
+          fontFamily: token('--font-prose'),
+          themeVariables: {
+            actorBkg: token('--c-deep-purple'),
+            actorBorder: token('--c-neon-cyan'),
+            actorTextColor: token('--c-phosphor'),
+            actorLineColor: token('--c-fg-body'),
+            signalColor: token('--c-neon-cyan'),
+            signalTextColor: token('--c-phosphor'),
+            noteBkgColor: token('--c-midnight'),
+            noteBorderColor: token('--c-crt-amber'),
+            noteTextColor: token('--c-phosphor'),
+          },
+          sequence: {
+            mirrorActors: false,
+            // Mermaid hyphenates CJK labels when wrapping, so let Japanese labels size the diagram instead.
+            wrap: !document.documentElement.lang.startsWith('ja'),
+            width: 120,
+            actorMargin: 32,
+            actorFontSize: 19,
+            messageFontSize: 19,
+            noteFontSize: 18,
+          },
+        });
+
+        for (const source of sources) {
+          if (signal.aborted || !root.isConnected || theme !== getCurrentSiteTheme()) return;
+          if (!source.closest('.entry-disclosure[open]')) continue;
+          const previous = renderedDiagrams.get(source);
+          try {
+            const { svg } = await mermaid.render(`changelog-diagram-${++diagramId}`, source.textContent ?? '');
+            if (signal.aborted || !root.isConnected || theme !== getCurrentSiteTheme()) return;
+            const panel = previous?.panel ?? document.createElement('div');
+            panel.className = 'changelog-diagram';
+            panel.innerHTML = svg;
+            if (!previous) {
+              panel.tabIndex = 0;
+              const heading = source.previousElementSibling;
+              if (heading?.matches('h3')) {
+                panel.setAttribute('role', 'region');
+                panel.setAttribute('aria-label', heading.textContent ?? '');
+              }
+              source.after(panel);
+              source.hidden = true;
+            }
+            renderedDiagrams.set(source, { theme, panel });
+          } catch (error) {
+            console.error('Changelog diagram could not be rendered.', error);
+          }
+        }
+      }).catch((error: unknown) => {
+        console.error('Changelog diagram renderer could not be loaded.', error);
+      });
+    };
+
+    root.addEventListener('toggle', (event) => {
+      const target = event.target;
+      if (target instanceof HTMLDetailsElement && target.open && target.matches('.entry-disclosure')) {
+        renderOpenDiagrams();
+      }
+    }, { capture: true, signal });
+    window.addEventListener(SITE_THEME_EVENT, renderOpenDiagrams, { signal });
+    renderOpenDiagrams();
+  }
+
+  document.addEventListener('astro:page-load', initChangelogDiagrams);
 
   let imageViewerEvents: AbortController | undefined;
 
@@ -864,6 +967,24 @@ const availableCategories = categoryOrder.filter((cat) => (categoryCounts[cat] ?
     border-radius: var(--radius-ui);
     padding: 0.1em 0.35em;
     font-size: 0.88em;
+  }
+  .entry-body :global(pre[data-language="mermaid"]),
+  .entry-body :global(pre:has(> code.language-mermaid)),
+  .entry-body :global(.changelog-diagram) {
+    margin: 0.75rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-ui);
+  }
+  .entry-body :global(.changelog-diagram) {
+    background: var(--c-shadow-ink);
+    padding-block: 0.35rem;
+  }
+  .entry-body :global(.changelog-diagram svg) {
+    display: block;
+    min-width: 760px;
+    height: auto;
+    margin-inline: auto;
   }
   .entry-body :global(a) { color: var(--c-link); text-decoration: underline; text-underline-offset: 4px; }
   .entry-body :global(a:hover) { color: var(--c-link-hover); }

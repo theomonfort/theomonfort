@@ -143,3 +143,263 @@ body.present-mode .playbook-detail[data-category="operate"][data-playbook-slug="
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* github-app: overview cards. */
+.playbook-detail[data-playbook-slug="github-app"] .app-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+  margin: 0.2em 0 0;
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.55em;
+  align-content: start;
+  padding: 0.55em 0.85em;
+  border: 1px solid var(--c-border-strong);
+  border-left: 3px solid var(--c-gb-green);
+  border-radius: var(--radius-ui);
+  background: color-mix(in srgb, var(--c-shadow-ink) 72%, transparent);
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-card-icon {
+  grid-row: span 2;
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-card b {
+  color: var(--c-fg-strong);
+  line-height: 1.35;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .app-card p {
+  margin: 0.3em 0 0;
+  font-size: 0.82em;
+  line-height: 1.42;
+  color: var(--c-fg-muted);
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 1.4em;
+  margin-top: 0.4em;
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-col {
+  display: grid;
+  gap: 0.7em;
+  align-content: start;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .app-col-title {
+  margin: 0;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  color: var(--c-gb-green);
+}
+.playbook-detail[data-playbook-slug="github-app"] .app-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7em;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .app-tip {
+  margin: 0.2em 0 0;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--c-fg-muted);
+}
+@media (max-width: 760px) {
+  .playbook-detail[data-playbook-slug="github-app"] .app-cards,
+  .playbook-detail[data-playbook-slug="github-app"] .app-where,
+  .playbook-detail[data-playbook-slug="github-app"] .app-examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* github-app: Before / After switch. Inactive panels stay laid out (visibility only) so Mermaid can measure them. */
+.playbook-detail[data-playbook-slug="github-app"] .flow-switch {
+  position: relative;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  margin: 0 0 0.6em;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-tabs {
+  display: flex;
+  flex: none;
+  gap: 0.4em;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-tabs label {
+  cursor: pointer;
+  padding: 0.15em 0.9em;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius-ui);
+  font-size: 0.85em;
+  color: var(--c-fg-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-badge {
+  margin-left: 0.6em;
+  padding: 0.05em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-ui);
+  font-size: 0.68em;
+  vertical-align: 0.12em;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-tabs label:hover {
+  color: var(--c-fg-strong);
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-before:checked ~ .flow-bar label[for$="-before"],
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-after:checked ~ .flow-bar label[for$="-after"] {
+  color: var(--c-ink-on-bright);
+  background: var(--c-gb-green);
+  border-color: var(--c-gb-green);
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-before:focus-visible ~ .flow-bar label[for$="-before"],
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-after:focus-visible ~ .flow-bar label[for$="-after"] {
+  outline: 2px solid var(--c-neon-cyan);
+  outline-offset: 3px;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-panels {
+  display: grid;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+  gap: 1em;
+  align-items: center;
+}
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-before:checked ~ .flow-panels .flow-panel-after,
+.playbook-detail[data-playbook-slug="github-app"] .flow-radio-after:checked ~ .flow-panels .flow-panel-before {
+  visibility: hidden;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .flow-notes {
+  font-size: 0.78em;
+  line-height: 1.5;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .flow-notes ul {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.playbook-detail[data-playbook-slug="github-app"] .prose-akq .flow-notes li + li {
+  margin-top: 0.5em;
+}
+/* Lightweight sequence diagram: each participant owns two half-columns, so its lifeline sits on an even grid line. */
+.playbook-detail[data-playbook-slug="github-app"] .seq {
+  --seq-line: var(--c-neon-cyan);
+  display: grid;
+  grid-template-columns: repeat(calc(var(--seq-n) * 2), minmax(0, 1fr));
+  align-items: end;
+  font-family: var(--font-prose);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--c-fg-strong);
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(50% / var(--seq-n) - 0.5px),
+    var(--c-border-strong) calc(50% / var(--seq-n) - 0.5px) calc(50% / var(--seq-n) + 0.5px),
+    transparent calc(50% / var(--seq-n) + 0.5px) calc(100% / var(--seq-n))
+  );
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-actor {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin: 0 0.3em 0.2em;
+  padding: 0.15em 0.2em;
+  border: 1px solid var(--seq-line);
+  border-radius: var(--radius-ui);
+  background: var(--c-bg-elevated);
+  font-weight: 600;
+  text-align: center;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-note {
+  margin: 0.15em 0.4em;
+  padding: 0 0.4em;
+  border: 1px solid var(--c-crt-amber);
+  border-radius: var(--radius-ui);
+  background: var(--c-bg-elevated);
+  color: var(--c-crt-amber);
+  text-align: center;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg {
+  position: relative;
+  padding: 0.1em 0.3em 0.35em;
+  text-align: center;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg:not(.seq-self) {
+  display: flex;
+  justify-content: center;
+}
+/* Labels may extend past their arrow like Mermaid's; only first-column messages wrap to stay inside the figure. */
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg:not(.seq-wrap) span {
+  white-space: nowrap;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg span {
+  position: relative;
+  padding-inline: 0.2em;
+  text-shadow: 0 0 3px var(--c-bg-base), 0 0 3px var(--c-bg-base);
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg:not(.seq-self)::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(100% / var(--seq-k));
+  right: calc(100% / var(--seq-k));
+  border-top: 2px solid var(--seq-line);
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-ret::before {
+  border-top-style: dashed !important;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-msg::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  border-block: 6px solid transparent;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-r::after {
+  right: calc(100% / var(--seq-k));
+  border-left: 10px solid var(--seq-line);
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-l::after {
+  left: calc(100% / var(--seq-k));
+  border-right: 10px solid var(--seq-line);
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-self {
+  padding-left: calc(25% + 1.6em);
+  padding-block: 0.4em;
+  text-align: left;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-self::before {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 0.35em;
+  bottom: 0.35em;
+  width: 1.2em;
+  border: 2px solid var(--seq-line);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+.playbook-detail[data-playbook-slug="github-app"] .seq-self::after {
+  left: 25%;
+  bottom: calc(0.35em - 5px);
+  border-right: 10px solid var(--seq-line);
+}
+@media (max-width: 900px) {
+  .playbook-detail[data-playbook-slug="github-app"] .flow-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playbook-detail[data-playbook-slug="github-app"] .seq-scroll {
+    overflow-x: auto;
+  }
+  .playbook-detail[data-playbook-slug="github-app"] .seq {
+    min-width: 760px;
+  }
+}

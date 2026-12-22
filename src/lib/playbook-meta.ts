@@ -25,6 +25,7 @@ export const NEW_PLAYBOOK_SLUGS = new Set([
   'copilot-app',
   'partner-agent',
   'copilot-access',
+  'github-app',
 ]);
 
 export function isNewPlaybookEntry(slug: string): boolean {
@@ -37,6 +38,7 @@ export function isNewPlaybookEntry(slug: string): boolean {
 // there is no standalone title slide: index N is simply the Nth `## H2` in the
 // body (0-based). The auto-generated links slide is the final index.
 export const NAV_HINT_SLIDES: Record<string, number[]> = {
+  'github-app': [3],
   'github': [1, 3, 4, 5, 6, 8, 9, 10],
   'mcp': [6, 7],
   'copilot-chat': [1, 5],
