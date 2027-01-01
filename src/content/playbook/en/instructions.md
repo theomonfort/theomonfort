@@ -31,7 +31,7 @@ links:
     url: https://code.visualstudio.com/docs/agent-customization/custom-instructions
   - group: 🏢 Organization Instructions
     label: GitHub Docs — Add organization custom instructions
-    url: https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/configure-custom-instructions/add-organization-instructions
+    url: https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions
   - group: 📚 Learn More
     label: GitHub Docs — Customize Copilot responses with custom instructions
     url: https://docs.github.com/copilot/customizing-copilot/about-customizing-github-copilot-chat-responses
